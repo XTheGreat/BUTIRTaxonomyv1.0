@@ -1,3 +1,4 @@
+// [UI] HALAMAN · KISI-KISI (/kisi-kisi)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -93,6 +94,7 @@ export default function KisiKisiPage() {
   const kisiTersimpanTerlihat = tersimpan.slice(indeksAwalTersimpan, indeksAwalTersimpan + KISI_PER_HALAMAN);
 
   const navigasiMateriRujukan = jumlahHalamanMateri > 1 && (
+    // [UI] KISI-KISI · NAVIGASI HALAMAN MATERI RUJUKAN
     <nav
       aria-label={tk.materiRujukan.navigasiHalaman}
       className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -136,6 +138,7 @@ export default function KisiKisiPage() {
   }
 
   const navigasiTersimpan = jumlahHalamanTersimpan > 1 && (
+    // [UI] KISI-KISI · NAVIGASI HALAMAN KISI-KISI TERSIMPAN
     <nav
       aria-label={tk.tersimpan.navigasiHalaman}
       className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -318,6 +321,7 @@ export default function KisiKisiPage() {
 
   return (
     <div>
+      {/* [UI] KISI-KISI · HEADER HALAMAN */}
       <PageHeader
         title={tk.judul}
         description={tk.deskripsi}
@@ -337,6 +341,11 @@ export default function KisiKisiPage() {
         </div>
       )}
 
+      {/* [UI] KISI-KISI · FORM BUAT KISI-KISI */}
+      {/* ↳ terdapat backend di file backend/app/routers/kisi_kisi.py → POST /api/kisi-kisi · cari komentar: INI ADALAH BACKEND DARI FORM KISI-KISI */}
+      {/* ↳ terdapat backend di file backend/app/routers/kisi_kisi.py → PUT /api/kisi-kisi/{kisi_kisi_id} · cari komentar: INI ADALAH BACKEND DARI FORM KISI-KISI */}
+      {/* ↳ terdapat backend di file backend/app/routers/kisi_kisi.py → POST /api/kisi-kisi/cek-cakupan · cari komentar: INI ADALAH BACKEND DARI FORM KISI-KISI */}
+      {/* ↳ terdapat backend di file backend/app/routers/materi.py → GET /api/materi · cari komentar: INI ADALAH BACKEND DARI FORM KISI-KISI */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -513,6 +522,8 @@ export default function KisiKisiPage() {
         </div>
       </form>
 
+      {/* [UI] KISI-KISI · DAFTAR KISI-KISI TERSIMPAN */}
+      {/* ↳ terdapat backend di file backend/app/routers/kisi_kisi.py → GET /api/kisi-kisi · cari komentar: INI ADALAH BACKEND DARI KISI-KISI TERSIMPAN */}
       <section id="kisi-tersimpan" className="mt-10">
         <div className="flex items-baseline justify-between border-b border-[var(--line)] pb-2 mb-4">
           <h2 className="font-serif text-lg font-normal text-[var(--ink)]">{tk.tersimpan.judul}</h2>
@@ -611,6 +622,8 @@ export default function KisiKisiPage() {
         )}
       </section>
 
+      {/* [UI] KISI-KISI · DIALOG KONFIRMASI MULAI GENERASI */}
+      {/* ↳ terdapat backend di file backend/app/routers/generasi.py → POST /api/kisi-kisi/{kisi_kisi_id}/generate · cari komentar: INI ADALAH BACKEND DARI MULAI GENERASI BUTIR */}
       <ConfirmDialog
         open={aksiBaris?.tipe === "mulai"}
         title={tk.dialogMulai.judul}
@@ -639,6 +652,8 @@ export default function KisiKisiPage() {
         )}
       </ConfirmDialog>
 
+      {/* [UI] KISI-KISI · DIALOG KONFIRMASI HAPUS KISI-KISI */}
+      {/* ↳ terdapat backend di file backend/app/routers/kisi_kisi.py → DELETE /api/kisi-kisi/{kisi_kisi_id} · cari komentar: INI ADALAH BACKEND DARI HAPUS KISI-KISI */}
       <ConfirmDialog
         open={aksiBaris?.tipe === "hapus"}
         title={tk.dialogHapus.judul}

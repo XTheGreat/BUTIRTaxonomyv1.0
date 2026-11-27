@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · HALAMAN PANDUAN (/panduan) — halaman info panduan
 import type { Metadata } from "next";
 import { metadataPublik } from "@/lib/seo";
 import PanduanIsi from "./PanduanIsi";

@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · ISI SYARAT — isi teks syarat dan ketentuan
 "use client";
 
 import HalamanInfo, { Bagian } from "@/components/layout/HalamanInfo";

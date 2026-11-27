@@ -1,3 +1,4 @@
+// [UI] HALAMAN · DETAIL BUTIR DITANDAI (/butir-ditandai/[id])
 "use client";
 
 import { useEffect, useState, use } from "react";
@@ -95,6 +96,7 @@ export default function DebatLogPage({
 
   return (
     <div>
+      {/* [UI] DETAIL BUTIR DITANDAI · HEADER HALAMAN */}
       <PageHeader
         title={t.detailDitandai.judul}
         description={t.detailDitandai.deskripsi}
@@ -113,6 +115,8 @@ export default function DebatLogPage({
         <div className="space-y-8">
           
           {butir && (
+            // [UI] DETAIL BUTIR DITANDAI · KARTU BUTIR (STATUS, BLOOM, PERTANYAAN)
+            // ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir · cari komentar: INI ADALAH BACKEND DARI DETAIL BUTIR DITANDAI
             <section className="border border-[var(--line)] bg-[var(--canvas)] p-6">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--line)] text-xs">
                 <div className="flex items-center gap-2">
@@ -175,6 +179,8 @@ export default function DebatLogPage({
             </section>
           )}
 
+          {/* [UI] DETAIL BUTIR DITANDAI · TIMELINE DEBAT PER RONDE */}
+          {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/{butir_id}/debat-log · cari komentar: INI ADALAH BACKEND DARI TIMELINE DEBAT */}
           <section className="space-y-6">
             <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2">
               {t.detailDitandai.timeline}
@@ -379,6 +385,8 @@ export default function DebatLogPage({
       </div>
       </div>
 
+      {/* [UI] DETAIL BUTIR DITANDAI · DIALOG EDIT BUTIR */}
+      {/* ↳ terdapat backend di file backend/app/routers/butir.py → PATCH /api/butir/{butir_id} · cari komentar: INI ADALAH BACKEND DARI EDIT BUTIR */}
       <EditButirDialog
         butir={editing ? butir : null}
         mode="terima"

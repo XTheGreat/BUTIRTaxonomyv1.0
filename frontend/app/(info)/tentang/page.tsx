@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · HALAMAN TENTANG (/tentang) — halaman tentang aplikasi
 import type { Metadata } from "next";
 import { metadataPublik } from "@/lib/seo";
 import TentangIsi from "./TentangIsi";

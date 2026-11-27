@@ -1,3 +1,4 @@
+// [UI] HALAMAN · DASHBOARD UTAMA (/dashboard)
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -198,6 +199,8 @@ export default function DashboardPage() {
 
   return (
     <div>
+      {/* [UI] DASHBOARD UTAMA · HEADER HALAMAN */}
+      {/* ↳ link (href) ke /kisi-kisi → file frontend/app/(guru)/kisi-kisi/page.tsx */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -421,11 +424,14 @@ export default function DashboardPage() {
                   </span>
                 </div>
 
+                {/* [UI] DASHBOARD UTAMA · RINGKASAN BLOOM (KARTU DISTRIBUSI BLOOM) */}
+                {/* ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal · cari komentar: INI ADALAH BACKEND DARI RINGKASAN BLOOM */}
                 <section aria-labelledby="ringkasan-bloom" className="mt-5 pt-4 border-t border-[var(--line)]">
                   <h4 id="ringkasan-bloom" className="text-xs font-medium text-[var(--ink-muted)]">
                     {t.distribusiBloom.ringkasan}
                   </h4>
                   <div className="mt-2.5 border border-[var(--line)] bg-[var(--surface)] p-2.5">
+                    {/* [UI] DASHBOARD UTAMA · TABEL RINGKASAN BLOOM */}
                     <table className="w-full table-fixed border-collapse text-left text-xs">
                       <thead>
                         <tr className="border-b border-[var(--line)] text-[10px] text-[var(--ink-muted)]">
@@ -479,6 +485,9 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {/* [UI] DASHBOARD UTAMA · NEED ACTIONS · BLOK 'BUTIR: PERLU TINDAKAN' */}
+      {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir · cari komentar: INI ADALAH BACKEND DARI NEED ACTIONS */}
+      {/* ↳ link (href) ke /butir-ditandai → file frontend/app/(guru)/butir-ditandai/page.tsx */}
       <section className="space-y-4">
         <div className="flex items-baseline justify-between border-b border-[var(--line)] pb-2">
           <div>
@@ -500,6 +509,9 @@ export default function DashboardPage() {
         </div>
 
         {markedList.length === 0 ? (
+          // [UI] DASHBOARD UTAMA · NEED ACTIONS · TAMPILAN KOSONG
+          // ↳ link (href) ke /kisi-kisi → file frontend/app/(guru)/kisi-kisi/page.tsx
+          // ↳ link (href) ke /bank-soal → file frontend/app/(guru)/bank-soal/page.tsx
           <EmptyState
             title={t.perluTindakan.kosongJudul}
             description={t.perluTindakan.kosongDeskripsi}
@@ -518,6 +530,9 @@ export default function DashboardPage() {
             }
           />
         ) : (
+          // [UI] DASHBOARD UTAMA · TABEL NEED ACTIONS (kolom: markedColumns)
+          // ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir · cari komentar: INI ADALAH BACKEND DARI NEED ACTIONS
+          // ↳ link (href) ke /butir-ditandai/[id] → file frontend/app/(guru)/butir-ditandai/[id]/page.tsx
           <Table columns={markedColumns} data={markedList} />
         )}
       </section>

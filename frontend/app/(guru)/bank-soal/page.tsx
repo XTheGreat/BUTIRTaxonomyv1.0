@@ -1,3 +1,4 @@
+// [UI] HALAMAN · BANK SOAL (/bank-soal)
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -12,6 +13,8 @@ import EmptyState from "@/components/ui/EmptyState";
 import { Lock } from "lucide-react";
 import MathText from "@/components/ui/MathText";
 import EditButirDialog from "@/components/ui/EditButirDialog";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import EksporDialog, { FormatEkspor } from "@/components/ui/EksporDialog";
 import KelompokLipat, { useBukaTutup } from "@/components/ui/KelompokLipat";
 import { KelompokBank, kelompokkan } from "@/lib/kelompokBank";
 import { useTeks } from "@/lib/teks";
@@ -27,7 +30,9 @@ export default function BankSoalPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [editing, setEditing] = useState<ButirSoal | null>(null);
   const [pesanHapus, setPesanHapus] = useState("");
-  const [denganKunci, setDenganKunci] = useState(true);
+  const [hapusTarget, setHapusTarget] = useState<{ id: string; paketAktif: { id: string; judul: string }[] | null } | null>(null);
+  const [menghapus, setMenghapus] = useState(false);
+  const [dialogEkspor, setDialogEkspor] = useState(false);
   const [mengekspor, setMengekspor] = useState<"pdf" | "docx" | "json" | null>(null);
   const [halaman, setHalaman] = useState(1);
 
@@ -64,6 +69,7 @@ export default function BankSoalPage() {
   function navigasiHalaman(className = "") {
     if (jumlahHalaman <= 1) return null;
     return (
+      // [UI] BANK SOAL · NAVIGASI HALAMAN (PAGINATION)
       <nav aria-label={t.bankSoal.navigasiHalaman} className={`flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5 ${className}`}>
         <span className="text-xs text-[var(--ink-muted)] tabular-nums">
           {t.bankSoal.rentang(indeksAwal + 1, indeksAwal + grupTerlihat.length, grup.length)}
@@ -96,18 +102,37 @@ export default function BankSoalPage() {
     );
   }
 
+  // Langkah 1: cek penggunaan butir pada paket ujian aktif, lalu tentukan dialog.
   async function handleDelete(id: string) {
-    if (!confirm(t.bankSoal.konfirmasiHapus)) return;
     setPesanHapus("");
     try {
-      await apiFetch(`/api/bank-soal/${id}`, { method: "DELETE" });
-      await loadBank();
+      const hasil = await apiFetch(`/api/bank-soal/${id}/penggunaan`);
+      setHapusTarget({
+        id,
+        paketAktif: hasil?.dipakai_aktif ? (hasil.paket_aktif ?? []) : null,
+      });
     } catch (err: any) {
-      setPesanHapus(err.message || t.bankSoal.hapusGagal);
+      setPesanHapus(err.message || t.bankSoal.cekPenggunaanGagal);
     }
   }
 
-  async function handleExport(format: "pdf" | "docx" | "json") {
+  // Langkah 2 (hanya jika tidak dipakai): guru mengonfirmasi, butir dihapus.
+  async function konfirmasiHapus() {
+    if (!hapusTarget || hapusTarget.paketAktif) return;
+    setMenghapus(true);
+    try {
+      await apiFetch(`/api/bank-soal/${hapusTarget.id}`, { method: "DELETE" });
+      setHapusTarget(null);
+      await loadBank();
+    } catch (err: any) {
+      setHapusTarget(null);
+      setPesanHapus(err.message || t.bankSoal.hapusGagal);
+    } finally {
+      setMenghapus(false);
+    }
+  }
+
+  async function handleExport(format: FormatEkspor, denganKunci: boolean) {
     setPesanHapus("");
     setMengekspor(format);
     try {
@@ -115,7 +140,9 @@ export default function BankSoalPage() {
         `/api/bank-soal/export?format=${format}&kunci=${denganKunci}`,
         `bank_soal.${format}`
       );
+      setDialogEkspor(false);
     } catch (err: any) {
+      setDialogEkspor(false);
       setPesanHapus(err.message || t.bankSoal.eksporGagal);
     } finally {
       setMengekspor(null);
@@ -124,32 +151,17 @@ export default function BankSoalPage() {
 
   return (
     <div>
+      {/* [UI] BANK SOAL · HEADER HALAMAN + TOMBOL EKSPOR / RAKIT UJIAN */}
+      {/* ↳ link (href) ke /rakit-ujian → file frontend/app/(guru)/rakit-ujian/page.tsx */}
       <PageHeader
         title={t.bankSoal.judul}
         description={t.bankSoal.deskripsi}
         action={
           butirList.length > 0 ? (
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <label className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)] cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={denganKunci}
-                  onChange={(e) => setDenganKunci(e.target.checked)}
-                  className="accent-[var(--accent)]"
-                />
-                {t.bankSoal.sertakanKunci}
-              </label>
-              {(["pdf", "docx", "json"] as const).map((f) => (
-                <Button
-                  key={f}
-                  variant="secondary"
-                  size="sm"
-                  disabled={mengekspor !== null}
-                  onClick={() => handleExport(f)}
-                >
-                  {mengekspor === f ? t.bankSoal.menyiapkan : t.bankSoal.ekspor(f.toUpperCase())}
-                </Button>
-              ))}
+              <Button variant="secondary" size="sm" onClick={() => setDialogEkspor(true)}>
+                {t.bankSoal.eksporTombol}
+              </Button>
               <Link href="/rakit-ujian">
                 <Button size="sm">{t.bankSoal.rakitUjian}</Button>
               </Link>
@@ -169,6 +181,8 @@ export default function BankSoalPage() {
           {t.bankSoal.memuat}
         </div>
       ) : butirList.length === 0 ? (
+        // [UI] BANK SOAL · TAMPILAN KOSONG
+        // ↳ link (href) ke /kisi-kisi → file frontend/app/(guru)/kisi-kisi/page.tsx
         <EmptyState
           title={t.bankSoal.kosongJudul}
           description={t.bankSoal.kosongDeskripsi}
@@ -190,6 +204,9 @@ export default function BankSoalPage() {
               onToggle={() => bukaTutup(g.kelompok.id)}
             >
               <div className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+          {/* [UI] BANK SOAL · TABEL BUTIR TERVALIDASI */}
+          {/* ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal · cari komentar: INI ADALAH BACKEND DARI TABEL BANK SOAL */}
+          {/* ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal/kelompok · cari komentar: INI ADALAH BACKEND DARI TABEL BANK SOAL */}
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-[var(--surface)] border-b border-[var(--line)]">
               <tr>
@@ -370,6 +387,51 @@ export default function BankSoalPage() {
         </>
       )}
 
+      {/* [UI] BANK SOAL · DIALOG PILIH FORMAT EKSPOR */}
+      {/* ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal/export · cari komentar: INI ADALAH BACKEND DARI EKSPOR BANK SOAL */}
+      <EksporDialog
+        open={dialogEkspor}
+        formats={["pdf", "docx", "json"]}
+        loading={mengekspor !== null}
+        onExport={handleExport}
+        onCancel={() => setDialogEkspor(false)}
+      />
+
+      {hapusTarget?.paketAktif ? (
+        // [UI] BANK SOAL · DIALOG PERINGATAN BUTIR DIPAKAI UJIAN AKTIF UNTUK HAPUS
+        // ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal/{butir_id}/penggunaan · cari komentar: INI ADALAH BACKEND DARI CEK PENGGUNAAN BUTIR
+        <ConfirmDialog
+          open
+          hideCancel
+          title={t.bankSoal.tidakBisaHapusJudul}
+          description={t.bankSoal.tidakBisaHapusDeskripsi}
+          confirmLabel={t.bankSoal.mengerti}
+          onConfirm={() => setHapusTarget(null)}
+          onCancel={() => setHapusTarget(null)}
+        >
+          <ul className="space-y-1 border-y border-[var(--line)] py-2 text-sm text-[var(--ink)]">
+            {hapusTarget.paketAktif.map((p) => (
+              <li key={p.id} className="font-serif">{p.judul}</li>
+            ))}
+          </ul>
+        </ConfirmDialog>
+      ) : (
+        // [UI] BANK SOAL · DIALOG KONFIRMASI HAPUS BUTIR
+        // ↳ terdapat backend di file backend/app/routers/bank_soal.py → DELETE /api/bank-soal/{butir_id} · cari komentar: INI ADALAH BACKEND DARI HAPUS BUTIR BANK SOAL
+        <ConfirmDialog
+          open={hapusTarget !== null}
+          variant="destructive"
+          title={t.bankSoal.hapusJudul}
+          description={t.bankSoal.konfirmasiHapus}
+          confirmLabel={t.bankSoal.hapus}
+          loading={menghapus}
+          onConfirm={konfirmasiHapus}
+          onCancel={() => setHapusTarget(null)}
+        />
+      )}
+
+      {/* [UI] BANK SOAL · DIALOG EDIT BUTIR */}
+      {/* ↳ terdapat backend di file backend/app/routers/butir.py → PATCH /api/butir/{butir_id} · cari komentar: INI ADALAH BACKEND DARI EDIT BUTIR */}
       <EditButirDialog
         butir={editing}
         onClose={() => setEditing(null)}

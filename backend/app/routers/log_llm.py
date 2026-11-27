@@ -102,6 +102,7 @@ async def daftar_log(
     return [_serialisasi_log(b) for b in baris]
 
 
+# INI ADALAH BACKEND DARI LOG LLM TERBARU (dipakai di frontend/app/(guru)/log-llm/page.tsx)
 @router.get("/halaman")
 async def daftar_log_berhalaman(
     limit: int = Query(20, ge=1, le=100),
@@ -133,6 +134,7 @@ async def daftar_log_berhalaman(
     return {"items": [_serialisasi_log(b) for b in baris], "total": total}
 
 
+# INI ADALAH BACKEND DARI LOG LLM RINGKASAN (dipakai di frontend/app/(guru)/log-llm/page.tsx)
 @router.get("/ringkasan")
 async def ringkasan_log(
     hari: int = Query(30, ge=1, le=365),

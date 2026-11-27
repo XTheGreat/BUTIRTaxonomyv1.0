@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timezone
 from collections import defaultdict
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -8,6 +9,7 @@ from app.models.user import User
 from app.models.paket_ujian import PaketUjian, PaketUjianButir
 from app.models.butir_soal import ButirSoal
 from app.models.jawaban_siswa import JawabanSiswa
+from app.models.laporan_analisis import LaporanAnalisis
 from app.core.deps import get_current_guru
 from app.core.galat import Galat
 from app.services.analytics import (
@@ -28,8 +30,10 @@ from app.services.analytics import (
 router = APIRouter(prefix="/api/ujian", tags=["laporan"])
 
 MIN_PESERTA_BERMAKNA = 30
+JUMLAH_PERHATIAN_KHUSUS = 3
 
 
+# INI ADALAH BACKEND DARI LAPORAN ANALISIS BUTIR (dipakai di frontend/app/(guru)/laporan/[ujianId]/page.tsx)
 @router.get("/{ujian_id}/laporan")
 async def get_laporan(
     ujian_id: uuid.UUID,
@@ -111,6 +115,11 @@ async def get_laporan(
             "kunci_jawaban": butir.kunci_jawaban,
             "prediksi_kesukaran": butir.prediksi_kesukaran,
             "tingkat_kesukaran_aktual": tingkat_kesukaran,
+            "selisih_prediksi": (
+                round(abs(butir.prediksi_kesukaran - tingkat_kesukaran), 4)
+                if butir.prediksi_kesukaran is not None and total_peserta
+                else None
+            ),
             "kategori_kesukaran": kategori_kesukaran(tingkat_kesukaran) if total_peserta else None,
             "daya_beda": daya_beda,
             "kategori_daya_beda": kategori_daya_beda(daya_beda) if daya_beda_dihitung else None,
@@ -129,7 +138,16 @@ async def get_laporan(
 
     kr20 = hitung_kr20([s for _, s in skor_total_per_siswa], proporsi_benar) if daya_beda_dihitung else None
 
-    return {
+    # Butir dengan selisih terbesar antara prediksi Agen Penjawab Buta dan hasil nyata
+    # ditandai sebagai perhatian khusus.
+    kandidat = sorted(
+        (a for a in analisis_butir if a["selisih_prediksi"]),
+        key=lambda a: a["selisih_prediksi"],
+        reverse=True,
+    )
+    perhatian_khusus = [a["butir_id"] for a in kandidat[:JUMLAH_PERHATIAN_KHUSUS]]
+
+    laporan = {
         "ujian_id": str(ujian_id),
         "judul": paket.judul,
         "total_peserta": total_peserta,
@@ -143,5 +161,20 @@ async def get_laporan(
             "kr20": kr20,
             "kategori": kategori_reliabilitas(kr20) if kr20 is not None else None,
         },
+        "perhatian_khusus": perhatian_khusus,
         "analisis_butir": analisis_butir,
     }
+
+    # Simpan snapshot terbaru (satu baris per paket ujian).
+    tersimpan = (
+        await db.execute(select(LaporanAnalisis).where(LaporanAnalisis.paket_ujian_id == ujian_id))
+    ).scalar_one_or_none()
+    sekarang = datetime.now(timezone.utc)
+    if tersimpan:
+        tersimpan.isi = laporan
+        tersimpan.disimpan_pada = sekarang
+    else:
+        db.add(LaporanAnalisis(paket_ujian_id=ujian_id, isi=laporan, disimpan_pada=sekarang))
+    await db.commit()
+
+    return {**laporan, "disimpan_pada": sekarang.isoformat()}

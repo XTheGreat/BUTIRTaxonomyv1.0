@@ -100,6 +100,8 @@ async def _respons_tertunda(db: AsyncSession, baris) -> list[ButirTertundaRespon
     ]
 
 
+# INI ADALAH BACKEND DARI HISTORY DEBAT (dipakai di frontend/app/(guru)/history/page.tsx)
+# INI ADALAH BACKEND DARI HISTORY DEBAT PANEL (dipakai di frontend/components/layout/HistoryDebat.tsx)
 @router.get("/history-terakhir", response_model=HistoryDebatTerakhir | None)
 async def get_history_debat_terakhir(
     lengkap: bool = Query(False, description="Sertakan semua butir beserta isinya"),
@@ -165,6 +167,7 @@ async def get_history_debat_terakhir(
     )
 
 
+# INI ADALAH BACKEND DARI TABEL BUTIR TERTUNDA (dipakai di frontend/app/(guru)/butir-tertunda/page.tsx)
 @router.get("/tertunda", response_model=list[ButirTertundaResponse])
 async def list_butir_tertunda(
     guru: User = Depends(get_current_guru),
@@ -188,6 +191,7 @@ async def list_butir_tertunda(
     return await _respons_tertunda(db, result.all())
 
 
+# INI ADALAH BACKEND DARI RIWAYAT DITERIMA (dipakai di frontend/app/(guru)/riwayat-diterima/page.tsx)
 @router.get("/diterima", response_model=list[ButirTertundaResponse])
 async def list_butir_diterima(
     guru: User = Depends(get_current_guru),
@@ -204,6 +208,7 @@ async def list_butir_diterima(
     return await _respons_tertunda(db, baris)
 
 
+# INI ADALAH BACKEND DARI RIWAYAT DITOLAK (dipakai di frontend/app/(guru)/riwayat-ditolak/page.tsx)
 @router.get("/ditolak", response_model=list[ButirTertundaResponse])
 async def list_butir_ditolak(
     guru: User = Depends(get_current_guru),
@@ -220,6 +225,7 @@ async def list_butir_ditolak(
     return await _respons_tertunda(db, baris)
 
 
+# INI ADALAH BACKEND DARI TABEL BUTIR DIULANG (dipakai di frontend/app/(guru)/butir-tertunda/page.tsx)
 @router.get("/diulang", response_model=list[ButirTertundaResponse])
 async def list_butir_diulang(
     guru: User = Depends(get_current_guru),
@@ -234,6 +240,7 @@ async def list_butir_diulang(
     return await _respons_tertunda(db, result.all())
 
 
+# INI ADALAH BACKEND DARI ULANGI SEMUA BUTIR TERTUNDA (dipakai di frontend/app/(guru)/butir-tertunda/page.tsx)
 @router.post("/retry-semua", status_code=202)
 async def retry_semua_tertunda(
     background_tasks: BackgroundTasks,
@@ -289,6 +296,7 @@ async def stop_butir(
     return {"detail": "Butir dihentikan", "id": str(butir_id)}
 
 
+# INI ADALAH BACKEND DARI RIWAYAT PERCOBAAN BUTIR (dipakai di frontend/app/(guru)/butir-tertunda/page.tsx)
 @router.get("/{butir_id}/riwayat", response_model=list[RiwayatPercobaanResponse])
 async def get_riwayat_percobaan(
     butir_id: uuid.UUID,
@@ -304,6 +312,9 @@ async def get_riwayat_percobaan(
     return [RiwayatPercobaanResponse.model_validate(r) for r in result.scalars().all()]
 
 
+# INI ADALAH BACKEND DARI DETAIL BUTIR DITANDAI (dipakai di frontend/app/(guru)/butir-ditandai/[id]/page.tsx)
+# INI ADALAH BACKEND DARI NEED ACTIONS (dipakai di frontend/app/(guru)/dashboard/page.tsx)
+# INI ADALAH BACKEND DARI BADGE SIDEBAR (dipakai di frontend/components/layout/Sidebar.tsx)
 @router.get("", response_model=list[ButirSoalResponse])
 async def list_butir(
     status: str | None = Query(None),
@@ -324,6 +335,7 @@ async def list_butir(
     return [ButirSoalResponse.model_validate(b) for b in result.scalars().all()]
 
 
+# INI ADALAH BACKEND DARI TIMELINE DEBAT (dipakai di frontend/app/(guru)/butir-ditandai/[id]/page.tsx)
 @router.get("/{butir_id}/debat-log", response_model=list[DebatLogResponse])
 async def get_debat_log(
     butir_id: uuid.UUID,
@@ -364,6 +376,7 @@ def _agen_berpikir(status: str, logs: list[DebatLog], max_ronde: int) -> dict | 
     return {"ronde": ronde, "agen": ["penyusun"]}
 
 
+# INI ADALAH BACKEND DARI DEBAT BUTIR (dipakai di frontend/app/(guru)/debat/[butirId]/page.tsx)
 @router.get("/{butir_id}/debat-live")
 async def get_debat_live(
     butir_id: uuid.UUID,
@@ -397,6 +410,9 @@ async def get_debat_live(
     }
 
 
+# INI ADALAH BACKEND DARI EDIT BUTIR (dipakai di frontend/app/(guru)/bank-soal/page.tsx)
+# INI ADALAH BACKEND DARI EDIT BUTIR (dipakai di frontend/app/(guru)/butir-ditandai/[id]/page.tsx)
+# INI ADALAH BACKEND DARI EDIT BUTIR (dipakai di frontend/components/ui/EditButirDialog.tsx)
 @router.patch("/{butir_id}", response_model=ButirSoalResponse)
 async def update_butir(
     butir_id: uuid.UUID,

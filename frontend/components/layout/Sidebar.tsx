@@ -1,3 +1,6 @@
+// [UI] KOMPONEN · SIDEBAR — menu navigasi utama guru beserta badge Flagged dan Pending
+// ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir · cari komentar: INI ADALAH BACKEND DARI BADGE SIDEBAR
+// ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/tertunda · cari komentar: INI ADALAH BACKEND DARI BADGE SIDEBAR
 "use client";
 
 import { useEffect, useRef, useState } from "react";

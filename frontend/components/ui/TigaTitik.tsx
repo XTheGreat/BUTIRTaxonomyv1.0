@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TIGA TITIK — animasi tiga titik memuat
 import React from "react";
 
 export default function TigaTitik({ className = "" }: { className?: string }) {

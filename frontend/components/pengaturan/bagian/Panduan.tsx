@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENGATURAN · BAGIAN PANDUAN — tab panduan pada dialog pengaturan
 "use client";
 
 import { BagianKepala, Subjudul } from "@/components/pengaturan/BagianKepala";

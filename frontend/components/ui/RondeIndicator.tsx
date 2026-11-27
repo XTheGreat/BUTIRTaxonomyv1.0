@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · INDIKATOR RONDE — titik penanda ronde debat
 "use client";
 
 import React from "react";

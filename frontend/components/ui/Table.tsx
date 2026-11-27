@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TABEL UMUM — tabel data umum berbasis kolom
 "use client";
 
 import React from "react";

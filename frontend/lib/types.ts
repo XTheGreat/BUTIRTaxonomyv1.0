@@ -262,6 +262,7 @@ export interface LaporanButir {
   level_bloom: string;
   prediksi_kesukaran: number | null;
   tingkat_kesukaran_aktual: number;
+  selisih_prediksi?: number | null;
   daya_beda: number;
   total_jawab: number;
   total_benar: number;
@@ -295,6 +296,8 @@ export interface Laporan {
     kr20: number | null;
     kategori: "sangat_tinggi" | "tinggi" | "cukup" | "rendah" | null;
   };
+  perhatian_khusus?: string[];
+  disimpan_pada?: string;
   analisis_butir: LaporanButir[];
 }
 

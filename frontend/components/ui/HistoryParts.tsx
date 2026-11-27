@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · BAGIAN HISTORY — potongan tampilan riwayat debat
 import { HistoryDebatTerakhir } from "@/lib/types";
 import { WARNA_GRAFIK } from "@/lib/warnaGrafik";
 import { useTeks } from "@/lib/teks";

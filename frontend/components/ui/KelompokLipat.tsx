@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · KELOMPOK LIPAT — kelompok yang bisa dibuka-tutup (accordion)
 "use client";
 
 import React, { useCallback, useState } from "react";

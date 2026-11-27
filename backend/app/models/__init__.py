@@ -7,6 +7,7 @@ from app.models.riwayat_percobaan import RiwayatPercobaan
 from app.models.paket_ujian import PaketUjian, PaketUjianButir
 from app.models.jawaban_siswa import JawabanSiswa
 from app.models.kode_masuk import KodeMasuk
+from app.models.laporan_analisis import LaporanAnalisis
 
 __all__ = [
     "User",
@@ -21,4 +22,5 @@ __all__ = [
     "PaketUjianButir",
     "JawabanSiswa",
     "KodeMasuk",
+    "LaporanAnalisis",
 ]

@@ -1,3 +1,4 @@
+# INI ADALAH BACKEND DARI DEBAT AGEN · PENJAGA SOAL MANDIRI — pemeriksa soal agar tidak merujuk langsung ke materi (dipanggil dari orchestrator.py)
 """Penjaga soal mandiri.
 
 Siswa mengerjakan ujian tanpa melihat materi, jadi pertanyaan dan opsi tidak boleh merujuk ke

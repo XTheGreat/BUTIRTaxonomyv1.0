@@ -1,3 +1,4 @@
+# INI ADALAH BACKEND DARI DEBAT AGEN · KRITIKUS — agen yang mengkritik draf butir soal (dipanggil dari orchestrator.py)
 import json
 from app.services.agents.base import panggil_llm
 from app.services.agents.skema import validasi_kritik

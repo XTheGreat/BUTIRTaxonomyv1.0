@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · METER PIP — indikator titik progres
 "use client";
 
 import React from "react";

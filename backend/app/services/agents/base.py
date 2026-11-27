@@ -1,3 +1,4 @@
+# INI ADALAH BACKEND DARI DEBAT AGEN · DASAR PANGGILAN LLM — klien LLM, rotasi kunci API, dan pencatatan panggilan (dipanggil dari orchestrator.py)
 import json
 import asyncio
 import logging

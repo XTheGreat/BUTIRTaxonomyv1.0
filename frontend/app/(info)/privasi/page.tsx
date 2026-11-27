@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · HALAMAN PRIVASI (/privasi) — halaman kebijakan privasi
 import type { Metadata } from "next";
 import { metadataPublik } from "@/lib/seo";
 import PrivasiIsi from "./PrivasiIsi";

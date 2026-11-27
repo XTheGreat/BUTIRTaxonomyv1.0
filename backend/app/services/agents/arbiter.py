@@ -1,3 +1,4 @@
+# INI ADALAH BACKEND DARI DEBAT AGEN · ARBITER — agen yang memutuskan konsensus antarronde (dipanggil dari orchestrator.py)
 import json
 from app.services.agents.base import panggil_llm
 from app.services.agents.mandiri import temukan_rujukan_materi

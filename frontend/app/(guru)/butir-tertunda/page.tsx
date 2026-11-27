@@ -1,3 +1,4 @@
+// [UI] HALAMAN · BUTIR TERTUNDA (/butir-tertunda)
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -177,6 +178,7 @@ export default function ButirTertundaPage() {
     const nomorHalaman = susunNomorHalaman(halamanAktif, jumlahHalaman);
 
     return (
+      // [UI] BUTIR TERTUNDA · NAVIGASI HALAMAN (PAGINATION)
       <nav
         aria-label={label}
         className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -389,6 +391,8 @@ export default function ButirTertundaPage() {
         ) : riwayat.length === 0 ? (
           <p className="text-xs text-[var(--ink-muted)]">{t.tertunda.belumAdaPercobaan}</p>
         ) : (
+          // [UI] BUTIR TERTUNDA · TABEL RIWAYAT PERCOBAAN BUTIR
+          // ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/{butir_id}/riwayat · cari komentar: INI ADALAH BACKEND DARI RIWAYAT PERCOBAAN BUTIR
           <table className="w-full border-collapse border border-[var(--line-strong)] bg-[var(--canvas)] text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--line-strong)] bg-[var(--surface)] text-[11px] text-[var(--ink)]">
@@ -432,6 +436,7 @@ export default function ButirTertundaPage() {
 
   return (
     <div>
+      {/* [UI] BUTIR TERTUNDA · HEADER HALAMAN */}
       <PageHeader
         title={t.tertunda.judul}
         description={t.tertunda.deskripsi}
@@ -487,12 +492,18 @@ export default function ButirTertundaPage() {
             {t.tertunda.memuat}
           </div>
         ) : items.length === 0 ? (
+          // [UI] BUTIR TERTUNDA · TAMPILAN KOSONG
           <EmptyState
             title={t.tertunda.kosongJudul}
             description={t.tertunda.kosongDeskripsi}
           />
         ) : (
           <>
+            {/* [UI] BUTIR TERTUNDA · TABEL BUTIR PERLU DIULANG */}
+            {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/tertunda · cari komentar: INI ADALAH BACKEND DARI TABEL BUTIR TERTUNDA */}
+            {/* ↳ terdapat backend di file backend/app/routers/butir.py → POST /api/butir/{butir_id}/retry · cari komentar: INI ADALAH BACKEND DARI TABEL BUTIR TERTUNDA */}
+            {/* ↳ terdapat backend di file backend/app/routers/butir.py → POST /api/butir/{butir_id}/stop · cari komentar: INI ADALAH BACKEND DARI TABEL BUTIR TERTUNDA */}
+            {/* ↳ link (href) ke /debat/[butirId] → file frontend/app/(guru)/debat/[butirId]/page.tsx */}
             <Table
               data={itemsPerluDiulangTerlihat}
               columns={columns}
@@ -514,6 +525,9 @@ export default function ButirTertundaPage() {
         </div>
       ) : (
         <>
+          {/* [UI] BUTIR TERTUNDA · TABEL RIWAYAT BUTIR DIULANG */}
+          {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/diulang · cari komentar: INI ADALAH BACKEND DARI TABEL BUTIR DIULANG */}
+          {/* ↳ link (href) ke /debat/[butirId] → file frontend/app/(guru)/debat/[butirId]/page.tsx */}
           <Table
             data={itemsRiwayatTerlihat}
             columns={diulangColumns}
@@ -531,6 +545,8 @@ export default function ButirTertundaPage() {
         </>
       )}
 
+      {/* [UI] BUTIR TERTUNDA · DIALOG KONFIRMASI ULANGI MASSAL */}
+      {/* ↳ terdapat backend di file backend/app/routers/butir.py → POST /api/butir/retry-semua · cari komentar: INI ADALAH BACKEND DARI ULANGI SEMUA BUTIR TERTUNDA */}
       <ConfirmDialog
         open={confirmBulk}
         title={t.tertunda.konfirmasiJudul}

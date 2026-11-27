@@ -1,3 +1,4 @@
+// [UI] HALAMAN · LOG LLM (/log-llm)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -80,6 +81,7 @@ export default function LogLLMPage() {
   function navigasiLog(className = "") {
     if (jumlahHalamanLog <= 1) return null;
     return (
+      // [UI] LOG LLM · NAVIGASI HALAMAN (PAGINATION)
       <nav aria-label={t.terbaru.navigasiHalaman} className={`flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5 text-xs text-[var(--ink-muted)] ${className}`}>
         <span>{t.terbaru.rentang(awalLog, akhirLog, totalLog)}</span>
         <div className="flex items-center justify-end gap-1">
@@ -126,6 +128,7 @@ export default function LogLLMPage() {
 
   return (
     <div>
+      {/* [UI] LOG LLM · HEADER HALAMAN */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -167,6 +170,8 @@ export default function LogLLMPage() {
               </div>
             )}
 
+            {/* [UI] LOG LLM · KARTU RINGKASAN PENGGUNAAN LLM */}
+            {/* ↳ terdapat backend di file backend/app/routers/log_llm.py → GET /api/log-llm/ringkasan · cari komentar: INI ADALAH BACKEND DARI LOG LLM RINGKASAN */}
             <section className="border border-[var(--line)] bg-[var(--surface)] grid grid-cols-2 sm:grid-cols-4 divide-x divide-[var(--line)]">
               {[
                 { label: t.ringkasan.permintaan, nilai: angka(ringkasan.total_permintaan), ket: t.ringkasan.hariTerakhir(hari) },
@@ -208,11 +213,13 @@ export default function LogLLMPage() {
             )}
 
             {ringkasan.admin && (
+            // [UI] LOG LLM · BAGIAN PENUGASAN MODEL
             <section>
               <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
                 {t.penugasan.judul}
               </h2>
               <div className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+                {/* [UI] LOG LLM · TABEL PENUGASAN MODEL */}
                 <table className="w-full text-left text-sm border-collapse">
                   <thead className="bg-[var(--surface)] border-b border-[var(--line)]">
                     <tr className="text-xs text-[var(--ink-muted)]">
@@ -252,6 +259,7 @@ export default function LogLLMPage() {
             </section>
             )}
 
+            {/* [UI] LOG LLM · BAGIAN REKAP LOG */}
             <section>
               <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
                 {t.rekap.judul}
@@ -267,6 +275,8 @@ export default function LogLLMPage() {
                     teks={t.rekap.grafik}
                   />
                   <div className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+                    {/* [UI] LOG LLM · TABEL REKAP LOG */}
+                    {/* ↳ terdapat backend di file backend/app/routers/log_llm.py → GET /api/log-llm/ringkasan · cari komentar: INI ADALAH BACKEND DARI LOG LLM RINGKASAN */}
                     <table className="w-full text-left text-sm border-collapse">
                       <thead className="bg-[var(--surface)] border-b border-[var(--line)]">
                         <tr className="text-xs text-[var(--ink-muted)]">
@@ -303,6 +313,7 @@ export default function LogLLMPage() {
               )}
             </section>
 
+            {/* [UI] LOG LLM · BAGIAN LOG TERBARU */}
             <section>
               <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--line)] pb-2 mb-3">
                 <h2 className="font-serif text-lg font-normal text-[var(--ink)]">{t.terbaru.judul}</h2>
@@ -349,6 +360,8 @@ export default function LogLLMPage() {
               ) : (
                 <>
                   <div className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+                    {/* [UI] LOG LLM · TABEL LOG TERBARU */}
+                    {/* ↳ terdapat backend di file backend/app/routers/log_llm.py → GET /api/log-llm/halaman · cari komentar: INI ADALAH BACKEND DARI LOG LLM TERBARU */}
                     <table className="w-full text-left text-sm border-collapse">
                       <thead className="bg-[var(--surface)] border-b border-[var(--line)]">
                         <tr className="text-xs text-[var(--ink-muted)]">

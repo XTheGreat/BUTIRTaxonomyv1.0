@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · INPUT — kolom input teks umum
 import React from "react";
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {

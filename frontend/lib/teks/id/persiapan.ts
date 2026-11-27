@@ -11,6 +11,10 @@ const persiapan = {
     ukuranMelebihi: (mb: number) => `Ukuran berkas melebihi batas ${mb} MB.`,
     pilihBerkasDulu: "Silakan pilih file materi terlebih dahulu.",
     gagalUnggah: "Gagal mengunggah materi.",
+    berhasilDiproses: (judul: string, potongan: number | null) =>
+      potongan === null
+        ? `Materi "${judul}" berhasil diproses dan tersimpan.`
+        : `Materi "${judul}" berhasil diproses: ${potongan} potongan teks tersimpan dan siap dipakai menyusun butir soal.`,
     unggah: {
       judul: "Unggah Materi Baru",
       keterangan:
@@ -30,7 +34,7 @@ const persiapan = {
       tombolUnggah: "Unggah & Simpan Materi",
     },
     daftar: {
-      judul: "Daftar Materi Terdaftar",
+      judul: "List Materi Terdaftar",
       jumlahDokumen: (n: number) => `${n} dokumen tersimpan`,
       kosongJudul: "Belum ada materi pembelajaran",
       kosongDeskripsi:
@@ -92,7 +96,7 @@ const persiapan = {
     },
     jumlahButir: {
       label: "Jumlah Target Butir Soal",
-      bantuan: "Direkomendasikan 5–15 butir per siklus telaah deliberatif",
+      bantuan: "Rekomendasi: 5–15 butir per siklus telaah deliberatif",
     },
     distribusi: {
       label: "Distribusi Tingkat Kognitif Bloom (%)",

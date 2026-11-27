@@ -1,3 +1,4 @@
+// [UI] HALAMAN · HISTORY DEBAT (/history)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -28,6 +29,7 @@ export default function HistoryPage() {
 
   return (
     <div>
+      {/* [UI] HISTORY DEBAT · HEADER HALAMAN */}
       <PageHeader
         title={t.history.judul}
         description={t.history.deskripsi}
@@ -38,12 +40,15 @@ export default function HistoryPage() {
           {t.history.memuat}
         </div>
       ) : !data ? (
+        // [UI] HISTORY DEBAT · TAMPILAN KOSONG
         <EmptyState
           title={t.history.kosongJudul}
           description={t.history.kosongDeskripsi}
         />
       ) : (
         <div className="space-y-6">
+          {/* [UI] HISTORY DEBAT · KARTU RIWAYAT DEBAT PER KISI-KISI */}
+          {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/history-terakhir · cari komentar: INI ADALAH BACKEND DARI HISTORY DEBAT */}
           <section className="border border-[var(--line)] bg-[var(--surface)] p-5 rounded-md space-y-4">
             <div>
               <h2 className="font-serif text-lg font-normal text-[var(--ink)] leading-snug">

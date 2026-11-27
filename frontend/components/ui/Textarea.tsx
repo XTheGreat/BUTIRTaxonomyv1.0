@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TEXTAREA — kolom input teks panjang
 import React, { useEffect, useRef, useCallback, useImperativeHandle } from "react";
 
 export interface TextareaProps

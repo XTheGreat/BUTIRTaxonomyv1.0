@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · ISI TENTANG — isi teks halaman tentang
 "use client";
 
 import HalamanInfo, { Bagian } from "@/components/layout/HalamanInfo";

@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · HALAMAN SYARAT (/syarat) — halaman syarat dan ketentuan
 import type { Metadata } from "next";
 import { metadataPublik } from "@/lib/seo";
 import SyaratIsi from "./SyaratIsi";

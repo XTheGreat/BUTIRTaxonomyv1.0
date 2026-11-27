@@ -274,19 +274,14 @@ h1, h2, h3, h4, h5, h6 {
    kiri atas ke kanan bawah. Di layar kecil dan saat gerak dikurangi (data-statis) panel langsung terbalik. */
 .alur-panel {
   --alur-bg: transparent;
-  --alur-garis: color-mix(in srgb, var(--ink-on-accent) 25%, transparent);
   --alur-teks: var(--ink-on-accent);
   --alur-bulat-bg: var(--ink-on-accent);
   --alur-bulat-teks: var(--accent);
   --alur-penghubung: color-mix(in srgb, var(--ink-on-accent) 45%, transparent);
 }
-.alur-panel[data-selesai="true"] {
-  --alur-garis: transparent;
-}
 .alur-terbalik,
 .alur-panel[data-statis="true"] {
   --alur-bg: var(--ink-on-accent);
-  --alur-garis: transparent;
   --alur-teks: var(--accent);
   --alur-bulat-bg: var(--accent);
   --alur-bulat-teks: var(--ink-on-accent);
@@ -295,7 +290,6 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 1023.98px) {
   .alur-panel {
     --alur-bg: var(--ink-on-accent);
-    --alur-garis: transparent;
     --alur-teks: var(--accent);
     --alur-bulat-bg: var(--accent);
     --alur-bulat-teks: var(--ink-on-accent);
@@ -305,6 +299,19 @@ h1, h2, h3, h4, h5, h6 {
 /* Kursor ketik mengikuti warna teks panel (di atas latar hijau kursor hijau tidak akan terlihat). */
 .alur-panel .kursor-ketik {
   background-color: var(--alur-teks);
+}
+
+/* Bingkai digambar dari pojok kiri atas searah jarum jam: pathLength=1 pada <rect>, dasharray 1, offset 1 -> 0. */
+.alur-bingkai {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: alur-gambar-bingkai 1.2s ease-in-out forwards;
+}
+@keyframes alur-gambar-bingkai {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alur-bingkai { animation: none; stroke-dashoffset: 0; }
 }
 
 /* Tepi sapuan lembut 45 derajat: topeng 2,5x ukuran elemen digeser dari pojok kanan bawah (tersembunyi)

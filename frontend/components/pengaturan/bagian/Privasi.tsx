@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENGATURAN · BAGIAN PRIVASI — tab privasi pada dialog pengaturan
 "use client";
 
 import { useState } from "react";

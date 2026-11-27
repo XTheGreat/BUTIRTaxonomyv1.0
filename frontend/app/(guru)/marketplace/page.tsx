@@ -1,3 +1,4 @@
+// [UI] HALAMAN · MARKETPLACE (/marketplace)
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -183,6 +184,7 @@ export default function MarketplacePage() {
 
   return (
     <div>
+      {/* [UI] MARKETPLACE · HEADER HALAMAN */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -281,6 +283,10 @@ export default function MarketplacePage() {
 
       {tab === "jual" && (
         <div className="space-y-8">
+          {/* [UI] MARKETPLACE · FORM TERBITKAN PAKET JUAL */}
+          {/* ↳ terdapat backend di file backend/app/routers/marketplace.py → POST /api/marketplace/listing · cari komentar: INI ADALAH BACKEND DARI TERBITKAN LISTING MARKETPLACE */}
+          {/* ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal · cari komentar: INI ADALAH BACKEND DARI TERBITKAN LISTING MARKETPLACE */}
+          {/* ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal/kelompok · cari komentar: INI ADALAH BACKEND DARI TERBITKAN LISTING MARKETPLACE */}
           <form onSubmit={terbitkan} className="w-full min-w-0 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_160px] gap-4">
               <div className="flex flex-col gap-1">
@@ -392,6 +398,9 @@ export default function MarketplacePage() {
             )}
           </form>
 
+          {/* [UI] MARKETPLACE · BAGIAN BANK SAYA YANG DIJUAL */}
+          {/* ↳ terdapat backend di file backend/app/routers/marketplace.py → GET /api/marketplace/listing · cari komentar: INI ADALAH BACKEND DARI LISTING MARKETPLACE SAYA */}
+          {/* ↳ terdapat backend di file backend/app/routers/marketplace.py → PUT /api/marketplace/listing/{listing_id} · cari komentar: INI ADALAH BACKEND DARI LISTING MARKETPLACE SAYA */}
           <section>
             <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
               {t.bankSayaDijual}
@@ -400,6 +409,7 @@ export default function MarketplacePage() {
               <p className="text-xs text-[var(--ink-muted)]">{t.belumDiterbitkan}</p>
             ) : (
               <div className="border border-[var(--line-strong)] bg-[var(--canvas)] overflow-x-auto">
+                {/* [UI] MARKETPLACE · TABEL MARKETPLACE (1) */}
                 <table className="w-full text-left text-sm border-collapse">
                   <thead className="bg-[var(--surface)] border-b border-[var(--line-strong)]">
                     <tr className="text-xs text-[var(--ink-muted)]">
@@ -442,6 +452,10 @@ export default function MarketplacePage() {
       {tab === "transaksi" && rekap && (
         <div className="space-y-8">
           {admin && (
+            // [UI] MARKETPLACE · BAGIAN MENUNGGU KONFIRMASI (ADMIN)
+            // ↳ terdapat backend di file backend/app/routers/marketplace.py → GET /api/marketplace/transaksi · cari komentar: INI ADALAH BACKEND DARI KONFIRMASI TRANSAKSI MARKETPLACE
+            // ↳ terdapat backend di file backend/app/routers/marketplace.py → PUT /api/marketplace/transaksi/{transaksi_id}/konfirmasi · cari komentar: INI ADALAH BACKEND DARI KONFIRMASI TRANSAKSI MARKETPLACE
+            // ↳ terdapat backend di file backend/app/routers/marketplace.py → PUT /api/marketplace/transaksi/{transaksi_id}/batalkan · cari komentar: INI ADALAH BACKEND DARI KONFIRMASI TRANSAKSI MARKETPLACE
             <section>
               <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
                 {t.menungguKonfirmasi}
@@ -450,6 +464,7 @@ export default function MarketplacePage() {
                 <p className="text-xs text-[var(--ink-muted)]">{t.tidakAdaPesanan}</p>
               ) : (
                 <div className="border border-[var(--line-strong)] bg-[var(--canvas)] overflow-x-auto">
+                  {/* [UI] MARKETPLACE · TABEL MARKETPLACE (2) */}
                   <table className="w-full text-left text-sm border-collapse">
                     <thead className="bg-[var(--surface)] border-b border-[var(--line-strong)]">
                       <tr className="text-xs text-[var(--ink-muted)]">
@@ -494,11 +509,15 @@ export default function MarketplacePage() {
             </section>
           )}
 
+          {/* [UI] MARKETPLACE · BAGIAN PEMBELIAN SAYA */}
+          {/* ↳ terdapat backend di file backend/app/routers/marketplace.py → GET /api/marketplace/transaksi/saya · cari komentar: INI ADALAH BACKEND DARI PEMBELIAN MARKETPLACE */}
           <section>
             <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">{t.pembelianSaya}</h2>
             <DaftarTransaksi data={rekap.pembelian} kosong={t.belumAdaPembelian} />
           </section>
 
+          {/* [UI] MARKETPLACE · BAGIAN PENJUALAN SAYA */}
+          {/* ↳ terdapat backend di file backend/app/routers/marketplace.py → GET /api/marketplace/transaksi/saya · cari komentar: INI ADALAH BACKEND DARI PENJUALAN MARKETPLACE */}
           <section>
             <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
               {t.penjualanSaya}
@@ -528,6 +547,7 @@ function DaftarTransaksi({
   if (data.length === 0) return <p className="text-xs text-[var(--ink-muted)]">{kosong}</p>;
   return (
     <div className="border border-[var(--line-strong)] bg-[var(--canvas)] overflow-x-auto">
+      {/* [UI] MARKETPLACE · TABEL TRANSAKSI MARKETPLACE */}
       <table className="w-full text-left text-sm border-collapse">
         <thead className="bg-[var(--surface)] border-b border-[var(--line-strong)]">
           <tr className="text-xs text-[var(--ink-muted)]">

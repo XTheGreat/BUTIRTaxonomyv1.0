@@ -1,3 +1,4 @@
+// [UI] HALAMAN · LAPORAN ANALISIS BUTIR (/laporan/[ujianId])
 "use client";
 
 import { Fragment, useEffect, useState, use } from "react";
@@ -62,6 +63,12 @@ export default function LaporanPage({
     return selisih >= 0.25 || (dayaBedaAda && item.daya_beda < 0.2);
   };
   const butirPerluTinjau = laporan.analisis_butir.filter(perluDitinjau).length;
+  const perhatian = (laporan.perhatian_khusus ?? [])
+    .map((id) => {
+      const indeks = laporan.analisis_butir.findIndex((b) => b.butir_id === id);
+      return indeks >= 0 ? { item: laporan.analisis_butir[indeks], nomor: indeks + 1 } : null;
+    })
+    .filter((x): x is { item: LaporanButir; nomor: number } => x !== null);
   const statistik = laporan.statistik_skor;
   const kr20 = laporan.reliabilitas?.kr20 ?? null;
   const jumlahButir = laporan.analisis_butir.length;
@@ -75,6 +82,8 @@ export default function LaporanPage({
 
   return (
     <div>
+      {/* [UI] LAPORAN ANALISIS BUTIR · HEADER HALAMAN */}
+      {/* ↳ link (href) ke /ujian/[id] → file frontend/app/(guru)/ujian/[id]/page.tsx */}
       <PageHeader
         title={t.laporan.judul(laporan.judul)}
         description={t.laporan.deskripsi}
@@ -191,6 +200,35 @@ export default function LaporanPage({
         )}
       </div>
 
+      {perhatian.length > 0 && (
+        // [UI] LAPORAN ANALISIS BUTIR · BLOK PERHATIAN KHUSUS (SELISIH PREDIKSI TERBESAR)
+        // ↳ terdapat backend di file backend/app/routers/laporan.py → GET /api/ujian/{ujian_id}/laporan · cari komentar: INI ADALAH BACKEND DARI LAPORAN ANALISIS BUTIR
+        <section className="mb-8 border border-[var(--status-ditandai)]/30 bg-[var(--status-ditandai-bg)] p-4">
+          <h2 className="font-serif text-base font-normal text-[var(--ink)]">
+            {t.laporan.perhatianKhusus.judul}
+          </h2>
+          <p className="mb-2 text-xs text-[var(--ink-muted)]">{t.laporan.perhatianKhusus.ket}</p>
+          <ul className="space-y-1 font-mono text-xs tabular-nums text-[var(--ink)]">
+            {perhatian.map(({ item, nomor }) => (
+              <li key={item.butir_id} className="flex flex-wrap gap-x-3">
+                <span>
+                  {t.laporan.perhatianKhusus.baris(
+                    nomor,
+                    Math.round((item.prediksi_kesukaran ?? 0) * 100),
+                    Math.round(item.tingkat_kesukaran_aktual * 100),
+                  )}
+                </span>
+                <span className="text-[var(--status-ditandai)]">
+                  {t.laporan.perhatianKhusus.selisih(Math.round((item.selisih_prediksi ?? 0) * 100))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* [UI] LAPORAN ANALISIS BUTIR · BAGIAN KALIBRASI BUTIR */}
+      {/* ↳ terdapat backend di file backend/app/routers/laporan.py → GET /api/ujian/{ujian_id}/laporan · cari komentar: INI ADALAH BACKEND DARI LAPORAN ANALISIS BUTIR */}
       <section className="space-y-4">
         <div className="flex items-baseline justify-between border-b border-[var(--line)] pb-2">
           <h2 className="font-serif text-lg font-normal text-[var(--ink)]">
@@ -198,10 +236,14 @@ export default function LaporanPage({
           </h2>
           <span className="text-xs text-[var(--ink-muted)] font-mono">
             {t.laporan.butirNaskah(laporan.analisis_butir.length)}
+            {laporan.disimpan_pada &&
+              ` · ${t.laporan.disimpan(new Date(laporan.disimpan_pada).toLocaleString())}`}
           </span>
         </div>
 
         <div className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+          {/* [UI] LAPORAN ANALISIS BUTIR · TABEL KALIBRASI BUTIR (PREDIKSI vs AKTUAL) */}
+          {/* ↳ terdapat backend di file backend/app/routers/laporan.py → GET /api/ujian/{ujian_id}/laporan · cari komentar: INI ADALAH BACKEND DARI LAPORAN ANALISIS BUTIR */}
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-[var(--surface)] border-b border-[var(--line)]">
               <tr>
@@ -366,6 +408,8 @@ export default function LaporanPage({
                                 </span>
                               )}
                             </div>
+                            {/* [UI] LAPORAN ANALISIS BUTIR · TABEL PENGECOH (DETAIL BUTIR) */}
+                            {/* ↳ terdapat backend di file backend/app/routers/laporan.py → GET /api/ujian/{ujian_id}/laporan · cari komentar: INI ADALAH BACKEND DARI LAPORAN ANALISIS BUTIR */}
                             <table className="w-full border-collapse text-left font-mono text-xs tabular-nums">
                               <thead>
                                 <tr className="border-b border-[var(--line)] text-[var(--ink-muted)]">

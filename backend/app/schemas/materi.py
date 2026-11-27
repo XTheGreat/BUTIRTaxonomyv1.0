@@ -13,6 +13,11 @@ class MateriResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class MateriDiunggahResponse(MateriResponse):
+    # Jumlah potongan teks yang tersimpan; dipakai halaman Materi untuk konfirmasi "berhasil diproses".
+    jumlah_potongan: int
+
+
 class MateriChunkResponse(BaseModel):
     id: uuid.UUID
     materi_id: uuid.UUID

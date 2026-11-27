@@ -21,6 +21,10 @@ from app.services.paket import pastikan_ekspor
 router = APIRouter(prefix="/api/bank-soal", tags=["bank-soal"])
 
 
+# INI ADALAH BACKEND DARI RAKIT UJIAN (dipakai di frontend/app/(guru)/rakit-ujian/page.tsx)
+# INI ADALAH BACKEND DARI RINGKASAN BLOOM (dipakai di frontend/app/(guru)/dashboard/page.tsx)
+# INI ADALAH BACKEND DARI TABEL BANK SOAL (dipakai di frontend/app/(guru)/bank-soal/page.tsx)
+# INI ADALAH BACKEND DARI TERBITKAN LISTING MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
 @router.get("", response_model=list[ButirSoalResponse])
 async def list_bank_soal(
     guru: User = Depends(get_current_guru),
@@ -81,6 +85,37 @@ async def kelompok_bank_soal(
     return hasil
 
 
+# INI ADALAH BACKEND DARI CEK PENGGUNAAN BUTIR (dipakai di frontend/app/(guru)/bank-soal/page.tsx)
+@router.get("/{butir_id}/penggunaan")
+async def penggunaan_butir(
+    butir_id: uuid.UUID,
+    guru: User = Depends(get_current_guru),
+    db: AsyncSession = Depends(get_db),
+):
+    """Cek apakah butir dipakai paket ujian aktif (dasar keputusan hapus di UI)."""
+    ada = await db.execute(
+        select(ButirSoal.id)
+        .join(KisiKisi, KisiKisi.id == ButirSoal.kisi_kisi_id)
+        .where(ButirSoal.id == butir_id, KisiKisi.guru_id == guru.id)
+    )
+    if not ada.first():
+        raise Galat(404, "bank_soal_butir_tidak_ditemukan", "Butir tidak ditemukan")
+
+    paket = (
+        await db.execute(
+            select(PaketUjian.id, PaketUjian.judul)
+            .join(PaketUjianButir, PaketUjianButir.paket_ujian_id == PaketUjian.id)
+            .where(PaketUjianButir.butir_id == butir_id, PaketUjian.status == "aktif")
+            .order_by(PaketUjian.judul)
+        )
+    ).all()
+    return {
+        "dipakai_aktif": bool(paket),
+        "paket_aktif": [{"id": str(pid), "judul": judul} for pid, judul in paket],
+    }
+
+
+# INI ADALAH BACKEND DARI HAPUS BUTIR BANK SOAL (dipakai di frontend/app/(guru)/bank-soal/page.tsx)
 @router.delete("/{butir_id}")
 async def delete_from_bank(
     butir_id: uuid.UUID,
@@ -114,6 +149,7 @@ async def delete_from_bank(
     return {"detail": "Butir dihapus"}
 
 
+# INI ADALAH BACKEND DARI EKSPOR BANK SOAL (dipakai di frontend/app/(guru)/bank-soal/page.tsx)
 @router.get("/export")
 async def export_bank_soal(
     format: str = Query("json", description="json, txt, pdf, atau docx"),

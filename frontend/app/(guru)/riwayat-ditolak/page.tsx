@@ -1,3 +1,4 @@
+// [UI] HALAMAN · RIWAYAT DITOLAK (/riwayat-ditolak)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -59,6 +60,7 @@ export default function RiwayatDitolakPage() {
   }
 
   const navigasiHalaman = jumlahHalaman > 1 && (
+    // [UI] RIWAYAT DITOLAK · NAVIGASI HALAMAN (PAGINATION)
     <nav
       aria-label={t.navigasiHalaman}
       className="flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -171,6 +173,7 @@ export default function RiwayatDitolakPage() {
 
   return (
     <div>
+      {/* [UI] RIWAYAT DITOLAK · HEADER HALAMAN */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -185,12 +188,16 @@ export default function RiwayatDitolakPage() {
       {loading ? (
         <p className="font-mono text-xs text-[var(--ink-muted)]">{t.memuat}</p>
       ) : items.length === 0 ? (
+        // [UI] RIWAYAT DITOLAK · TAMPILAN KOSONG
         <EmptyState
           title={t.kosongJudul}
           description={t.kosongDeskripsi}
         />
       ) : (
+        // [UI] RIWAYAT DITOLAK · BAGIAN TABEL RIWAYAT DITOLAK
         <section id="riwayat-ditolak" className="space-y-2">
+          {/* [UI] RIWAYAT DITOLAK · TABEL RIWAYAT DITOLAK */}
+          {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/ditolak · cari komentar: INI ADALAH BACKEND DARI RIWAYAT DITOLAK */}
           <Table data={butirTerlihat} columns={columns} />
           {navigasiHalaman}
         </section>

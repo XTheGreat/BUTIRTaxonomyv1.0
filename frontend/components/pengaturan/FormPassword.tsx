@@ -1,3 +1,5 @@
+// [UI] KOMPONEN · FORM GANTI PASSWORD — ganti kata sandi di pengaturan
+// ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/ganti-password · cari komentar: INI ADALAH BACKEND DARI GANTI PASSWORD
 "use client";
 
 import { useState } from "react";

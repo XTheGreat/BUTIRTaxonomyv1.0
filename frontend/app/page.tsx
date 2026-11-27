@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · HALAMAN AWAL (/) — pengalih ke login atau dashboard
 "use client";
 
 import { useEffect } from "react";

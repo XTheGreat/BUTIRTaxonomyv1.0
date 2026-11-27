@@ -19,6 +19,7 @@ router = APIRouter(prefix="/api/kisi-kisi", tags=["generasi"])
 alt_router = APIRouter(prefix="/api/generasi", tags=["generasi-alt"])
 
 
+# INI ADALAH BACKEND DARI MULAI GENERASI BUTIR (dipakai di frontend/app/(guru)/kisi-kisi/page.tsx)
 @router.post("/{kisi_kisi_id}/generate", status_code=202)
 @alt_router.post("/{kisi_kisi_id}/generate", status_code=202)
 async def trigger_generation(
@@ -41,6 +42,7 @@ async def trigger_generation(
         raise Galat(409, "generasi_sudah_dijalankan", "Generasi untuk kisi-kisi ini sudah pernah dijalankan")
 
     await pastikan_kuota_soal(db, guru, kk.jumlah_butir)
+    # lanjut ke logika debat agen: services/agents/orchestrator.py → jalankan_generasi (cari: INI ADALAH BACKEND DARI DEBAT AGEN)
     background_tasks.add_task(jalankan_generasi, kisi_kisi_id)
     return {
         "detail": "Proses deliberasi 4 agen AI dimulai di latar belakang",
@@ -48,6 +50,8 @@ async def trigger_generation(
     }
 
 
+# INI ADALAH BACKEND DARI PROGRES GENERASI BUTIR (dipakai di frontend/app/(guru)/generasi/[kisiKisiId]/page.tsx)
+# INI ADALAH BACKEND DARI INDIKATOR GENERASI TOPBAR (dipakai di frontend/components/layout/Topbar.tsx)
 @router.get("/{kisi_kisi_id}/status")
 @alt_router.get("/{kisi_kisi_id}/status")
 async def get_generation_status(

@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · LAYOUT AKAR — kerangka HTML aplikasi, font, dan provider global
 import "./globals.css";
 import { Metadata } from "next";
 import Script from "next/script";

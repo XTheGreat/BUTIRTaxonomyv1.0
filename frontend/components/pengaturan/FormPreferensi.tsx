@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · FORM PREFERENSI — preferensi pengguna di pengaturan
 "use client";
 
 import { useState } from "react";

@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · LATAR PERPUSTAKAAN — gambar latar halaman auth
 import Image from "next/image";
 import latar from "@/gambar/latar-perpustakaan.avif";
 

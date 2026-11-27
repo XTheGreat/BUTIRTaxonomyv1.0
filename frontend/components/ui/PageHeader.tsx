@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · HEADER HALAMAN — judul, deskripsi, dan aksi di atas tiap halaman
 "use client";
 
 import React from "react";

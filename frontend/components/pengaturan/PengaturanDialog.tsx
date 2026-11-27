@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · DIALOG PENGATURAN — jendela pengaturan (akun, tampilan, bahasa, privasi, panduan)
 "use client";
 
 import { useEffect, useRef } from "react";

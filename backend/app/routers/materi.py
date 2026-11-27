@@ -5,7 +5,7 @@ from sqlalchemy import select
 from app.database import get_db
 from app.models.user import User
 from app.models.materi import Materi, MateriChunk
-from app.schemas.materi import MateriResponse
+from app.schemas.materi import MateriDiunggahResponse, MateriResponse
 from app.core.deps import get_current_guru
 from app.core.galat import Galat
 from app.services.chunking import chunk_text
@@ -24,7 +24,8 @@ FORMAT_DIDUKUNG = {".pdf", ".docx", ".txt", ".md", ".text"}
 MAKS_UKURAN_BYTE = 10 * 1024 * 1024
 
 
-@router.post("", response_model=MateriResponse, status_code=201)
+# INI ADALAH BACKEND DARI UNGGAH MATERI (dipakai di frontend/app/(guru)/materi/page.tsx)
+@router.post("", response_model=MateriDiunggahResponse, status_code=201)
 async def upload_materi(
     judul: str = Form(...),
     file: UploadFile = File(...),
@@ -102,9 +103,13 @@ async def upload_materi(
 
     await db.commit()
     await db.refresh(materi)
-    return MateriResponse.model_validate(materi)
+    return MateriDiunggahResponse(
+        **MateriResponse.model_validate(materi).model_dump(), jumlah_potongan=len(chunks)
+    )
 
 
+# INI ADALAH BACKEND DARI FORM KISI-KISI (dipakai di frontend/app/(guru)/kisi-kisi/page.tsx)
+# INI ADALAH BACKEND DARI TABEL MATERI (dipakai di frontend/app/(guru)/materi/page.tsx)
 @router.get("", response_model=list[MateriResponse])
 async def list_materi(
     guru: User = Depends(get_current_guru),
@@ -135,6 +140,7 @@ async def get_chunks_count(
     return {"count": len(chunks.scalars().all())}
 
 
+# INI ADALAH BACKEND DARI HAPUS MATERI (dipakai di frontend/app/(guru)/materi/page.tsx)
 @router.delete("/{materi_id}", status_code=204)
 async def delete_materi(
     materi_id: uuid.UUID,

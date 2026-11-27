@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TOMBOL — tombol umum (primary, secondary, dll.)
 import React from "react";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

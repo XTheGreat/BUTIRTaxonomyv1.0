@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · BADGE STATUS — label status butir (Accepted, Flagged, dll.)
 "use client";
 
 import React from "react";

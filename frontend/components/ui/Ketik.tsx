@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · EFEK KETIK — teks dengan animasi mengetik
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";

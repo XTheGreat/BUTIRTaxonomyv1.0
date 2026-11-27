@@ -1,14 +1,20 @@
+// [UI] KOMPONEN · ANIMASI ALUR KERJA — animasi alur kerja pada halaman auth/landing
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTeks } from "@/lib/teks";
 
 const KECEPATAN_KETIK = 22;
+// Bingkai digambar mengelilingi panel selama ini (harus sama dengan durasi .alur-bingkai di globals.css),
+// baru setelah garisnya menutup panel diisi putih. Radius sama dengan rounded-lg (8 px).
+const DURASI_BINGKAI_MS = 1200;
+const RADIUS_PX = 8;
 
-// Warna panel dikendalikan variabel --alur-* (app/globals.css). Saat animasi mengetik selesai, lapisan
-// kedua berisi salinan isi yang sama dengan warna terbalik (latar hijau BUTIR, semua isi putih)
-// disapukan di atasnya secara diagonal dari kiri atas ke kanan bawah. Di layar kecil dan saat gerak
-// dikurangi tidak ada animasi, sehingga panel langsung tampil dalam warna terbalik.
+// Warna panel dikendalikan variabel --alur-* (app/globals.css). Urutan setelah ketikan selesai:
+// (1) bingkai tipis digambar pelan-pelan mengelilingi panel dari pojok kiri atas searah jarum jam sampai
+// menutup, lalu (2) lapisan kedua berisi salinan isi yang sama dengan warna terbalik (latar putih, isi
+// hijau BUTIR) disapukan di atasnya secara diagonal dari kiri atas ke kanan bawah. Di layar kecil dan saat
+// gerak dikurangi tidak ada animasi, sehingga panel langsung tampil dalam warna terbalik.
 //
 // Tinggi tiap langkah dipesan sejak awal: teks lengkap dirender tak terlihat di sel grid yang sama dengan
 // teks yang sedang diketik, sehingga garis penghubung antarbulatan sudah sepanjang akhirnya dan tidak
@@ -22,6 +28,9 @@ export default function AlurKerjaAnimasi() {
   );
   const [reduksi, setReduksi] = useState(false);
   const [selesai, setSelesai] = useState(false);
+  const [bingkai, setBingkai] = useState(false);
+  const [ukuran, setUkuran] = useState({ w: 0, h: 0 });
+  const panelRef = useRef<HTMLElement>(null);
 
   const [judul, setJudul] = useState("");
   const [bulatTampil, setBulatTampil] = useState<boolean[]>([false, false, false]);
@@ -71,6 +80,7 @@ export default function AlurKerjaAnimasi() {
         await tampak();
 
         setSelesai(false);
+        setBingkai(false);
         setJudul("");
         setBulatTampil([false, false, false]);
         setBulatIsi([false, false, false]);
@@ -98,6 +108,9 @@ export default function AlurKerjaAnimasi() {
         if (batal) return;
         setAktif(-1);
         await tunggu(500);
+        if (batal) return;
+        setBingkai(true);
+        await tunggu(DURASI_BINGKAI_MS);
         if (!batal) setSelesai(true);
       };
 
@@ -121,6 +134,7 @@ export default function AlurKerjaAnimasi() {
         berhenti?.();
         berhenti = null;
         setSelesai(false);
+        setBingkai(false);
       }
     };
     sinkron();
@@ -132,6 +146,17 @@ export default function AlurKerjaAnimasi() {
       lebarMq.removeEventListener("change", sinkron);
     };
   }, [langkah, judulPanel]);
+
+  // Ukuran panel diukur agar bingkai SVG pas mengikuti panel (lebar panel berubah menurut layar).
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+    const ukur = () => setUkuran({ w: el.offsetWidth, h: el.offsetHeight });
+    ukur();
+    const pengamat = new ResizeObserver(ukur);
+    pengamat.observe(el);
+    return () => pengamat.disconnect();
+  }, []);
 
   const kursor = (tampil: boolean) =>
     tampil ? <span aria-hidden="true" className="kursor-ketik" style={{ height: "0.9em", marginLeft: 1 }} /> : null;
@@ -155,10 +180,10 @@ export default function AlurKerjaAnimasi() {
                   aria-hidden="true"
                   className="alur-bulat absolute bg-[var(--alur-penghubung)]"
                   style={{
-                    left: 12,
-                    width: 3,
-                    top: 30,
-                    bottom: 2,
+                    left: 13,
+                    width: 2,
+                    top: 32,
+                    bottom: 4,
                     transform: tampil ? "scaleY(1)" : "scaleY(0)",
                     transformOrigin: "top",
                   }}
@@ -202,9 +227,10 @@ export default function AlurKerjaAnimasi() {
   return (
     <section
       aria-label={t.auth.alurKerja.labelBagian}
+      ref={panelRef}
       data-selesai={selesai}
       data-statis={reduksi}
-      className="alur-panel relative rounded border-t border-[var(--alur-garis)] bg-[var(--alur-bg)] px-5 py-6"
+      className="alur-panel relative rounded-lg bg-[var(--alur-bg)] px-5 py-6"
     >
       <div className={reduksi ? "" : "lg:hidden"}>
         <div className="mb-4 h-4 font-sans text-sm font-medium leading-4 text-[var(--alur-teks)]">{judulPanel}</div>
@@ -212,7 +238,7 @@ export default function AlurKerjaAnimasi() {
           {langkah.map((l, i) => (
             <li key={l.nomor} className={`relative flex items-start gap-3.5 ${i === langkah.length - 1 ? "" : "pb-4"}`}>
               {i < langkah.length - 1 && (
-                <span aria-hidden="true" className="absolute bg-[var(--alur-penghubung)]" style={{ left: 12, width: 3, top: 30, bottom: 2 }} />
+                <span aria-hidden="true" className="absolute bg-[var(--alur-penghubung)]" style={{ left: 13, width: 2, top: 32, bottom: 4 }} />
               )}
               <span
                 aria-hidden="true"
@@ -231,11 +257,34 @@ export default function AlurKerjaAnimasi() {
 
       <div className={reduksi ? "hidden" : "hidden lg:block"}>{isiAnimasi}</div>
 
+      {bingkai && !reduksi && ukuran.w > 0 && (
+        <svg
+          aria-hidden="true"
+          width={ukuran.w}
+          height={ukuran.h}
+          className="pointer-events-none absolute left-0 top-0 hidden lg:block"
+          fill="none"
+        >
+          <rect
+            className="alur-bingkai"
+            x={1}
+            y={1}
+            width={ukuran.w - 2}
+            height={ukuran.h - 2}
+            rx={RADIUS_PX - 1}
+            ry={RADIUS_PX - 1}
+            pathLength={1}
+            stroke="var(--ink-on-accent)"
+            strokeWidth={1.5}
+          />
+        </svg>
+      )}
+
       {selesai && !reduksi && (
         <div
           aria-hidden="true"
           inert
-          className="alur-lapisan alur-terbalik pointer-events-none absolute inset-0 hidden rounded bg-[var(--alur-bg)] px-5 py-6 lg:block"
+          className="alur-lapisan alur-terbalik pointer-events-none absolute inset-0 hidden rounded-lg bg-[var(--alur-bg)] px-5 py-6 lg:block"
         >
           {isiAnimasi}
         </div>

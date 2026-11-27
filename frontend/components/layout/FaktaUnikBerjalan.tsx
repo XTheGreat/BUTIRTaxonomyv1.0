@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · FAKTA UNIK BERJALAN — teks fakta yang berganti otomatis
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";

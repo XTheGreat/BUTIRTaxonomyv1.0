@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · ISI PRIVASI — isi teks kebijakan privasi
 "use client";
 
 import HalamanInfo, { Bagian } from "@/components/layout/HalamanInfo";

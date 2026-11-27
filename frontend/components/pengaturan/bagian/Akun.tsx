@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENGATURAN · BAGIAN AKUN — tab akun pada dialog pengaturan
 "use client";
 
 import { useEffect, useState } from "react";

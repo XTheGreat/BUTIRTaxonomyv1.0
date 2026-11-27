@@ -1,3 +1,4 @@
+// [UI] HALAMAN · HASIL UJIAN SISWA (/akses-ujian/[kodeAkses]/hasil)
 "use client";
 
 import { useEffect, useState, use } from "react";
@@ -120,6 +121,7 @@ export default function HasilUjianPage({
           </div>
         </div>
 
+        {/* [UI] HASIL UJIAN SISWA · BAGIAN RINCIAN HASIL */}
         <section className="space-y-4">
           <div className="flex items-baseline justify-between border-b border-[var(--line)] pb-2">
             <h2 className="font-serif text-lg font-normal text-[var(--ink)]">

@@ -170,13 +170,13 @@ const ujian = {
       galat: "Gagal mengubah rilis hasil.",
     },
     cetak: {
-      judul: "Cetak Naskah",
+      judul: "Ekspor Naskah",
       deskripsi:
-        "Unduh naskah soal untuk ujian luring atau arsip. Tanpa kunci, hasilnya adalah lembar soal untuk peserta.",
+        "Ekspor naskah soal untuk ujian luring atau arsip. Tanpa kunci, hasilnya adalah lembar soal untuk peserta.",
       sertakanKunci: "Sertakan kunci jawaban dan pembahasan",
       menyiapkan: "Menyiapkan...",
-      unduh: (format: string) => `Unduh ${format}`,
-      galat: "Gagal mengunduh naskah.",
+      ekspor: "Ekspor",
+      galat: "Gagal mengekspor naskah.",
     },
     spesifikasi: {
       judul: "Spesifikasi Naskah",
@@ -295,6 +295,14 @@ const ujian = {
     kosong: "Belum ada data analisis butir untuk paket ujian ini.",
     perluDitinjauBadge: "Perlu ditinjau",
     stabil: "Stabil",
+    perhatianKhusus: {
+      judul: "Perhatian Khusus",
+      ket: "Butir dengan selisih terbesar antara prediksi Agen Penjawab Buta dan hasil nyata peserta.",
+      baris: (no: number, prediksi: number, aktual: number) =>
+        `Butir ${no}: prediksi ${prediksi}% → aktual ${aktual}%`,
+      selisih: (poin: number) => `selisih ${poin} poin`,
+    },
+    disimpan: (waktu: string) => `Laporan tersimpan ${waktu}`,
     pedomanJudul: "Pedoman Interpretasi Daya Beda:",
     pedoman: "≥ 0.30: Daya Beda Baik (Hijau) | 0.20–0.29: Cukup (Kuning) | < 0.20: Lemah (Merah)",
   },

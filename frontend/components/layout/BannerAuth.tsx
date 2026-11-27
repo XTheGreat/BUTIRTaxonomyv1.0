@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · BANNER AUTH — panel banner di sisi halaman auth
 import Image from "next/image";
 import banner from "@/gambar/banner-auth.avif";
 

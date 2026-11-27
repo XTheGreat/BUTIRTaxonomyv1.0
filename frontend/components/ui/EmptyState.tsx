@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TAMPILAN KOSONG — komponen state kosong umum
 import React from "react";
 import { PackageOpen, LucideIcon } from "lucide-react";
 

@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENGATURAN · BAGIAN TAMPILAN — tab tampilan pada dialog pengaturan
 "use client";
 
 import { useState } from "react";

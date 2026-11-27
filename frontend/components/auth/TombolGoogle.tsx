@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TOMBOL GOOGLE — tombol masuk dengan akun Google
 "use client";
 
 import { useEffect, useRef, useState } from "react";

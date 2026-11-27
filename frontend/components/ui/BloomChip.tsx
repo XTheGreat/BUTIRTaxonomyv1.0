@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · CHIP BLOOM — label kecil level Bloom (C1-C6)
 "use client";
 
 import React from "react";

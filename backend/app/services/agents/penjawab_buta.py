@@ -1,3 +1,4 @@
+# INI ADALAH BACKEND DARI DEBAT AGEN · PENJAWAB BUTA — agen yang menjawab soal tanpa kunci (dasar prediksi kesukaran) (dipanggil dari orchestrator.py)
 import json
 from app.services.agents.base import panggil_llm
 from app.services.agents.skema import validasi_jawaban_buta

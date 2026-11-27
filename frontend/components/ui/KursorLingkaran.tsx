@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · KURSOR LINGKARAN — efek kursor lingkaran
 "use client";
 
 import { useEffect, useRef, useState } from "react";

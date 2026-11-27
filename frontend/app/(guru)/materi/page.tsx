@@ -1,3 +1,4 @@
+// [UI] HALAMAN · MATERI KULIAH (/materi)
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +10,7 @@ import Input from "@/components/ui/Input";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { SkeletonTable } from "@/components/ui/Skeleton";
 import EmptyState from "@/components/ui/EmptyState";
-import { Upload } from "lucide-react";
+import { Check, Upload } from "lucide-react";
 import { useBahasa, useTeks } from "@/lib/teks";
 import type { Kamus } from "@/lib/teks";
 import { susunNomorHalaman } from "@/lib/pagination";
@@ -39,6 +40,7 @@ export default function MateriPage() {
   const [loading, setLoading] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
   const [error, setError] = useState("");
+  const [berhasil, setBerhasil] = useState<{ judul: string; potongan: number | null } | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Materi | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [dragDiHalaman, setDragDiHalaman] = useState(false);
@@ -58,6 +60,7 @@ export default function MateriPage() {
   function navigasiHalaman(className = "") {
     if (jumlahHalaman <= 1) return null;
     return (
+      // [UI] MATERI KULIAH · NAVIGASI HALAMAN (PAGINATION)
       <nav aria-label={tm.daftar.navigasiHalaman} className={`flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5 ${className}`}>
         <span className="text-xs text-[var(--ink-muted)] tabular-nums">
           {tm.daftar.rentang(indeksAwal + 1, indeksAwal + materiTerlihat.length, materiList.length)}
@@ -173,14 +176,21 @@ export default function MateriPage() {
       return;
     }
     setError("");
+    setBerhasil(null);
     setLoading(true);
     try {
       const formData = new FormData();
       formData.append("judul", judul);
       formData.append("file", file);
-      await apiFetch("/api/materi", {
+      const hasil = await apiFetch("/api/materi", {
         method: "POST",
         body: formData,
+      });
+      // Konfirmasi dibuat dari respons server; bila server lama belum mengirim jumlah potongan, pesannya
+      // tetap tampil tanpa angka.
+      setBerhasil({
+        judul: typeof hasil?.judul === "string" ? hasil.judul : judul,
+        potongan: typeof hasil?.jumlah_potongan === "number" ? hasil.jumlah_potongan : null,
       });
       setJudul("");
       setFile(null);
@@ -209,11 +219,13 @@ export default function MateriPage() {
 
   return (
     <div>
+      {/* [UI] MATERI KULIAH · HEADER HALAMAN */}
       <PageHeader
         title={tm.judul}
         description={tm.deskripsi}
       />
 
+      {/* [UI] MATERI KULIAH · PANEL UNGGAH MATERI */}
       <section className="border border-[var(--line)] bg-[var(--surface)] p-6 mb-8 w-full rounded-md">
         <h2 className="font-serif text-lg font-normal text-[var(--ink)] mb-1">
           {tm.unggah.judul}
@@ -222,6 +234,8 @@ export default function MateriPage() {
           {tm.unggah.keterangan}
         </p>
 
+        {/* [UI] MATERI KULIAH · FORM UNGGAH MATERI */}
+        {/* ↳ terdapat backend di file backend/app/routers/materi.py → POST /api/materi · cari komentar: INI ADALAH BACKEND DARI UNGGAH MATERI */}
         <form onSubmit={handleUpload} className="flex flex-col gap-5">
           <Input
             label={tm.unggah.labelJudul}
@@ -312,6 +326,16 @@ export default function MateriPage() {
             </div>
           )}
 
+          {berhasil && !error && (
+            <div
+              role="status"
+              className="flex items-start gap-2 p-3 text-xs leading-relaxed text-[var(--status-diterima)]"
+            >
+              <Check size={14} strokeWidth={2} aria-hidden="true" className="mt-px shrink-0" />
+              <span>{tm.berhasilDiproses(berhasil.judul, berhasil.potongan)}</span>
+            </div>
+          )}
+
           <div className="pt-2">
             <Button type="submit" disabled={loading} size="md">
               {loading ? tm.unggah.menyimpan : tm.unggah.tombolUnggah}
@@ -320,6 +344,7 @@ export default function MateriPage() {
         </form>
       </section>
 
+      {/* [UI] MATERI KULIAH · DAFTAR MATERI TERDAFTAR */}
       <section id="daftar-materi-terdaftar" className="space-y-3">
         <div className="flex items-baseline justify-between">
           <div>
@@ -337,6 +362,7 @@ export default function MateriPage() {
         {pageLoading ? (
           <SkeletonTable rows={3} cols={4} />
         ) : materiList.length === 0 ? (
+          // [UI] MATERI KULIAH · TAMPILAN KOSONG
           <EmptyState
             title={tm.daftar.kosongJudul}
             description={tm.daftar.kosongDeskripsi}
@@ -344,6 +370,8 @@ export default function MateriPage() {
         ) : (
           <>
           <div className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+            {/* [UI] MATERI KULIAH · TABEL MATERI */}
+            {/* ↳ terdapat backend di file backend/app/routers/materi.py → GET /api/materi · cari komentar: INI ADALAH BACKEND DARI TABEL MATERI */}
             <table className="w-full border-collapse text-left text-sm">
               <thead className="bg-[var(--surface)] border-b border-[var(--line)]">
                 <tr>
@@ -403,6 +431,8 @@ export default function MateriPage() {
         {!pageLoading && navigasiHalaman("mt-3")}
       </section>
 
+      {/* [UI] MATERI KULIAH · DIALOG KONFIRMASI HAPUS MATERI */}
+      {/* ↳ terdapat backend di file backend/app/routers/materi.py → DELETE /api/materi/{materi_id} · cari komentar: INI ADALAH BACKEND DARI HAPUS MATERI */}
       <ConfirmDialog
         open={!!deleteTarget}
         title={tm.hapusDialog.judul}

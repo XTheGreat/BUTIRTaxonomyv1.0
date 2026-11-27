@@ -1,3 +1,4 @@
+// [UI] HALAMAN · UJIAN SISWA (/akses-ujian/[kodeAkses])
 "use client";
 
 import { useState, useEffect, useCallback, useRef, use } from "react";
@@ -306,6 +307,8 @@ export default function UjianSiswaPage({
             </span>
           </div>
 
+          {/* [UI] UJIAN SISWA · FORM MASUK UJIAN SISWA */}
+          {/* ↳ terdapat backend di file backend/app/routers/siswa.py → POST /api/siswa/masuk · cari komentar: INI ADALAH BACKEND DARI MASUK UJIAN SISWA */}
           <form onSubmit={handleMasuk} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
               <label
@@ -361,6 +364,7 @@ export default function UjianSiswaPage({
   return (
     <div className="min-h-screen bg-[var(--canvas)] text-[var(--ink)] flex flex-col">
       
+      {/* [UI] UJIAN SISWA · HEADER UJIAN (JUDUL + TIMER) */}
       <header className="sticky top-0 z-30 bg-[var(--canvas)] border-b border-[var(--line)] px-4 py-2.5 sm:px-6">
         <div className="max-w-[680px] mx-auto flex items-center justify-between">
           <div className="min-w-0 pr-3">

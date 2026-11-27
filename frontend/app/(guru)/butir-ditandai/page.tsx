@@ -1,3 +1,4 @@
+// [UI] HALAMAN · BUTIR DITANDAI (/butir-ditandai)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -56,6 +57,7 @@ export default function ButirDitandaiPage() {
 
   return (
     <div>
+      {/* [UI] BUTIR DITANDAI · HEADER HALAMAN */}
       <PageHeader
         title={t.ditandai.judul}
         description={t.ditandai.deskripsi}
@@ -66,6 +68,7 @@ export default function ButirDitandaiPage() {
           {t.ditandai.memuat}
         </div>
       ) : butirList.length === 0 ? (
+        // [UI] BUTIR DITANDAI · TAMPILAN KOSONG
         <EmptyState
           title={t.ditandai.kosongJudul}
           description={t.ditandai.kosongDeskripsi}

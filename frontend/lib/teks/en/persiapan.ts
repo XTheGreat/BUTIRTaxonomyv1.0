@@ -19,6 +19,10 @@ const persiapan: typeof id = {
     ukuranMelebihi: (mb: number) => `File size exceeds the ${mb} MB limit.`,
     pilihBerkasDulu: "Please choose a material file first.",
     gagalUnggah: "Failed to upload the material.",
+    berhasilDiproses: (judul: string, potongan: number | null) =>
+      potongan === null
+        ? `Material "${judul}" was processed and saved.`
+        : `Material "${judul}" was processed: ${potongan} text ${potongan === 1 ? "chunk" : "chunks"} saved and ready for writing test items.`,
     unggah: {
       judul: "Upload New Material",
       keterangan:

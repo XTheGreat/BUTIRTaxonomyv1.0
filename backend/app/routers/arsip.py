@@ -30,6 +30,7 @@ def _respons(b: ButirSoal, label: str) -> ArsipSoalResponse:
     )
 
 
+# INI ADALAH BACKEND DARI RAKIT UJIAN (dipakai di frontend/app/(guru)/rakit-ujian/page.tsx)
 @router.get("", response_model=list[ArsipSoalResponse])
 async def daftar_arsip(guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     baris = (
@@ -43,6 +44,7 @@ async def daftar_arsip(guru: User = Depends(get_current_guru), db: AsyncSession 
     return [_respons(b, _label(kk)) for b, kk in baris]
 
 
+# INI ADALAH BACKEND DARI DEBAT BUTIR (dipakai di frontend/app/(guru)/debat/[butirId]/page.tsx)
 @router.post("", response_model=ArsipSoalResponse, status_code=201)
 async def simpan_ke_arsip(data: ArsipSimpan, guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     baris = (
@@ -124,6 +126,7 @@ async def simpan_ke_arsip(data: ArsipSimpan, guru: User = Depends(get_current_gu
     return _respons(arsip, _label(kisi))
 
 
+# INI ADALAH BACKEND DARI HAPUS ARSIP SOAL (dipakai di frontend/app/(guru)/arsip/page.tsx)
 @router.delete("/{arsip_id}", status_code=204)
 async def hapus_arsip(arsip_id: uuid.UUID, guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     arsip = (

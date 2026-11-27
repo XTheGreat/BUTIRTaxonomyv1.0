@@ -72,6 +72,7 @@ async def _isi_listing(db: AsyncSession, l: ListingBank, pengguna: User, rinci: 
     return hasil
 
 
+# INI ADALAH BACKEND DARI TERBITKAN LISTING MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
 @router.post("/listing", status_code=201)
 async def terbitkan(data: ListingBaru, guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     ids = list(dict.fromkeys(data.butir_ids))
@@ -109,6 +110,7 @@ async def terbitkan(data: ListingBaru, guru: User = Depends(get_current_guru), d
     return await _isi_listing(db, l, guru)
 
 
+# INI ADALAH BACKEND DARI LISTING MARKETPLACE SAYA (dipakai di frontend/app/(guru)/marketplace/page.tsx)
 @router.get("/listing")
 async def jelajahi(
     saya: bool = False, guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)
@@ -218,6 +220,8 @@ def _isi_transaksi(t: TransaksiMarketplace, judul: str, **tambahan) -> dict:
     }
 
 
+# INI ADALAH BACKEND DARI PEMBELIAN MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
+# INI ADALAH BACKEND DARI PENJUALAN MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
 @router.get("/transaksi/saya")
 async def transaksi_saya(guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     baris = (
@@ -238,6 +242,7 @@ async def transaksi_saya(guru: User = Depends(get_current_guru), db: AsyncSessio
     }
 
 
+# INI ADALAH BACKEND DARI KONFIRMASI TRANSAKSI MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
 @router.get("/transaksi")
 async def semua_transaksi(
     status: str | None = None, admin: User = Depends(get_current_admin), db: AsyncSession = Depends(get_db)

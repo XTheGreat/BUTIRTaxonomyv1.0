@@ -1,3 +1,4 @@
+// [UI] HALAMAN · LOGIN GURU (/login (tab Guru))
 "use client";
 
 import { useEffect, useState } from "react";
@@ -100,6 +101,9 @@ export default function MasukGuru({ emailRef }: { emailRef: React.RefObject<HTML
 
   if (langkah === "kode") {
     return (
+      // [UI] LOGIN GURU · FORM VERIFIKASI KODE
+      // ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/kode/verifikasi · cari komentar: INI ADALAH BACKEND DARI LOGIN GURU KODE
+      // ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/kode/minta · cari komentar: INI ADALAH BACKEND DARI LOGIN GURU KODE
       <form onSubmit={verifikasiKode} className="flex flex-col gap-4">
         <p className="text-sm leading-relaxed text-[var(--ink-muted)]">{info}</p>
         <Input
@@ -151,6 +155,8 @@ export default function MasukGuru({ emailRef }: { emailRef: React.RefObject<HTML
         <span className="h-px flex-1 bg-[var(--line-strong)]" />
       </div>
 
+      {/* [UI] LOGIN GURU · FORM MASUK SANDI */}
+      {/* ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/login · cari komentar: INI ADALAH BACKEND DARI LOGIN GURU SANDI */}
       <form onSubmit={masukSandi} className="flex flex-col gap-4">
         <Input
           ref={emailRef}

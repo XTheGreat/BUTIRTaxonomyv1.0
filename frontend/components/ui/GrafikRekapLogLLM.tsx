@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · GRAFIK REKAP LOG LLM — grafik rekap penggunaan LLM
 import { useRef, useState } from "react";
 import type { FocusEvent, PointerEvent } from "react";
 import type { RingkasanLogLLM } from "@/lib/types";

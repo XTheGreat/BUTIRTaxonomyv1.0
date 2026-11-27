@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · KERANGKA HALAMAN INFO — tata letak halaman info (tentang, privasi, syarat, panduan)
 "use client";
 
 import React from "react";

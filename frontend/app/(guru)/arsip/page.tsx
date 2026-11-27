@@ -1,3 +1,4 @@
+// [UI] HALAMAN · ARSIP (/arsip)
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -69,6 +70,7 @@ export default function ArsipPage() {
   }
 
   const navigasiHalaman = jumlahHalaman > 1 && (
+    // [UI] ARSIP · NAVIGASI HALAMAN (PAGINATION)
     <nav
       aria-label={t.navigasiHalaman}
       className="flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -111,6 +113,7 @@ export default function ArsipPage() {
 
   return (
     <div>
+      {/* [UI] ARSIP · HEADER HALAMAN */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -125,6 +128,7 @@ export default function ArsipPage() {
       {loading ? (
         <p className="font-mono text-xs text-[var(--ink-muted)]">{t.memuat}</p>
       ) : items.length === 0 ? (
+        // [UI] ARSIP · TAMPILAN KOSONG
         <EmptyState
           title={t.kosongJudul}
           description={t.kosongDeskripsi}
@@ -219,6 +223,8 @@ export default function ArsipPage() {
         </div>
       )}
 
+      {/* [UI] ARSIP · DIALOG KONFIRMASI HAPUS */}
+      {/* ↳ terdapat backend di file backend/app/routers/arsip.py → DELETE /api/arsip/{arsip_id} · cari komentar: INI ADALAH BACKEND DARI HAPUS ARSIP SOAL */}
       <ConfirmDialog
         open={!!targetHapus}
         title={t.hapusDialog.judul}

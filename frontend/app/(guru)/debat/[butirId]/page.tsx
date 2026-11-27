@@ -1,3 +1,4 @@
+// [UI] HALAMAN · DEBAT BUTIR (/debat/[butirId])
 "use client";
 
 import { use, useCallback, useEffect, useRef, useState } from "react";
@@ -40,6 +41,7 @@ function Kotak({ agen, children }: { agen: string; children: React.ReactNode }) 
   const d = useTeks().telaah.debat;
   return (
     <article className="pesan-muncul border border-[var(--line)] bg-[var(--canvas)] rounded-md">
+      {/* [UI] DEBAT BUTIR · HEADER NAMA AGEN PADA KARTU DEBAT */}
       <header className="flex items-center gap-2 border-b border-[var(--line)] bg-[var(--surface)] px-4 py-2">
         <span aria-hidden="true" className="h-2 w-2 bg-[var(--accent)]" />
         <span className="font-serif text-sm font-medium text-[var(--ink)]">{infoAgen(d, agen)?.nama ?? agen}</span>
@@ -260,6 +262,7 @@ export default function DebatLivePage({ params }: { params: Promise<{ butirId: s
 
   return (
     <div>
+      {/* [UI] DEBAT BUTIR · HEADER HALAMAN */}
       <PageHeader
         title={d.judul}
         description={d.deskripsi}
@@ -307,6 +310,9 @@ export default function DebatLivePage({ params }: { params: Promise<{ butirId: s
               r < data.ronde_saat_ini &&
               putusan === "revisi";
             return (
+              // [UI] DEBAT BUTIR · BLOK PER RONDE DEBAT
+              // ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/{butir_id}/debat-live · cari komentar: INI ADALAH BACKEND DARI DEBAT BUTIR
+              // ↳ terdapat backend di file backend/app/routers/arsip.py → POST /api/arsip · cari komentar: INI ADALAH BACKEND DARI DEBAT BUTIR
               <section key={r} aria-label={t.umum.ronde(r)} className="space-y-4">
                 <div className="flex items-center gap-3">
                   <h2 className="font-serif text-lg font-normal text-[var(--ink)]">{t.umum.ronde(r)}</h2>

@@ -1,3 +1,4 @@
+// [UI] HALAMAN · GENERASI BUTIR (/generasi/[kisiKisiId])
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
@@ -116,6 +117,7 @@ export default function GenerasiPage() {
 
   return (
     <div>
+      {/* [UI] GENERASI BUTIR · HEADER HALAMAN */}
       <PageHeader
         title={tg.judul}
         description={tg.deskripsi}
@@ -217,6 +219,9 @@ export default function GenerasiPage() {
           </div>
 
           <div className="w-full overflow-x-auto border border-[var(--line)] bg-[var(--canvas)] rounded-lg">
+            {/* [UI] GENERASI BUTIR · TABEL PROGRES GENERASI BUTIR */}
+            {/* ↳ terdapat backend di file backend/app/routers/generasi.py → GET /api/kisi-kisi/{kisi_kisi_id}/status · cari komentar: INI ADALAH BACKEND DARI PROGRES GENERASI BUTIR */}
+            {/* ↳ terdapat backend di file backend/app/routers/generasi.py → POST /api/kisi-kisi/{kisi_kisi_id}/stop · cari komentar: INI ADALAH BACKEND DARI PROGRES GENERASI BUTIR */}
             <table className="w-full min-w-[820px] border-collapse text-left text-sm table-fixed">
               <thead>
                 <tr className="bg-[var(--surface)] border-b border-[var(--line)]">
@@ -289,6 +294,8 @@ export default function GenerasiPage() {
       )}
 
       {kisi && (
+        // [UI] GENERASI BUTIR · PANEL RINGKASAN KISI-KISI
+        // ↳ terdapat backend di file backend/app/routers/kisi_kisi.py → GET /api/kisi-kisi · cari komentar: INI ADALAH BACKEND DARI PANEL KISI-KISI
         <section aria-label={tg.kisi.ariaLabel} className="mt-8 border border-[var(--line)] bg-[var(--surface)] p-5 rounded-lg">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--line)] pb-2">
             <h2 className="font-serif text-lg font-normal text-[var(--ink)]">{tg.kisi.judul}</h2>

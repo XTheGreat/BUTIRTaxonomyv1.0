@@ -1,3 +1,4 @@
+// [UI] HALAMAN · RIWAYAT DITERIMA (/riwayat-diterima)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -59,6 +60,7 @@ export default function RiwayatDiterimaPage() {
   }
 
   const navigasiHalaman = jumlahHalaman > 1 && (
+    // [UI] RIWAYAT DITERIMA · NAVIGASI HALAMAN (PAGINATION)
     <nav
       aria-label={t.navigasiHalaman}
       className="flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -171,6 +173,7 @@ export default function RiwayatDiterimaPage() {
 
   return (
     <div>
+      {/* [UI] RIWAYAT DITERIMA · HEADER HALAMAN */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -185,12 +188,16 @@ export default function RiwayatDiterimaPage() {
       {loading ? (
         <p className="font-mono text-xs text-[var(--ink-muted)]">{t.memuat}</p>
       ) : items.length === 0 ? (
+        // [UI] RIWAYAT DITERIMA · TAMPILAN KOSONG
         <EmptyState
           title={t.kosongJudul}
           description={t.kosongDeskripsi}
         />
       ) : (
+        // [UI] RIWAYAT DITERIMA · BAGIAN TABEL RIWAYAT DITERIMA
         <section id="riwayat-diterima" className="space-y-2">
+          {/* [UI] RIWAYAT DITERIMA · TABEL RIWAYAT DITERIMA */}
+          {/* ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/diterima · cari komentar: INI ADALAH BACKEND DARI RIWAYAT DITERIMA */}
           <Table data={butirTerlihat} columns={columns} />
           {navigasiHalaman}
         </section>

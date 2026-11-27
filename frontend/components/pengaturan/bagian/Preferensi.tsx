@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENGATURAN · BAGIAN PREFERENSI — tab preferensi pada dialog pengaturan
 "use client";
 
 import { BagianKepala } from "@/components/pengaturan/BagianKepala";

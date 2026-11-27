@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · GRAFIK DELIBERASI — grafik garis konsensus deliberasi agen
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
@@ -33,6 +34,16 @@ const CANDLE_PLOT_BOTTOM = 172;
 const CANDLE_VOLUME_TOP = 192;
 const CANDLE_VOLUME_BOTTOM = 234;
 const CANDLE_DATE_Y = 260;
+
+interface Lilin {
+  date: Date;
+  open: number | null;
+  high: number | null;
+  low: number | null;
+  close: number | null;
+  count: number;
+  bukaGambar: number | null;
+}
 
 const CATEGORIES = [
   { key: "diterima", color: WARNA_GRAFIK.diterima },
@@ -71,7 +82,10 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
   const candleChartRef = useRef<HTMLDivElement>(null);
   const candleTooltipRef = useRef<HTMLDivElement>(null);
 
-  const candles = useMemo(() => {
+  // Tingkat penerimaan hanya terdefinisi bila sudah ada butir (diterima / total). Sebelum butir pertama
+  // nilainya null ("belum ada data"), bukan 0%: dengan 0% lilin hari pertama tampak melonjak dari 0 ke 100
+  // padahal tidak ada angka pembanding sama sekali.
+  const candles = useMemo<Lilin[]>(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const cDays = Array.from({ length: candleDays }, (_, i) => new Date(today.getTime() - (candleDays - 1 - i) * DAY_MS));
@@ -80,7 +94,7 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
     const sorted = [...butir].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
     let total = 0;
     let accepted = 0;
-    const rateNow = () => (total > 0 ? (accepted / total) * 100 : 0);
+    const rateNow = (): number | null => (total > 0 ? (accepted / total) * 100 : null);
 
     let k = 0;
     while (k < sorted.length && new Date(sorted[k].created_at).getTime() < start) {
@@ -94,17 +108,20 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
       const open = rateNow();
       let high = open;
       let low = open;
+      let first: number | null = null;
       let count = 0;
       while (k < sorted.length && new Date(sorted[k].created_at).getTime() < end) {
         total++;
         count++;
         if (sorted[k].status === "diterima") accepted++;
-        const r = rateNow();
-        high = Math.max(high, r);
-        low = Math.min(low, r);
+        const r = rateNow() as number;
+        if (first === null) first = r;
+        high = high === null ? r : Math.max(high, r);
+        low = low === null ? r : Math.min(low, r);
         k++;
       }
-      return { date: d, open, high, low, close: rateNow(), count };
+      // bukaGambar: titik awal badan lilin. Tanpa riwayat (open null) dipakai nilai butir pertama hari itu.
+      return { date: d, open, high, low, close: rateNow(), count, bukaGambar: open ?? first };
     });
   }, [butir, candleDays]);
 
@@ -148,12 +165,13 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(v);
+  const fmtNilai = (v: number | null) => (v === null ? "–" : fmtPercent(v));
   const volumeMax = Math.max(1, ...candles.map((day) => day.count));
-  const candleAwal = candles[0];
-  const candleAkhir = candles[candles.length - 1];
-  const deltaPenerimaan = candleAwal && candleAkhir
-    ? candleAkhir.close - candleAwal.open
-    : 0;
+  // Awal/akhir ringkasan diambil dari hari pertama/terakhir yang punya data, bukan sekadar elemen pertama.
+  const awalNilai = candles.find((c) => c.open !== null)?.open ?? candles.find((c) => c.bukaGambar !== null)?.bukaGambar ?? null;
+  const akhirNilai = [...candles].reverse().find((c) => c.close !== null)?.close ?? null;
+  const adaRingkasan = awalNilai !== null && akhirNilai !== null;
+  const deltaPenerimaan = adaRingkasan ? akhirNilai - awalNilai : 0;
   const volumeHarian = days.map((date, index) => ({
     date,
     total: CATEGORIES.reduce((sum, category) => sum + series[category.key][index], 0),
@@ -333,18 +351,21 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
                 const cx = padL + slot * (i + 0.5);
                 const bw = slot * 0.56;
                 const yc = (v: number) => CANDLE_PLOT_BOTTOM - ((CANDLE_PLOT_BOTTOM - CANDLE_PLOT_TOP) * v) / 100;
-                const up = c.close >= c.open;
+                const adaLilin = c.close !== null && c.high !== null && c.low !== null && c.bukaGambar !== null;
+                const bukaG = c.bukaGambar ?? 0;
+                const tutupG = c.close ?? 0;
+                const up = tutupG >= bukaG;
                 const color = up ? UP : DOWN;
-                const bodyTop = yc(Math.max(c.open, c.close));
-                const bodyH = Math.max(Math.abs(yc(c.open) - yc(c.close)), 1.5);
+                const bodyTop = yc(Math.max(bukaG, tutupG));
+                const bodyH = Math.max(Math.abs(yc(bukaG) - yc(tutupG)), 1.5);
                 const idle = c.count === 0;
                 const volumeHeight = (c.count / volumeMax) * (CANDLE_VOLUME_BOTTOM - CANDLE_VOLUME_TOP - 3);
                 const aria = tg.ariaNilaiLilin(
                   fmtDay(c.date),
-                  fmtPercent(c.open),
-                  fmtPercent(c.high),
-                  fmtPercent(c.low),
-                  fmtPercent(c.close),
+                  fmtNilai(c.open),
+                  fmtNilai(c.high),
+                  fmtNilai(c.low),
+                  fmtNilai(c.close),
                   c.count,
                 );
                 return (
@@ -357,8 +378,12 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
                     {candleIdx === i && (
                       <rect x={cx - slot / 2} y={CANDLE_PLOT_TOP} width={slot} height={CANDLE_VOLUME_BOTTOM - CANDLE_PLOT_TOP} fill="var(--surface)" />
                     )}
-                    <line x1={cx} x2={cx} y1={yc(c.high)} y2={yc(c.low)} stroke={color} strokeWidth="1.5" />
-                    <rect x={cx - bw / 2} y={bodyTop} width={bw} height={bodyH} fill={color} />
+                    {adaLilin && (
+                      <>
+                        <line x1={cx} x2={cx} y1={yc(c.high as number)} y2={yc(c.low as number)} stroke={color} strokeWidth="1.5" />
+                        <rect x={cx - bw / 2} y={bodyTop} width={bw} height={bodyH} fill={color} />
+                      </>
+                    )}
                     {c.count > 0 && (
                       <rect
                         x={cx - bw / 2}
@@ -462,7 +487,7 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
                   ).map(([short, label, value]) => (
                     <div key={short} title={label} className="flex items-center justify-between gap-2 leading-5">
                       <span className="font-mono text-[var(--ink-muted)]">{short}</span>
-                      <span className="font-mono tabular-nums text-[var(--ink)]">{fmtPercent(value)}%</span>
+                      <span className="font-mono tabular-nums text-[var(--ink)]">{value === null ? "–" : `${fmtPercent(value)}%`}</span>
                     </div>
                   ))}
                 </div>
@@ -479,14 +504,28 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
                   <div className="flex items-center gap-3 leading-5">
                     <span className="w-3 font-mono text-[var(--ink-muted)]">Δ</span>
                     <span className="text-[var(--ink)] flex-1">{tg.perubahan}</span>
-                    <span className="font-mono tabular-nums" style={{ color: candles[candleIdx].close > candles[candleIdx].open ? UP : candles[candleIdx].close < candles[candleIdx].open ? DOWN : "var(--ink-muted)" }}>
-                      {candles[candleIdx].close - candles[candleIdx].open > 0 ? "+" : ""}{fmtPercent(candles[candleIdx].close - candles[candleIdx].open)} {tg.poinPersentase}
-                    </span>
+                    {(() => {
+                      // Tanpa nilai buka (belum ada riwayat sebelum hari ini) tidak ada pembanding, jadi tidak ada perubahan.
+                      const { open, close } = candles[candleIdx];
+                      if (open === null || close === null) {
+                        return <span className="font-mono tabular-nums text-[var(--ink-muted)]">–</span>;
+                      }
+                      const selisih = close - open;
+                      return (
+                        <span className="font-mono tabular-nums" style={{ color: selisih > 0 ? UP : selisih < 0 ? DOWN : "var(--ink-muted)" }}>
+                          {selisih > 0 ? "+" : ""}{fmtPercent(selisih)} {tg.poinPersentase}
+                        </span>
+                      );
+                    })()}
                   </div>
                   <div className="flex items-center gap-3 leading-5">
                     <span className="w-3 font-mono text-[var(--ink-muted)]">↕</span>
                     <span className="text-[var(--ink)] flex-1">{tg.rentang}</span>
-                    <span className="font-mono tabular-nums text-[var(--ink)]">{fmtPercent(candles[candleIdx].high - candles[candleIdx].low)} {tg.poinPersentase}</span>
+                    <span className="font-mono tabular-nums text-[var(--ink)]">
+                      {candles[candleIdx].high === null || candles[candleIdx].low === null
+                        ? "–"
+                        : `${fmtPercent((candles[candleIdx].high as number) - (candles[candleIdx].low as number))} ${tg.poinPersentase}`}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -671,14 +710,14 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
           </div>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border border-[var(--line)] bg-[var(--surface)] px-3 py-2">
             <span className="font-mono text-[10px] text-[var(--ink-muted)]">{tg.perubahanPenerimaan}</span>
-            {candleAwal && candleAkhir ? (
+            {adaRingkasan ? (
               <span className="inline-flex flex-wrap items-center justify-end gap-1 font-mono text-[10px] tabular-nums text-[var(--ink)]">
                 <span className="inline-flex items-center border border-[var(--line-strong)] bg-[var(--canvas)] px-1.5 py-0.5">
-                  {fmtPercent(candleAwal.open)}%
+                  {fmtPercent(awalNilai)}%
                 </span>
                 <ArrowRight aria-hidden="true" size={12} strokeWidth={1.75} className="shrink-0 text-[var(--ink-muted)]" />
                 <span className="inline-flex items-center border border-[var(--line-strong)] bg-[var(--canvas)] px-1.5 py-0.5">
-                  {fmtPercent(candleAkhir.close)}%
+                  {fmtPercent(akhirNilai)}%
                 </span>
                 <span aria-hidden="true" className="px-0.5 text-[var(--ink-muted)]">|</span>
                 <span className="inline-flex items-center border border-[var(--line-strong)] bg-[var(--canvas)] px-1.5 py-0.5">

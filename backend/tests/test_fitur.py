@@ -86,6 +86,7 @@ async def _jalankan():
             materi_id = r.json()["id"]
             n = await c.get(f"/api/materi/{materi_id}/chunks-count", headers=hdr_a)
             assert n.json()["count"] >= 1
+            assert r.json()["jumlah_potongan"] == n.json()["count"], "respons unggah memuat jumlah potongan tersimpan"
             baru = set(os.listdir(UPLOAD_DIR)) - sebelum
             assert baru and all(".." not in f and "/" not in f for f in baru)
             assert not os.path.exists("ekosistem.docx")

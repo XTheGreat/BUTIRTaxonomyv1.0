@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · SKELETON — placeholder saat memuat
 import React from "react";
 
 export interface SkeletonProps {

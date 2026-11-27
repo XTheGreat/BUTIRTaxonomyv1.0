@@ -1,3 +1,10 @@
+// [UI] KOMPONEN · PANEL INSTITUSI — kelola institusi dan anggotanya di halaman paket
+// ↳ terdapat backend di file backend/app/routers/institusi.py → GET /api/institusi/saya · cari komentar: INI ADALAH BACKEND DARI PANEL INSTITUSI
+// ↳ terdapat backend di file backend/app/routers/institusi.py → POST /api/institusi/{institusi_id}/anggota · cari komentar: INI ADALAH BACKEND DARI PANEL INSTITUSI
+// ↳ terdapat backend di file backend/app/routers/institusi.py → DELETE /api/institusi/{institusi_id}/anggota/{user_id} · cari komentar: INI ADALAH BACKEND DARI PANEL INSTITUSI
+// ↳ terdapat backend di file backend/app/routers/institusi.py → GET /api/institusi · cari komentar: INI ADALAH BACKEND DARI PANEL INSTITUSI
+// ↳ terdapat backend di file backend/app/routers/institusi.py → POST /api/institusi · cari komentar: INI ADALAH BACKEND DARI PANEL INSTITUSI
+// ↳ terdapat backend di file backend/app/routers/institusi.py → PUT /api/institusi/{institusi_id} · cari komentar: INI ADALAH BACKEND DARI PANEL INSTITUSI
 "use client";
 
 import { useCallback, useEffect, useState } from "react";

@@ -29,7 +29,7 @@ const dashboard: typeof dashboardId = {
     suffixPersentaseTiapLevel: "each",
   },
   perluTindakan: {
-    judul: "Needs Action",
+    judul: "Butir: Needs Action",
     deskripsi: "Items the agents could not reach a consensus on, which need your verification",
     lihatSemua: (jumlah) => `View all (${jumlah})`,
     kosongJudul: "No items awaiting action",

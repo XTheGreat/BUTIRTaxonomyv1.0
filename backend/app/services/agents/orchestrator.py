@@ -58,6 +58,7 @@ async def pulihkan_proses_terputus():
         await db.commit()
 
 
+# INI ADALAH BACKEND DARI DEBAT AGEN · HENTIKAN PROSES GENERASI
 async def stop_generasi_kisi_kisi(kisi_kisi_id: uuid.UUID):
     kisi_id_str = str(kisi_kisi_id)
     _cancel_requested.add(kisi_id_str)
@@ -146,6 +147,7 @@ def _catat_durasi_ronde(butir_id: uuid.UUID, ronde: int, detik: float, settings)
         logger.info(f"Ronde {ronde} butir {butir_id} selesai dalam {detik:.0f} detik")
 
 
+# INI ADALAH BACKEND DARI DEBAT AGEN · SATU RONDE DEBAT
 async def _jalankan_ronde(
     db: AsyncSession,
     butir: ButirSoal,
@@ -197,6 +199,7 @@ async def _jalankan_ronde(
     return draft, hasil_kritikus, hasil_penjawab, keputusan
 
 
+# INI ADALAH BACKEND DARI DEBAT AGEN · DEBAT SATU BUTIR (penyusun, kritikus, penjawab buta, arbiter)
 async def proses_satu_butir(
     butir_id: uuid.UUID,
     target_level_bloom: str,
@@ -363,6 +366,7 @@ def distribute_bloom_levels(jumlah_butir: int, distribusi_bloom: dict) -> list[s
     return levels
 
 
+# INI ADALAH BACKEND DARI DEBAT AGEN · PROSES SEMUA BUTIR SATU KISI-KISI (dipanggil dari routers/generasi.py, tombol Proses di halaman kisi-kisi)
 async def jalankan_generasi(kisi_kisi_id: uuid.UUID):
     kisi_id_str = str(kisi_kisi_id)
     current_task = asyncio.current_task()
@@ -463,6 +467,7 @@ async def jalankan_generasi(kisi_kisi_id: uuid.UUID):
         _cancel_requested.discard(kisi_id_str)
 
 
+# INI ADALAH BACKEND DARI DEBAT AGEN · ANTRE ULANG BUTIR TERTUNDA
 async def antrekan_retry(
     db: AsyncSession, butir_list: list[ButirSoal], mulai_ulang: bool = False
 ) -> list[uuid.UUID]:

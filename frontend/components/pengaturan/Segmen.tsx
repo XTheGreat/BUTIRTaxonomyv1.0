@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · KONTROL SEGMEN — pilihan bersegmen pada pengaturan
 "use client";
 
 import PenandaPanah from "@/components/pengaturan/PenandaPanah";

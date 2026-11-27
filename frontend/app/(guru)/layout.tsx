@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · LAYOUT GURU — kerangka semua halaman guru (sidebar + topbar + konten)
 "use client";
 
 import { useEffect, useState } from "react";

@@ -1,3 +1,4 @@
+# INI ADALAH BACKEND DARI DEBAT AGEN · SKEMA KELUARAN AGEN — validasi bentuk JSON keluaran agen (dipanggil dari orchestrator.py)
 OPSI = ("A", "B", "C", "D")
 LEVEL_BLOOM = {"C1", "C2", "C3", "C4", "C5", "C6"}
 VERDICT = {"diterima", "revisi", "ditolak"}

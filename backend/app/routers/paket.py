@@ -24,16 +24,19 @@ class UbahPaket(BaseModel):
     paket: str
 
 
+# INI ADALAH BACKEND DARI PAKET SAYA (dipakai di frontend/app/(guru)/paket/page.tsx)
 @router.get("/saya")
 async def paket_saya(guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     return await ringkasan_pemakaian(db, guru)
 
 
+# INI ADALAH BACKEND DARI PERBANDINGAN PAKET (dipakai di frontend/app/(guru)/paket/page.tsx)
 @router.get("/daftar")
 async def daftar_paket(guru: User = Depends(get_current_guru)):
     return {nama: batas_paket(nama) for nama in PAKET_VALID}
 
 
+# INI ADALAH BACKEND DARI PENGGUNA PAKET (ADMIN) (dipakai di frontend/app/(guru)/paket/page.tsx)
 @router.get("/pengguna")
 async def daftar_pengguna(admin: User = Depends(get_current_admin), db: AsyncSession = Depends(get_db)):
     pengguna = (await db.execute(select(User).order_by(User.created_at))).scalars().all()

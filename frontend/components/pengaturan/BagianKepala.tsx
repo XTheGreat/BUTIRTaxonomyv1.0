@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · KEPALA BAGIAN PENGATURAN — judul tiap bagian dialog pengaturan
 export function BagianKepala({ judul, keterangan }: { judul: string; keterangan?: string }) {
   return (
     <header className="border-b border-[var(--line)] pb-4">

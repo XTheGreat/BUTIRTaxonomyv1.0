@@ -1,3 +1,4 @@
+// [UI] HALAMAN · DAFTAR AKUN (/register)
 "use client";
 
 import { useState } from "react";
@@ -56,6 +57,8 @@ export default function RegisterPage() {
         </div>
       }
     >
+      {/* [UI] DAFTAR AKUN · FORM DAFTAR AKUN */}
+      {/* ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/register · cari komentar: INI ADALAH BACKEND DARI DAFTAR AKUN */}
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Input
           label={d.namaLengkap}

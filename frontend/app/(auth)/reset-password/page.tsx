@@ -1,3 +1,4 @@
+// [UI] HALAMAN · RESET PASSWORD (/reset-password)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -92,6 +93,8 @@ export default function ResetPasswordPage() {
           </Link>
         </div>
       ) : modeReset ? (
+        // [UI] RESET PASSWORD · FORM ATUR ULANG SANDI
+        // ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/reset-password · cari komentar: INI ADALAH BACKEND DARI RESET PASSWORD
         <form onSubmit={handleReset} className="flex flex-col gap-4">
           <Input
             label={r.passwordBaru}
@@ -117,6 +120,8 @@ export default function ResetPasswordPage() {
           </Button>
         </form>
       ) : (
+        // [UI] RESET PASSWORD · FORM MINTA TAUTAN RESET
+        // ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/forgot-password · cari komentar: INI ADALAH BACKEND DARI LUPA PASSWORD
         <form onSubmit={handleRequest} className="flex flex-col gap-4">
           <Input
             label={r.emailTerdaftar}

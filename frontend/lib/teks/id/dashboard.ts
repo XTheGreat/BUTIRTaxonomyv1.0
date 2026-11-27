@@ -27,7 +27,7 @@ const dashboard = {
     suffixPersentaseTiapLevel: "tiap level",
   },
   perluTindakan: {
-    judul: "Perlu Tindakan",
+    judul: "Butir: Perlu Tindakan",
     deskripsi: "Daftar butir soal yang tidak mencapai konsensus agen dan membutuhkan verifikasi",
     lihatSemua: (jumlah: number) => `Lihat semua (${jumlah})`,
     kosongJudul: "Tidak ada butir yang menunggu tindakan",

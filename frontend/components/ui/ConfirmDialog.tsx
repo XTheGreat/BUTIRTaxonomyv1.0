@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · DIALOG KONFIRMASI — dialog konfirmasi umum (varian default dan destructive)
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -12,6 +13,7 @@ interface ConfirmDialogProps {
   cancelLabel?: string;
   variant?: "default" | "destructive";
   loading?: boolean;
+  hideCancel?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -25,6 +27,7 @@ export default function ConfirmDialog({
   cancelLabel,
   variant = "default",
   loading = false,
+  hideCancel = false,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -87,14 +90,16 @@ export default function ConfirmDialog({
         {children && <div className="mb-4">{children}</div>}
 
         <div className="flex items-center justify-end gap-3 pt-2 border-t border-[var(--line)]">
-          <button
-            type="button"
-            onClick={onCancel}
-            disabled={loading}
-            className="px-4 py-2 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] border border-[var(--line)] rounded bg-[var(--canvas)] transition-colors duration-[140ms] ease-out focus-visible:outline-none disabled:opacity-50"
-          >
-            {cancelLabel ?? t.batal}
-          </button>
+          {!hideCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={loading}
+              className="px-4 py-2 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] border border-[var(--line)] rounded bg-[var(--canvas)] transition-colors duration-[140ms] ease-out focus-visible:outline-none disabled:opacity-50"
+            >
+              {cancelLabel ?? t.batal}
+            </button>
+          )}
           <button
             type="button"
             onClick={onConfirm}

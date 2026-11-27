@@ -1,3 +1,4 @@
+// [UI] HALAMAN · DETAIL UJIAN (/ujian/[id])
 "use client";
 
 import { useEffect, useState, use } from "react";
@@ -7,6 +8,7 @@ import { formatWaktu } from "@/lib/format";
 import { PaketUjian, PesertaUjian } from "@/lib/types";
 import PageHeader from "@/components/ui/PageHeader";
 import Button from "@/components/ui/Button";
+import EksporDialog, { FormatEkspor } from "@/components/ui/EksporDialog";
 import StatusBadge from "@/components/ui/StatusBadge";
 import Input from "@/components/ui/Input";
 import { useTeks } from "@/lib/teks";
@@ -33,7 +35,7 @@ export default function UjianDetailPage({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState<"kode" | "tautan" | null>(null);
-  const [denganKunci, setDenganKunci] = useState(false);
+  const [dialogEkspor, setDialogEkspor] = useState(false);
   const [mengekspor, setMengekspor] = useState<"pdf" | "docx" | null>(null);
   const [peserta, setPeserta] = useState<PesertaUjian[]>([]);
   const [pesertaLoading, setPesertaLoading] = useState(false);
@@ -132,15 +134,17 @@ export default function UjianDetailPage({
     }
   }
 
-  async function handleExport(format: "pdf" | "docx") {
+  async function handleExport(format: FormatEkspor, denganKunci: boolean) {
     setError("");
-    setMengekspor(format);
+    setMengekspor(format as "pdf" | "docx");
     try {
       await unduhBerkas(
         `/api/ujian/${ujianId}/export?format=${format}&kunci=${denganKunci}`,
         `ujian.${format}`
       );
+      setDialogEkspor(false);
     } catch (err: any) {
+      setDialogEkspor(false);
       setError(err.message || t.detail.cetak.galat);
     } finally {
       setMengekspor(null);
@@ -172,6 +176,7 @@ export default function UjianDetailPage({
   function navigasiPeserta() {
     if (jumlahHalamanPeserta <= 1) return null;
     return (
+      // [UI] DETAIL UJIAN · NAVIGASI HALAMAN PESERTA
       <nav
         aria-label={t.detail.peserta.navigasiHalaman}
         className="flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -243,6 +248,8 @@ export default function UjianDetailPage({
 
   return (
     <div>
+      {/* [UI] DETAIL UJIAN · HEADER HALAMAN */}
+      {/* ↳ link (href) ke /laporan/[ujianId] → file frontend/app/(guru)/laporan/[ujianId]/page.tsx */}
       <PageHeader
         title={ujian.judul}
         description={t.detail.deskripsi}
@@ -316,6 +323,9 @@ export default function UjianDetailPage({
             <>
               {navigasiPeserta()}
               <div className="overflow-x-auto">
+                {/* [UI] DETAIL UJIAN · TABEL PESERTA UJIAN */}
+                {/* ↳ terdapat backend di file backend/app/routers/ujian.py → GET /api/ujian/{ujian_id}/peserta · cari komentar: INI ADALAH BACKEND DARI PESERTA UJIAN */}
+                {/* ↳ terdapat backend di file backend/app/routers/ujian.py → POST /api/ujian/{ujian_id}/peserta/{peserta_id}/lepas-sesi · cari komentar: INI ADALAH BACKEND DARI PESERTA UJIAN */}
                 <table aria-label={t.detail.peserta.judul} className="w-full border-collapse text-left text-sm">
                   <thead className="border-b border-[var(--line)] bg-[var(--surface)]">
                     <tr>
@@ -424,29 +434,20 @@ export default function UjianDetailPage({
         <p className="text-xs text-[var(--ink-muted)] mb-3">
           {t.detail.cetak.deskripsi}
         </p>
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)] cursor-pointer select-none mr-2">
-            <input
-              type="checkbox"
-              checked={denganKunci}
-              onChange={(e) => setDenganKunci(e.target.checked)}
-              className="accent-[var(--accent)]"
-            />
-            {t.detail.cetak.sertakanKunci}
-          </label>
-          {(["pdf", "docx"] as const).map((f) => (
-            <Button
-              key={f}
-              variant="secondary"
-              size="sm"
-              disabled={mengekspor !== null}
-              onClick={() => handleExport(f)}
-            >
-              {mengekspor === f ? t.detail.cetak.menyiapkan : t.detail.cetak.unduh(f.toUpperCase())}
-            </Button>
-          ))}
-        </div>
+        <Button variant="secondary" size="sm" onClick={() => setDialogEkspor(true)}>
+          {t.detail.cetak.ekspor}
+        </Button>
       </div>
+      {/* [UI] DETAIL UJIAN · DIALOG PILIH FORMAT EKSPOR NASKAH */}
+      {/* ↳ terdapat backend di file backend/app/routers/ujian.py → GET /api/ujian/{ujian_id}/export · cari komentar: INI ADALAH BACKEND DARI EKSPOR NASKAH UJIAN */}
+      <EksporDialog
+        open={dialogEkspor}
+        formats={["pdf", "docx"]}
+        kunciAwal={false}
+        loading={mengekspor !== null}
+        onExport={handleExport}
+        onCancel={() => setDialogEkspor(false)}
+      />
 
       <div className="border border-[var(--line)] bg-[var(--canvas)] p-6 mb-6">
         <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-4">

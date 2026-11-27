@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PEMILIH BAHASA — dropdown ganti bahasa (id/en/zh)
 "use client";
 
 import { useBahasa, useTeks, type Bahasa } from "@/lib/teks";

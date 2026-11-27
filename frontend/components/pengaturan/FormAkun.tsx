@@ -1,3 +1,5 @@
+// [UI] KOMPONEN · FORM AKUN — ubah profil akun di pengaturan
+// ↳ terdapat backend di file backend/app/routers/auth.py → PATCH /api/auth/saya · cari komentar: INI ADALAH BACKEND DARI UBAH PROFIL AKUN
 "use client";
 
 import { useState } from "react";

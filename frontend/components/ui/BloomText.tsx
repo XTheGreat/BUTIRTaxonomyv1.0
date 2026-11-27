@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · TEKS BLOOM — teks nama level Bloom
 import React from "react";
 
 export default function BloomText({ text }: { text: string }) {

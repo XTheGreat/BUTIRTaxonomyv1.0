@@ -119,6 +119,12 @@ async def _jalankan():
                 json={"waktu_mulai": _iso(timedelta(0)), "waktu_selesai": _iso(timedelta(hours=1))},
             )
         ).status_code == 409, "ujian yang sudah terbit tidak boleh diterbitkan ulang"
+        pakai = await c.get(f"/api/bank-soal/{butir_id}/penggunaan", headers=hdr_a)
+        assert pakai.status_code == 200 and pakai.json()["dipakai_aktif"] is True
+        assert len(pakai.json()["paket_aktif"]) == 1
+        assert (
+            await c.get(f"/api/bank-soal/{butir_id}/penggunaan", headers=hdr_b)
+        ).status_code == 404, "guru lain tidak boleh mengecek butir ini"
         assert (
             await c.delete(f"/api/bank-soal/{butir_id}", headers=hdr_a)
         ).status_code == 409, "butir di ujian aktif tidak boleh dihapus"

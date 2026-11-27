@@ -32,6 +32,7 @@ from app.services.paket import pastikan_ekspor
 router = APIRouter(prefix="/api/ujian", tags=["ujian"])
 
 
+# INI ADALAH BACKEND DARI TABEL DAFTAR UJIAN (dipakai di frontend/app/(guru)/daftar-ujian/page.tsx)
 @router.get("", response_model=list[PaketUjianResponse])
 async def list_ujian(
     guru: User = Depends(get_current_guru),
@@ -65,6 +66,7 @@ async def get_peserta_count(
     return {"count": result.scalar() or 0}
 
 
+# INI ADALAH BACKEND DARI RAKIT UJIAN (dipakai di frontend/app/(guru)/rakit-ujian/page.tsx)
 @router.post("/rakit-otomatis", response_model=RakitOtomatisResponse)
 async def rakit_otomatis(
     data: RakitOtomatisRequest,
@@ -175,6 +177,7 @@ async def get_ujian(
     return PaketUjianResponse.model_validate(paket)
 
 
+# INI ADALAH BACKEND DARI EKSPOR NASKAH UJIAN (dipakai di frontend/app/(guru)/ujian/[id]/page.tsx)
 @router.get("/{ujian_id}/export")
 async def export_ujian(
     ujian_id: uuid.UUID,
@@ -228,6 +231,7 @@ async def _ujian_milik_guru(db: AsyncSession, ujian_id: uuid.UUID, guru: User) -
     return paket
 
 
+# INI ADALAH BACKEND DARI PESERTA UJIAN (dipakai di frontend/app/(guru)/ujian/[id]/page.tsx)
 @router.get("/{ujian_id}/peserta")
 async def daftar_peserta(
     ujian_id: uuid.UUID,

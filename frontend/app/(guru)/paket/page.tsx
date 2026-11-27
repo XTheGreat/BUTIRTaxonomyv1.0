@@ -1,3 +1,4 @@
+// [UI] HALAMAN · PAKET & PEMAKAIAN (/paket)
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -86,6 +87,7 @@ export default function PaketPage() {
 
   return (
     <div>
+      {/* [UI] PAKET & PEMAKAIAN · HEADER HALAMAN */}
       <PageHeader
         title={t.judul}
         description={t.deskripsi}
@@ -104,6 +106,8 @@ export default function PaketPage() {
       ) : (
         saya && (
           <div className="space-y-8">
+            {/* [UI] PAKET & PEMAKAIAN · KARTU PAKET SAYA */}
+            {/* ↳ terdapat backend di file backend/app/routers/paket.py → GET /api/paket/saya · cari komentar: INI ADALAH BACKEND DARI PAKET SAYA */}
             <section className="border border-[var(--line)] bg-[var(--surface)] p-5">
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="font-serif text-xl font-normal text-[var(--ink)]">{t.namaPaket(labelPaket(saya.paket))}</h2>
@@ -150,11 +154,14 @@ export default function PaketPage() {
             </section>
 
             {daftar && (
+              // [UI] PAKET & PEMAKAIAN · BAGIAN PERBANDINGAN PAKET
               <section>
                 <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
                   {t.perbandingan.judul}
                 </h2>
                 <div className="border border-[var(--line-strong)] bg-[var(--canvas)] overflow-x-auto">
+                  {/* [UI] PAKET & PEMAKAIAN · TABEL PERBANDINGAN PAKET */}
+                  {/* ↳ terdapat backend di file backend/app/routers/paket.py → GET /api/paket/daftar · cari komentar: INI ADALAH BACKEND DARI PERBANDINGAN PAKET */}
                   <table className="w-full text-left text-sm border-collapse">
                     <thead className="bg-[var(--surface)] border-b border-[var(--line-strong)]">
                       <tr className="text-xs text-[var(--ink-muted)]">
@@ -199,11 +206,15 @@ export default function PaketPage() {
             {saya.admin && <KelolaInstitusi />}
 
             {saya.admin && pengguna && (
+              // [UI] PAKET & PEMAKAIAN · BAGIAN PENGGUNA
               <section>
                 <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">
                   {t.pengguna.judul}
                 </h2>
                 <div className="border border-[var(--line-strong)] bg-[var(--canvas)] overflow-x-auto">
+                  {/* [UI] PAKET & PEMAKAIAN · TABEL PENGGUNA */}
+                  {/* ↳ terdapat backend di file backend/app/routers/paket.py → GET /api/paket/pengguna · cari komentar: INI ADALAH BACKEND DARI PENGGUNA PAKET (ADMIN) */}
+                  {/* ↳ terdapat backend di file backend/app/routers/paket.py → PUT /api/paket/pengguna/{user_id} · cari komentar: INI ADALAH BACKEND DARI PENGGUNA PAKET (ADMIN) */}
                   <table className="w-full text-left text-sm border-collapse">
                     <thead className="bg-[var(--surface)] border-b border-[var(--line-strong)]">
                       <tr className="text-xs text-[var(--ink-muted)]">

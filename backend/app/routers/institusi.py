@@ -101,6 +101,7 @@ async def ubah_institusi(
     return await _ringkas(db, i)
 
 
+# INI ADALAH BACKEND DARI PANEL INSTITUSI (dipakai di frontend/components/paket/InstitusiPanel.tsx)
 @router.get("/saya")
 async def institusi_saya(guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
     if guru.institusi_id is None:

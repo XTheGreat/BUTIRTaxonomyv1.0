@@ -1,3 +1,4 @@
+// [UI] HALAMAN · LOGIN (/login)
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -168,6 +169,8 @@ export default function LoginForm({ awal }: { awal: Peran }) {
           inert={!siswa}
           className={`self-start ${panel(siswa, 1)}`}
         >
+          {/* [UI] LOGIN · FORM MASUK SISWA */}
+          {/* ↳ terdapat backend di file backend/app/routers/siswa.py → POST /api/siswa/masuk · cari komentar: INI ADALAH BACKEND DARI MASUK SISWA */}
           <form onSubmit={handleMasukSiswa} className="flex flex-col gap-4">
             <Input
               ref={kodeRef}

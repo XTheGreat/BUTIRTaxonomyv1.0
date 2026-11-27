@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · MENU PROFIL — menu profil pengguna di sidebar/topbar
 "use client";
 
 import { useEffect, useRef, useState } from "react";

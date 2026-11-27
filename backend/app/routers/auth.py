@@ -44,6 +44,7 @@ from app.core.security import (
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+# INI ADALAH BACKEND DARI DAFTAR AKUN (dipakai di frontend/app/(auth)/register/page.tsx)
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 async def register(data: UserRegister, db: AsyncSession = Depends(get_db)):
     existing = await db.execute(select(User).where(User.email == data.email))
@@ -67,6 +68,7 @@ async def register(data: UserRegister, db: AsyncSession = Depends(get_db)):
     )
 
 
+# INI ADALAH BACKEND DARI LOGIN GURU SANDI (dipakai di frontend/app/(auth)/login/MasukGuru.tsx)
 @router.post("/login", response_model=TokenResponse)
 async def login(data: UserLogin, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(User).where(User.email == data.email))
@@ -81,6 +83,7 @@ async def login(data: UserLogin, db: AsyncSession = Depends(get_db)):
     )
 
 
+# INI ADALAH BACKEND DARI UBAH PROFIL AKUN (dipakai di frontend/components/pengaturan/FormAkun.tsx)
 @router.patch("/saya", response_model=UserResponse)
 async def ubah_profil(
     data: ProfilUbah,
@@ -105,6 +108,7 @@ async def ubah_profil(
     return UserResponse.model_validate(user)
 
 
+# INI ADALAH BACKEND DARI GANTI PASSWORD (dipakai di frontend/components/pengaturan/FormPassword.tsx)
 @router.post("/ganti-password")
 async def ganti_password(
     data: PasswordUbah,
@@ -143,6 +147,7 @@ async def logout(
     return {"detail": "Berhasil keluar"}
 
 
+# INI ADALAH BACKEND DARI LUPA PASSWORD (dipakai di frontend/app/(auth)/reset-password/page.tsx)
 @router.post("/forgot-password")
 async def forgot_password(
     data: ForgotPasswordRequest,
@@ -164,6 +169,7 @@ async def forgot_password(
     return {"detail": "Jika email terdaftar, tautan untuk mengatur ulang kata sandi akan dikirim"}
 
 
+# INI ADALAH BACKEND DARI RESET PASSWORD (dipakai di frontend/app/(auth)/reset-password/page.tsx)
 @router.post("/reset-password")
 async def reset_password(data: ResetPasswordRequest, db: AsyncSession = Depends(get_db)):
     galat = Galat(
@@ -267,6 +273,7 @@ async def minta_kode(data: KodeMinta, background_tasks: BackgroundTasks, db: Asy
     return {"detail": "Jika alamat email benar, kode masuk akan dikirim", "berlaku_menit": s.KODE_MASUK_MENIT}
 
 
+# INI ADALAH BACKEND DARI LOGIN GURU KODE (dipakai di frontend/app/(auth)/login/MasukGuru.tsx)
 @router.post("/kode/verifikasi", response_model=TokenResponse)
 async def verifikasi_kode(data: KodeVerifikasi, db: AsyncSession = Depends(get_db)):
     s = get_settings()

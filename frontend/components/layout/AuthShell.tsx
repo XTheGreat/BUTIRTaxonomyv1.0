@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · KERANGKA HALAMAN AUTH — tata letak dua kolom untuk login, daftar, dan reset
 "use client";
 
 import React from "react";

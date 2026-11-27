@@ -60,6 +60,7 @@ async def _hubungkan_materi(db: AsyncSession, kisi_kisi_id: uuid.UUID, materi_id
         await db.execute(kisi_kisi_materi.insert().values(kisi_kisi_id=kisi_kisi_id, materi_id=materi_id))
 
 
+# INI ADALAH BACKEND DARI FORM KISI-KISI (dipakai di frontend/app/(guru)/kisi-kisi/page.tsx)
 @router.post("", response_model=KisiKisiResponse, status_code=201)
 async def create_kisi_kisi(
     data: KisiKisiCreate,
@@ -82,6 +83,8 @@ async def create_kisi_kisi(
     return KisiKisiResponse.model_validate(kk)
 
 
+# INI ADALAH BACKEND DARI KISI-KISI TERSIMPAN (dipakai di frontend/app/(guru)/kisi-kisi/page.tsx)
+# INI ADALAH BACKEND DARI PANEL KISI-KISI (dipakai di frontend/app/(guru)/generasi/[kisiKisiId]/page.tsx)
 @router.get("", response_model=list[KisiKisiRingkas])
 async def daftar_kisi_kisi(
     guru: User = Depends(get_current_guru),
@@ -188,6 +191,7 @@ async def ubah_kisi_kisi(
     return KisiKisiResponse.model_validate(kk)
 
 
+# INI ADALAH BACKEND DARI HAPUS KISI-KISI (dipakai di frontend/app/(guru)/kisi-kisi/page.tsx)
 @router.delete("/{kisi_kisi_id}", status_code=204)
 async def hapus_kisi_kisi(
     kisi_kisi_id: uuid.UUID,

@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENANDA PANAH — ikon panah pada menu pengaturan
 interface PenandaPanahProps {
   className?: string;
 }

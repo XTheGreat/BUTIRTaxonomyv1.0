@@ -1,3 +1,5 @@
+// [UI] KOMPONEN · PANEL HISTORY DEBAT — ringkasan debat terakhir
+// ↳ terdapat backend di file backend/app/routers/butir.py → GET /api/butir/history-terakhir · cari komentar: INI ADALAH BACKEND DARI HISTORY DEBAT PANEL
 "use client";
 
 import { useEffect, useState } from "react";

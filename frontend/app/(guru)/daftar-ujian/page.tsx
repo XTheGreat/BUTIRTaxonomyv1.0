@@ -1,3 +1,4 @@
+// [UI] HALAMAN · DAFTAR UJIAN (/daftar-ujian)
 "use client";
 
 import { useEffect, useState } from "react";
@@ -41,6 +42,7 @@ export default function DaftarUjianPage() {
   function navigasiHalaman(className = "") {
     if (jumlahHalaman <= 1) return null;
     return (
+      // [UI] DAFTAR UJIAN · NAVIGASI HALAMAN (PAGINATION)
       <nav aria-label={t.daftar.navigasiHalaman} className={`flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5 ${className}`}>
         <span className="text-xs text-[var(--ink-muted)] tabular-nums">
           {t.daftar.rentang(indeksAwal + 1, indeksAwal + ujianTerlihat.length, ujianList.length)}
@@ -75,6 +77,8 @@ export default function DaftarUjianPage() {
 
   return (
     <div>
+      {/* [UI] DAFTAR UJIAN · HEADER HALAMAN */}
+      {/* ↳ link (href) ke /rakit-ujian → file frontend/app/(guru)/rakit-ujian/page.tsx */}
       <PageHeader
         title={t.daftar.judul}
         description={t.daftar.deskripsi}
@@ -88,6 +92,8 @@ export default function DaftarUjianPage() {
       {loading ? (
         <SkeletonTable rows={4} cols={5} />
       ) : ujianList.length === 0 ? (
+        // [UI] DAFTAR UJIAN · TAMPILAN KOSONG
+        // ↳ link (href) ke /rakit-ujian → file frontend/app/(guru)/rakit-ujian/page.tsx
         <EmptyState
           title={t.daftar.kosongJudul}
           description={t.daftar.kosongDeskripsi}
@@ -100,6 +106,10 @@ export default function DaftarUjianPage() {
       ) : (
         <>
         <div id="daftar-paket-ujian" className="border border-[var(--line)] bg-[var(--canvas)] overflow-x-auto">
+          {/* [UI] DAFTAR UJIAN · TABEL DAFTAR UJIAN */}
+          {/* ↳ terdapat backend di file backend/app/routers/ujian.py → GET /api/ujian · cari komentar: INI ADALAH BACKEND DARI TABEL DAFTAR UJIAN */}
+          {/* ↳ link (href) ke /ujian/[id] → file frontend/app/(guru)/ujian/[id]/page.tsx */}
+          {/* ↳ link (href) ke /laporan/[ujianId] → file frontend/app/(guru)/laporan/[ujianId]/page.tsx */}
           <table className="w-full border-collapse text-left text-sm">
             <thead className="sticky top-0 bg-[var(--surface)] z-10 border-b border-[var(--line)]">
               <tr>

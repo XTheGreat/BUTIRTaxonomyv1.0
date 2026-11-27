@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · GRAFIK PIE BLOOM — diagram distribusi Bloom
 "use client";
 
 import React from "react";

@@ -1,3 +1,4 @@
+// [UI] HALAMAN · RAKIT UJIAN (/rakit-ujian)
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -170,6 +171,7 @@ export default function RakitUjianPage() {
     const nomorHalaman = susunNomorHalaman(halamanAktif, jumlahHalaman);
 
     return (
+      // [UI] RAKIT UJIAN · NAVIGASI HALAMAN (PAGINATION)
       <nav
         aria-label={label}
         className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-[var(--line)] py-2.5"
@@ -285,6 +287,7 @@ export default function RakitUjianPage() {
 
   return (
     <div>
+      {/* [UI] RAKIT UJIAN · HEADER HALAMAN */}
       <PageHeader
         title={t.rakit.judul}
         description={t.rakit.deskripsi}
@@ -293,6 +296,7 @@ export default function RakitUjianPage() {
       {!siap ? (
         <p className="font-mono text-xs text-[var(--ink-muted)]">{t.rakit.memuat}</p>
       ) : butirList.length === 0 && arsipList.length === 0 ? (
+        // [UI] RAKIT UJIAN · TAMPILAN KOSONG
         <EmptyState
           title={t.rakit.bankKosongJudul}
           description={t.rakit.bankKosongDeskripsi}
@@ -303,6 +307,11 @@ export default function RakitUjianPage() {
           }
         />
       ) : (
+        // [UI] RAKIT UJIAN · FORM RAKIT UJIAN
+        // ↳ terdapat backend di file backend/app/routers/ujian.py → POST /api/ujian/rakit-otomatis · cari komentar: INI ADALAH BACKEND DARI RAKIT UJIAN
+        // ↳ terdapat backend di file backend/app/routers/ujian.py → POST /api/ujian · cari komentar: INI ADALAH BACKEND DARI RAKIT UJIAN
+        // ↳ terdapat backend di file backend/app/routers/bank_soal.py → GET /api/bank-soal · cari komentar: INI ADALAH BACKEND DARI RAKIT UJIAN
+        // ↳ terdapat backend di file backend/app/routers/arsip.py → GET /api/arsip · cari komentar: INI ADALAH BACKEND DARI RAKIT UJIAN
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           
           <div className="border border-[var(--line)] bg-[var(--surface)] p-5 space-y-4">

@@ -671,6 +671,18 @@ const zh: Parsial<Kamus> = {
       distribusi: (rincian) => `布鲁姆层级比例：${rincian}`,
     },
     konfirmasi: { konfirmasi: "确认", batal: "取消", memproses: "处理中…" },
+    eksporDialog: {
+      judul: "导出",
+      pilihFormat: "选择文档格式",
+      sertakanKunci: "包含答案和解析",
+      ekspor: "导出",
+      menyiapkan: "准备中…",
+      format: {
+        pdf: { nama: "PDF", ket: "可直接打印，版式固定。" },
+        docx: { nama: "DOCX", ket: "可在 Word 中编辑。" },
+        json: { nama: "JSON", ket: "原始数据，始终包含答案。" },
+      },
+    },
     tabel: { kosong: "没有数据。" },
     breadcrumb: "面包屑导航",
     ronde: {
@@ -808,6 +820,10 @@ const zh: Parsial<Kamus> = {
       ukuranMelebihi: (mb) => `文件大小超过 ${mb} MB 限制。`,
       pilihBerkasDulu: "请先选择材料文件。",
       gagalUnggah: "材料上传失败。",
+      berhasilDiproses: (judul, potongan) =>
+        potongan === null
+          ? `材料“${judul}”已处理并保存。`
+          : `材料“${judul}”处理成功：已保存 ${potongan} 个文本片段，可用于编写考试题目。`,
       unggah: {
         judul: "上传新材料",
         keterangan: "材料文本将按语义拆分，为 AI 智能体提供上下文。",
@@ -1350,6 +1366,12 @@ const zh: Parsial<Kamus> = {
       deskripsi: "存放已通过评议、可用于组装考试套餐的题目。",
       konfirmasiHapus: "要从题库中删除此题吗？",
       hapusGagal: "无法删除题目。",
+      eksporTombol: "导出",
+      cekPenggunaanGagal: "无法检查该题是否用于进行中的考试。",
+      hapusJudul: "要删除此题吗？",
+      tidakBisaHapusJudul: "无法删除此题",
+      tidakBisaHapusDeskripsi: "此题正用于以下进行中的试卷，删除会影响正在进行的考试。",
+      mengerti: "知道了",
       eksporGagal: "无法导出题库。",
       sertakanKunci: "包含答案",
       menyiapkan: "正在准备…",
@@ -1717,12 +1739,12 @@ const zh: Parsial<Kamus> = {
         galat: "无法更改成绩发布设置。",
       },
       cetak: {
-        judul: "打印试卷",
-        deskripsi: "下载试卷以供线下考试或存档。若不包含答案，将生成考生答题卷。",
+        judul: "导出试卷",
+        deskripsi: "导出试卷以供线下考试或存档。若不包含答案，将生成考生答题卷。",
         sertakanKunci: "包含答案和解析",
         menyiapkan: "正在准备…",
-        unduh: (format) => `下载 ${format}`,
-        galat: "无法下载试卷。",
+        ekspor: "导出",
+        galat: "无法导出试卷。",
       },
       spesifikasi: {
         judul: "试卷规范",
@@ -1828,6 +1850,13 @@ const zh: Parsial<Kamus> = {
       kosong: "此考试套餐尚无题目分析数据。",
       perluDitinjauBadge: "需要审核",
       stabil: "稳定",
+      perhatianKhusus: {
+        judul: "重点关注",
+        ket: "盲答智能体预测与考生实际结果差距最大的题目。",
+        baris: (no, prediksi, aktual) => `第 ${no} 题：预测 ${prediksi}% → 实际 ${aktual}%`,
+        selisih: (poin) => `相差 ${poin} 个百分点`,
+      },
+      disimpan: (waktu) => `报告已保存于 ${waktu}`,
       pedomanJudul: "区分度指标解读指南：",
       pedoman: "≥ 0.30：良好（绿色）| 0.20–0.29：一般（黄色）| < 0.20：较弱（红色）",
     },

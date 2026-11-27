@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · BATANG BLOOM — batang distribusi level Bloom
 "use client";
 
 import React from "react";

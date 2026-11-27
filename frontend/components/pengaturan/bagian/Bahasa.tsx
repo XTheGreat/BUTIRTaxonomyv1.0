@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENGATURAN · BAGIAN BAHASA — tab bahasa pada dialog pengaturan
 "use client";
 
 import { BagianKepala } from "@/components/pengaturan/BagianKepala";

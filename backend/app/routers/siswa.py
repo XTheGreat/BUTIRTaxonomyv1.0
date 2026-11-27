@@ -85,6 +85,8 @@ async def _kumpulkan(db: AsyncSession, jawaban_list: list[JawabanSiswa]):
     await db.commit()
 
 
+# INI ADALAH BACKEND DARI MASUK SISWA (dipakai di frontend/app/(auth)/login/LoginForm.tsx)
+# INI ADALAH BACKEND DARI MASUK UJIAN SISWA (dipakai di frontend/app/akses-ujian/[kodeAkses]/page.tsx)
 @router.post("/masuk", response_model=SiswaMasukResponse)
 async def siswa_masuk(
     data: SiswaMasukRequest,

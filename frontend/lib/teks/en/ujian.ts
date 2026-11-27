@@ -172,13 +172,13 @@ const ujian: typeof id = {
       galat: "Failed to change the result release.",
     },
     cetak: {
-      judul: "Print Exam Paper",
+      judul: "Export Exam Paper",
       deskripsi:
-        "Download the exam paper for offline exams or archiving. Without the key, the output is the question sheet for participants.",
+        "Export the exam paper for offline exams or archiving. Without the key, the output is the question sheet for participants.",
       sertakanKunci: "Include answer key and explanations",
       menyiapkan: "Preparing...",
-      unduh: (format: string) => `Download ${format}`,
-      galat: "Failed to download the exam paper.",
+      ekspor: "Export",
+      galat: "Failed to export the exam paper.",
     },
     spesifikasi: {
       judul: "Exam Paper Specifications",
@@ -297,6 +297,14 @@ const ujian: typeof id = {
     kosong: "No item analysis data for this exam package yet.",
     perluDitinjauBadge: "Needs review",
     stabil: "Stable",
+    perhatianKhusus: {
+      judul: "Needs Special Attention",
+      ket: "Items with the largest gap between the Blind Answering Agent's prediction and actual participant results.",
+      baris: (no: number, prediksi: number, aktual: number) =>
+        `Item ${no}: predicted ${prediksi}% → actual ${aktual}%`,
+      selisih: (poin: number) => `${poin} point gap`,
+    },
+    disimpan: (waktu: string) => `Report saved ${waktu}`,
     pedomanJudul: "Discrimination Index Interpretation Guide:",
     pedoman: "≥ 0.30: Good (Green) | 0.20–0.29: Fair (Yellow) | < 0.20: Weak (Red)",
   },

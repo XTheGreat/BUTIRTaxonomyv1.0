@@ -32,6 +32,18 @@ const komponen: typeof komponenId = {
     batal: "Cancel",
     memproses: "Processing...",
   },
+  eksporDialog: {
+    judul: "Export",
+    pilihFormat: "Choose document format",
+    sertakanKunci: "Include answer key and explanations",
+    ekspor: "Export",
+    menyiapkan: "Preparing...",
+    format: {
+      pdf: { nama: "PDF", ket: "Print-ready, fixed layout." },
+      docx: { nama: "DOCX", ket: "Editable in Word." },
+      json: { nama: "JSON", ket: "Raw data, always includes the answer key." },
+    },
+  },
   tabel: {
     kosong: "No data.",
   },

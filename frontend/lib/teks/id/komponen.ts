@@ -30,6 +30,18 @@ const komponen = {
     batal: "Batal",
     memproses: "Memproses...",
   },
+  eksporDialog: {
+    judul: "Ekspor",
+    pilihFormat: "Pilih format dokumen",
+    sertakanKunci: "Sertakan kunci jawaban dan pembahasan",
+    ekspor: "Ekspor",
+    menyiapkan: "Menyiapkan...",
+    format: {
+      pdf: { nama: "PDF", ket: "Siap cetak, tata letak tetap." },
+      docx: { nama: "DOCX", ket: "Dapat disunting di Word." },
+      json: { nama: "JSON", ket: "Data mentah, selalu memuat kunci jawaban." },
+    },
+  },
   tabel: {
     kosong: "Tidak ada data.",
   },

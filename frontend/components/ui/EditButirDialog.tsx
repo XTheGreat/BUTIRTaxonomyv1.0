@@ -1,3 +1,5 @@
+// [UI] KOMPONEN · DIALOG EDIT BUTIR — form edit butir soal
+// ↳ terdapat backend di file backend/app/routers/butir.py → PATCH /api/butir/{butir_id} · cari komentar: INI ADALAH BACKEND DARI EDIT BUTIR
 "use client";
 
 import { useEffect, useState } from "react";

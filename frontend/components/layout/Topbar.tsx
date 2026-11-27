@@ -1,8 +1,10 @@
+// [UI] KOMPONEN · TOPBAR — bilah atas: breadcrumb dan indikator generasi butir
+// ↳ terdapat backend di file backend/app/routers/generasi.py → GET /api/kisi-kisi/{kisi_kisi_id}/status · cari komentar: INI ADALAH BACKEND DARI INDIKATOR GENERASI TOPBAR
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { apiFetch } from "@/lib/api";
+import { ApiError, apiFetch } from "@/lib/api";
 import { useTeks } from "@/lib/teks";
 import { PanelLeftOpen } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -62,7 +64,17 @@ export default function Topbar({
           setActiveGenId(null);
           window.dispatchEvent(new Event("generation_status_changed"));
         }
-      } catch {}
+      } catch (err) {
+        // 404/403: kisi-kisi sudah tidak ada (dihapus, atau database direset) atau bukan milik akun ini.
+        // Tanpa ini penanda lama di localStorage membuat browser menembak endpoint yang sama tiap 5 detik.
+        if (!dibatalkan && err instanceof ApiError && (err.status === 404 || err.status === 403)) {
+          try {
+            localStorage.removeItem("butir_active_generation");
+          } catch {}
+          setActiveGenId(null);
+          window.dispatchEvent(new Event("generation_status_changed"));
+        }
+      }
     };
     cekMasihBerjalan();
     const interval = setInterval(cekMasihBerjalan, 5000);

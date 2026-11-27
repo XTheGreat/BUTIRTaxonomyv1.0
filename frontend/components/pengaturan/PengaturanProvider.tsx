@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PROVIDER PENGATURAN — penyimpan state pengaturan tampilan
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";

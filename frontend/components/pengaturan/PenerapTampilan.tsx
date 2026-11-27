@@ -1,3 +1,4 @@
+// [UI] KOMPONEN · PENERAP TAMPILAN — menerapkan tema dan ukuran teks ke dokumen
 "use client";
 
 import { useEffect } from "react";
