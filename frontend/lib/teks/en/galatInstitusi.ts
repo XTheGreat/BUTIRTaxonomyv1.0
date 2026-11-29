@@ -19,6 +19,9 @@ const galatInstitusi: typeof galatInstitusiId = {
   marketplace_listing_tidak_dijual: "Listing not found or no longer for sale",
   marketplace_beli_milik_sendiri: "You cannot buy your own question bank",
   marketplace_sudah_dibeli: "You have already bought, or are still processing the purchase of, this question bank",
+  marketplace_gateway_belum_aktif: "Online payment is not enabled",
+  marketplace_gateway_gagal: "The payment service cannot be reached. Try again.",
+  marketplace_notifikasi_tidak_sah: "Invalid notification signature",
   marketplace_transaksi_tidak_ditemukan: "Transaction not found",
   marketplace_transaksi_sudah_berstatus: (p) => `The transaction is already ${p.status}`,
 };

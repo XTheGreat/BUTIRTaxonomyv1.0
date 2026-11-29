@@ -377,6 +377,7 @@ export interface TransaksiMarket {
   created_at: string;
   selesai_pada: string | null;
   pembeli?: string;
+  pembayaran?: "lunas" | "gagal" | "menunggu";
 }
 
 export interface RekapTransaksi {
@@ -384,6 +385,7 @@ export interface RekapTransaksi {
   penjualan: TransaksiMarket[];
   total_pendapatan_rp: number;
   komisi_persen: number;
+  bayar_online?: boolean;
 }
 
 export interface PesanDebat {

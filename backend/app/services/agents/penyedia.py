@@ -12,7 +12,7 @@ KELOMPOK_PERAN = {
     "arbiter": "sekunder",
 }
 
-PENYEDIA_DIKENAL = ("groq", "sambanova", "bankai", "advance", "vpsmurah", "openai")
+PENYEDIA_DIKENAL = ("groq", "sambanova", "bankai", "advance", "vpsmurah", "openai", "nvidia", "fastrouter")
 
 
 class PenyediaTidakTersedia(Exception):
@@ -51,6 +51,10 @@ def punya_kunci(provider: str, kelompok: str = "sekunder") -> bool:
         return bool(s.VPSMURAH_API_KEY)
     if provider == "openai":
         return bool(s.get_openai_keys())
+    if provider == "nvidia":
+        return bool(s.NVIDIA_API_KEY)
+    if provider == "fastrouter":
+        return bool(s.FASTROUTER_API_KEY)
     return False
 
 

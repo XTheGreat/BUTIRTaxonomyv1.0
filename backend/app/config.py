@@ -56,6 +56,24 @@ class Settings(BaseSettings):
     ADVANCE_MODEL_PENJAWAB_BUTA_CADANGAN: str = "glm-5.3-flash,mimo-v2.6-pro"
     ADVANCE_MODEL_ARBITER_CADANGAN: str = "deepseek-v4-pro-0813,mimo-v2.6-pro"
 
+    # NVIDIA (endpoint gratis build.nvidia.com, kompatibel OpenAI).
+    NVIDIA_API_KEY: str = ""
+    NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com/v1"
+    NVIDIA_MODEL_PENYUSUN: str = "nvidia/nemotron-3-ultra-550b-a55b"
+    NVIDIA_MODEL_ARBITER: str = "nvidia/nemotron-3-ultra-550b-a55b"
+    NVIDIA_MODEL_KRITIKUS: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    NVIDIA_MODEL_PENJAWAB_BUTA: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    # Mode berpikir Nemotron. Dimatikan agar jawaban cepat dan token tidak habis sebelum JSON keluar.
+    NVIDIA_THINKING: bool = False
+
+    # FastRouter (gateway kompatibel OpenAI, berbayar per token).
+    FASTROUTER_API_KEY: str = ""
+    FASTROUTER_BASE_URL: str = "https://api.fastrouter.ai/api/v1"
+    FASTROUTER_MODEL_PENYUSUN: str = "anthropic/claude-haiku-5.5"
+    FASTROUTER_MODEL_ARBITER: str = "anthropic/claude-haiku-5.5"
+    FASTROUTER_MODEL_KRITIKUS: str = "anthropic/claude-haiku-5.5"
+    FASTROUTER_MODEL_PENJAWAB_BUTA: str = "anthropic/claude-haiku-5.5"
+
     OPENAI_API_KEY_1: str = ""
     OPENAI_API_KEY_2: str = ""
     OPENAI_API_KEY_3: str = ""
@@ -113,6 +131,8 @@ class Settings(BaseSettings):
     HARGA_RP_PER_1000_TOKEN: float = 0.0
 
     MARKETPLACE_KOMISI_PERSEN: int = 10
+    # Server key Midtrans Sandbox. Kosong = pembayaran hanya dikonfirmasi manual oleh admin.
+    MIDTRANS_SERVER_KEY: str = ""
     MAX_RONDE_DEBAT: int = 3
     BATAS_RONDE_DETIK: int = 60
     TIMEOUT_RONDE_DETIK: int = 300

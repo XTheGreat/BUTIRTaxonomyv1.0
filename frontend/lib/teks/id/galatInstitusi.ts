@@ -19,6 +19,9 @@ const galatInstitusi = {
   marketplace_listing_tidak_dijual: "Listing tidak ditemukan atau sudah tidak dijual",
   marketplace_beli_milik_sendiri: "Anda tidak dapat membeli bank soal milik sendiri",
   marketplace_sudah_dibeli: "Anda sudah membeli atau sedang memproses pembelian bank soal ini",
+  marketplace_gateway_belum_aktif: "Pembayaran online belum diaktifkan",
+  marketplace_gateway_gagal: "Layanan pembayaran tidak bisa dihubungi. Coba lagi.",
+  marketplace_notifikasi_tidak_sah: "Tanda tangan notifikasi tidak sah",
   marketplace_transaksi_tidak_ditemukan: "Transaksi tidak ditemukan",
   marketplace_transaksi_sudah_berstatus: (p: Record<string, unknown>) => `Transaksi sudah berstatus ${p.status}`,
 };

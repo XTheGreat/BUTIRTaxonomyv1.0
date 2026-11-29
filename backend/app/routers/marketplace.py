@@ -14,6 +14,7 @@ from app.models.butir_soal import ButirSoal
 from app.models.kisi_kisi import KisiKisi
 from app.models.marketplace import ListingBank, ListingButir, TransaksiMarketplace
 from app.models.user import User
+from app.services import midtrans
 
 router = APIRouter(prefix="/api/marketplace", tags=["marketplace"])
 
@@ -239,7 +240,66 @@ async def transaksi_saya(guru: User = Depends(get_current_guru), db: AsyncSessio
         "penjualan": penjualan,
         "total_pendapatan_rp": sum(p["pendapatan_penjual_rp"] for p in penjualan),
         "komisi_persen": get_settings().MARKETPLACE_KOMISI_PERSEN,
+        "bayar_online": midtrans.aktif(),
     }
+
+
+async def _terapkan_status(db: AsyncSession, t: TransaksiMarketplace, l: ListingBank, data: dict) -> str:
+    # Pembayaran gagal tidak membatalkan pesanan: pembeli boleh mencoba membayar lagi.
+    hasil = midtrans.keputusan(data, t.harga_rp)
+    if hasil == "lunas":
+        await _salin_ke_pembeli(db, t, l)
+    await db.commit()
+    return hasil
+
+
+# INI ADALAH BACKEND DARI BAYAR ONLINE MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
+@router.post("/transaksi/{transaksi_id}/bayar")
+async def bayar(transaksi_id: uuid.UUID, guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
+    t, l = await _transaksi_menunggu(db, transaksi_id, pembeli_id=guru.id)
+    # Periksa dulu percobaan sebelumnya agar pembeli tidak membayar dua kali.
+    lama = t.order_id_gateway or str(t.id)
+    data = await midtrans.ambil_status(lama)
+    if await _terapkan_status(db, t, l, data) == "lunas":
+        return {"redirect_url": None, "status": t.status}
+    belum_dipakai = str(data.get("status_code")) == "404" and midtrans.halaman_masih_berlaku(lama)
+    if t.url_bayar and (data.get("transaction_status") == "pending" or belum_dipakai):
+        return {"redirect_url": t.url_bayar, "status": t.status}
+    order_id = midtrans.order_id_baru(t.id)
+    t.url_bayar = await midtrans.buat_halaman_bayar(order_id, t.harga_rp)
+    t.order_id_gateway = order_id
+    await db.commit()
+    return {"redirect_url": t.url_bayar, "status": t.status}
+
+
+# INI ADALAH BACKEND DARI CEK STATUS PEMBAYARAN MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
+@router.post("/transaksi/{transaksi_id}/cek-status")
+async def cek_status(transaksi_id: uuid.UUID, guru: User = Depends(get_current_guru), db: AsyncSession = Depends(get_db)):
+    t, l = await _transaksi_menunggu(db, transaksi_id, pembeli_id=guru.id)
+    data = await midtrans.ambil_status(t.order_id_gateway or str(t.id))
+    hasil = await _terapkan_status(db, t, l, data)
+    return _isi_transaksi(t, l.judul, pembayaran=hasil)
+
+
+# Dipanggil server Midtrans (tanpa login); keasliannya diperiksa lewat tanda tangan.
+@router.post("/midtrans/notifikasi")
+async def notifikasi_midtrans(data: dict, db: AsyncSession = Depends(get_db)):
+    if not midtrans.tanda_tangan_sah(data):
+        raise Galat(403, "marketplace_notifikasi_tidak_sah", "Tanda tangan notifikasi tidak sah")
+    try:
+        transaksi_id = midtrans.transaksi_dari_order_id(str(data.get("order_id")))
+    except ValueError:
+        raise Galat(404, "marketplace_transaksi_tidak_ditemukan", "Transaksi tidak ditemukan")
+    t = (
+        await db.execute(select(TransaksiMarketplace).where(TransaksiMarketplace.id == transaksi_id).with_for_update())
+    ).scalar_one_or_none()
+    if t is None:
+        raise Galat(404, "marketplace_transaksi_tidak_ditemukan", "Transaksi tidak ditemukan")
+    # Midtrans bisa mengirim notifikasi yang sama berkali-kali; yang sudah selesai dibiarkan.
+    if t.status == "menunggu_pembayaran":
+        l = (await db.execute(select(ListingBank).where(ListingBank.id == t.listing_id))).scalar_one()
+        await _terapkan_status(db, t, l, data)
+    return {"detail": "ok"}
 
 
 # INI ADALAH BACKEND DARI KONFIRMASI TRANSAKSI MARKETPLACE (dipakai di frontend/app/(guru)/marketplace/page.tsx)
@@ -258,9 +318,12 @@ async def semua_transaksi(
     return [_isi_transaksi(t, l.judul, pembeli=nama) for t, l, nama in (await db.execute(q)).all()]
 
 
-async def _transaksi_menunggu(db: AsyncSession, transaksi_id: uuid.UUID):
-    t = (await db.execute(select(TransaksiMarketplace).where(TransaksiMarketplace.id == transaksi_id))).scalar_one_or_none()
-    if t is None:
+async def _transaksi_menunggu(db: AsyncSession, transaksi_id: uuid.UUID, pembeli_id: uuid.UUID | None = None):
+    # Baris dikunci agar konfirmasi bersamaan tidak menyalin butir dua kali.
+    t = (
+        await db.execute(select(TransaksiMarketplace).where(TransaksiMarketplace.id == transaksi_id).with_for_update())
+    ).scalar_one_or_none()
+    if t is None or (pembeli_id is not None and t.pembeli_id != pembeli_id):
         raise Galat(404, "marketplace_transaksi_tidak_ditemukan", "Transaksi tidak ditemukan")
     if t.status != "menunggu_pembayaran":
         raise Galat(409, "marketplace_transaksi_sudah_berstatus", f"Transaksi sudah berstatus {t.status}", status=t.status)

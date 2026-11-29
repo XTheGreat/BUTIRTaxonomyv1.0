@@ -46,3 +46,7 @@ class TransaksiMarketplace(Base):
     kisi_kisi_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("kisi_kisi.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=lambda: datetime.now(timezone.utc))
     selesai_pada: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    # Percobaan bayar online yang sedang berjalan. Midtrans menolak order_id yang sudah pernah dipakai,
+    # jadi setiap percobaan baru memakai order_id baru.
+    order_id_gateway: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    url_bayar: Mapped[str | None] = mapped_column(String(255), nullable=True)

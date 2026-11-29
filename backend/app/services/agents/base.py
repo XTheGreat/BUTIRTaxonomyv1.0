@@ -96,6 +96,8 @@ def _kunci_api(provider: str, kelompok: str) -> tuple[str, int, int]:
         "bankai": kunci_bankai(kelompok),
         "advance": s.ADVANCE_API_KEY,
         "vpsmurah": s.VPSMURAH_API_KEY,
+        "nvidia": s.NVIDIA_API_KEY,
+        "fastrouter": s.FASTROUTER_API_KEY,
     }
     return kunci[provider], 0, 1
 
@@ -168,6 +170,8 @@ async def panggil_llm(
         "bankai": settings.BANKAI_BASE_URL,
         "advance": settings.ADVANCE_BASE_URL,
         "vpsmurah": settings.VPSMURAH_BASE_URL,
+        "nvidia": settings.NVIDIA_BASE_URL,
+        "fastrouter": settings.FASTROUTER_BASE_URL,
     }.get(provider) or _BASE_URL[provider]
     base_url = base_url.rstrip("/")
     timeout = 120.0 if provider == "openai" else float(settings.LLM_TIMEOUT_DETIK)
@@ -180,6 +184,10 @@ async def panggil_llm(
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
+    if provider == "nvidia":
+        payload["chat_template_kwargs"] = {"enable_thinking": settings.NVIDIA_THINKING}
+    if provider == "fastrouter" and model.startswith("anthropic/claude-haiku-5"):
+        del payload["temperature"]  # model ini tidak menerima parameter temperature
     konteks = konteks_llm.get()
     urutan = _urutan_model(pilihan, peran, konteks.get("butir_id"))
     model = payload["model"] = urutan[0]

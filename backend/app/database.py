@@ -55,6 +55,8 @@ _KOLOM_TAMBAHAN = [
     ("debat_log", "percobaan_ke", "INTEGER NOT NULL DEFAULT 1"),
     ("paket_ujian", "rilis_hasil", "VARCHAR(10) NOT NULL DEFAULT 'otomatis'"),
     ("paket_ujian", "hasil_dirilis_pada", "DATETIME"),
+    ("transaksi_marketplace", "order_id_gateway", "VARCHAR(50)"),
+    ("transaksi_marketplace", "url_bayar", "VARCHAR(255)"),
 ]
 
 

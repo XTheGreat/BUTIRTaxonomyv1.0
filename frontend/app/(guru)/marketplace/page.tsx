@@ -154,8 +154,40 @@ export default function MarketplacePage() {
       () => apiFetch(`/api/marketplace/listing/${l.id}/beli`, { method: "POST" }),
       l.harga_rp === 0
         ? t.pesanBeliGratis
-        : t.pesanBeliBerbayar
+        : rekap?.bayar_online
+          ? t.pesanBeliOnline
+          : t.pesanBeliBerbayar
     );
+
+  const bayar = (id: string) => {
+    // Tab dibuka saat klik agar tidak diblokir browser; alamatnya diisi setelah server menjawab.
+    const jendela = window.open("", "_blank");
+    return jalankan(async () => {
+      try {
+        const { redirect_url } = await apiFetch(`/api/marketplace/transaksi/${id}/bayar`, { method: "POST" });
+        if (!redirect_url) {
+          jendela?.close();
+          setInfo(t.pesanLunas);
+        } else if (jendela) {
+          jendela.opener = null;
+          jendela.location.href = redirect_url;
+        } else {
+          window.location.href = redirect_url;
+        }
+      } catch (err) {
+        jendela?.close();
+        throw err;
+      }
+    });
+  };
+
+  const cekStatus = (id: string) =>
+    jalankan(async () => {
+      const hasil: TransaksiMarket = await apiFetch(`/api/marketplace/transaksi/${id}/cek-status`, { method: "POST" });
+      setInfo(
+        hasil.status === "selesai" ? t.pesanLunas : hasil.pembayaran === "gagal" ? t.pesanBayarGagal : t.pesanBelumLunas
+      );
+    });
 
   const terbitkan = (e: React.FormEvent) => {
     e.preventDefault();
@@ -513,7 +545,26 @@ export default function MarketplacePage() {
           {/* ↳ terdapat backend di file backend/app/routers/marketplace.py → GET /api/marketplace/transaksi/saya · cari komentar: INI ADALAH BACKEND DARI PEMBELIAN MARKETPLACE */}
           <section>
             <h2 className="font-serif text-lg font-normal text-[var(--ink)] border-b border-[var(--line)] pb-2 mb-3">{t.pembelianSaya}</h2>
-            <DaftarTransaksi data={rekap.pembelian} kosong={t.belumAdaPembelian} />
+            {rekap.bayar_online && <p className="mb-3 text-xs text-[var(--ink-muted)]">{t.catatanSandbox}</p>}
+            <DaftarTransaksi
+              data={rekap.pembelian}
+              kosong={t.belumAdaPembelian}
+              aksi={
+                rekap.bayar_online
+                  ? (d) =>
+                      d.status === "menunggu_pembayaran" && (
+                        <div className="flex gap-1.5">
+                          <Button size="sm" variant="primary" disabled={sibuk} onClick={() => bayar(d.id)}>
+                            {t.bayar}
+                          </Button>
+                          <Button size="sm" variant="ghost" disabled={sibuk} onClick={() => cekStatus(d.id)}>
+                            {t.cekStatus}
+                          </Button>
+                        </div>
+                      )
+                  : undefined
+              }
+            />
           </section>
 
           {/* [UI] MARKETPLACE · BAGIAN PENJUALAN SAYA */}
@@ -537,10 +588,12 @@ function DaftarTransaksi({
   data,
   kosong,
   tampilkanBersih = false,
+  aksi,
 }: {
   data: TransaksiMarket[];
   kosong: string;
   tampilkanBersih?: boolean;
+  aksi?: (d: TransaksiMarket) => React.ReactNode;
 }) {
   const t = useTeks().telaah.marketplace;
   const rp = (n: number) => rupiah(n, t.gratis);
@@ -555,7 +608,8 @@ function DaftarTransaksi({
             <th className="px-3 py-2 font-medium text-right border-r border-[var(--line)]">{t.kolom.harga}</th>
             {tampilkanBersih && <th className="px-3 py-2 font-medium text-right border-r border-[var(--line)]">{t.kolom.bersih}</th>}
             <th className="px-3 py-2 font-medium border-r border-[var(--line)]">{t.kolom.status}</th>
-            <th className="px-3 py-2 font-medium">{t.kolom.waktu}</th>
+            <th className={`px-3 py-2 font-medium ${aksi ? "border-r border-[var(--line)]" : ""}`}>{t.kolom.waktu}</th>
+            {aksi && <th className="px-3 py-2 font-medium">{t.kolom.aksi}</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-[var(--line)]">
@@ -571,7 +625,10 @@ function DaftarTransaksi({
               <td className="px-3 py-2 border-r border-[var(--line)]">
                 <StatusTransaksi status={d.status} />
               </td>
-              <td className="px-3 py-2 text-xs tabular-nums text-[var(--ink-muted)] whitespace-nowrap">{formatWaktu(d.created_at)}</td>
+              <td className={`px-3 py-2 text-xs tabular-nums text-[var(--ink-muted)] whitespace-nowrap ${aksi ? "border-r border-[var(--line)]" : ""}`}>
+                {formatWaktu(d.created_at)}
+              </td>
+              {aksi && <td className="px-3 py-2">{aksi(d)}</td>}
             </tr>
           ))}
         </tbody>
