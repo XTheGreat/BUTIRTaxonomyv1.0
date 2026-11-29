@@ -1,0 +1,12 @@
+.env
+.env.*
+venv/
+.next/
+uploads/
+tests/
+test_qwen.py
+*.db
+*.db.*
+__pycache__/
+.pytest_cache/
+kirim_env.ps1
