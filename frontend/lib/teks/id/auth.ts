@@ -1,7 +1,7 @@
 const auth = {
   shell: {
     deskripsi:
-      "Sistem validasi dan standardisasi butir soal ujian akademik berbasis simulasi deliberasi agen kecerdasan buatan.",
+      "Susun soal ujian dengan bantuan AI, yang saling memeriksa soal sebelum Anda pakai.",
     standar: "Standar Evaluasi Naskah Akademik",
   },
   alurKerja: {
@@ -9,8 +9,8 @@ const auth = {
     labelBagian: "Alur kerja sistem",
     langkah: [
       { judul: "Penyusunan Kisi-kisi", uraian: "Penetapan materi ajar dan proporsi Taksonomi Bloom (C1–C6)." },
-      { judul: "Debat Multi-Agen", uraian: "Telaah kritis empat agen (Penyusun, Kritikus, Penjawab Buta, Arbiter)." },
-      { judul: "Perakitan & Evaluasi", uraian: "Penerbitan kode ujian peserta dan kalibrasi empiris daya beda butir." },
+      { judul: "Debat Multi-Agen", uraian: "Empat AI bergantian menulis, mengkritik, mencoba menjawab, dan memutuskan." },
+      { judul: "Perakitan & Evaluasi", uraian: "Bagikan kode ujian, lalu lihat soal mana yang terlalu mudah atau sulit." },
     ],
   },
   login: {

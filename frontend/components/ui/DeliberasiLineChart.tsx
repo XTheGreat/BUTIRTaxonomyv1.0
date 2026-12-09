@@ -69,7 +69,7 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
   const tg = tl.grafik;
   const [hoveredKey, setHoveredKey] = useState<CatKey | null>(null);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const [view, setView] = useState<"line" | "candle">("candle");
+  const [view, setView] = useState<"line" | "candle">("line");
   const [candleDays, setCandleDays] = useState<7 | 14 | 30>(14);
   const [candleIdx, setCandleIdx] = useState<number | null>(null);
   const [candleCursor, setCandleCursor] = useState<{
@@ -486,7 +486,7 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
                     ] as const
                   ).map(([short, label, value]) => (
                     <div key={short} title={label} className="flex items-center justify-between gap-2 leading-5">
-                      <span className="font-mono text-[var(--ink-muted)]">{short}</span>
+                      <span className="text-[var(--ink-muted)]">{label}</span>
                       <span className="font-mono tabular-nums text-[var(--ink)]">{value === null ? "–" : `${fmtPercent(value)}%`}</span>
                     </div>
                   ))}

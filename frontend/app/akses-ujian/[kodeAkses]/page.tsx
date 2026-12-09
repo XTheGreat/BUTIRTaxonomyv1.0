@@ -1,6 +1,7 @@
 // [UI] HALAMAN · UJIAN SISWA (/akses-ujian/[kodeAkses])
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useCallback, useRef, use } from "react";
 import { useRouter } from "next/navigation";
 import { ApiError, apiFetch } from "@/lib/api";
@@ -344,6 +345,13 @@ export default function UjianSiswaPage({
             </Button>
           </form>
 
+          <Link
+            href="/login?sebagai=siswa"
+            className="mt-4 block text-center text-xs text-[var(--accent-text)] underline-offset-4 hover:underline"
+          >
+            {t.siswa.gantiKode}
+          </Link>
+
           <p className="text-[11px] text-[var(--ink-muted)] text-center mt-6">
             {t.siswa.koneksi}
           </p>
@@ -398,6 +406,16 @@ export default function UjianSiswaPage({
       </header>
 
       <main className="flex-1 max-w-[680px] w-full mx-auto px-4 py-6 sm:py-8 flex flex-col">
+        {timeLeft !== null && timeLeft > 0 && timeLeft <= 300 && (
+          <div
+            role="status"
+            className={`mb-4 text-xs font-semibold leading-relaxed ${
+              timeLeft <= 60 ? "text-[var(--status-ditolak)]" : "text-[var(--status-ditandai)]"
+            }`}
+          >
+            {t.siswa.waktuHampirHabis(timeLeft <= 60 ? 1 : 5)}
+          </div>
+        )}
         {galatSimpan && (
           <div
             role="alert"

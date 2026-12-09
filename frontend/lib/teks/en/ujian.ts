@@ -327,6 +327,8 @@ const ujian: typeof id = {
       `${n} ${n === 1 ? "answer has" : "answers have"} not reached the server yet. Wait for your connection to return, then submit again.`,
     memulihkanSesi: "Restoring your exam session...",
     koneksiGagal: "Cannot reach the server. Check your internet connection and try again.",
+    gantiKode: "Wrong code? Change the access code",
+    waktuHampirHabis: (menit: number) => `Less than ${menit} ${menit === 1 ? "minute" : "minutes"} remaining.`,
     sisaWaktu: (waktu: string) => `Time remaining: ${waktu}`,
     kumpulkan: "Submit",
     daftarButir: "Item List",

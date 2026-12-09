@@ -3,6 +3,8 @@ import type id from "../id/info";
 const info: typeof id = {
   halaman: {
     masuk: "Sign in",
+    dashboard: "Dashboard",
+    kembaliKeDashboard: "Back to Dashboard",
     kembaliKeMasuk: "Back to sign in",
   },
   panduan: {

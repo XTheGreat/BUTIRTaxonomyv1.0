@@ -19,13 +19,33 @@ type Segment =
 const POLA_RUMUS =
   /\\\(([\s\S]+?)\\\)|\\\[([\s\S]+?)\\\]|\$\$([\s\S]+?)\$\$|\$(?!\s)((?:[^$\\]|\\.)+?)(?<!\s)\$(?!\d)/g;
 
+// Sebagian butir AI menulis perintah LaTeX tanpa $...$, mis. \vec{v_1} atau \sqrt{10}.
+const ARG = String.raw`\{(?:[^{}]|\{[^{}]*\})*\}`;
+const POLA_TELANJANG = new RegExp(
+  String.raw`\\(?:(?:d?frac)${ARG}${ARG}|(?:sqrt)(?:\[[^\]]*\])?${ARG}|(?:vec|hat|bar|overline)${ARG}|(?:times|cdot|div|pm|leq?|geq?|neq|approx|infty|pi|theta|alpha|beta|lambda|mu|Delta|circ)(?![A-Za-z]))`,
+  "g"
+);
+
+function pecahTelanjang(teks: string): Segment[] {
+  const hasil: Segment[] = [];
+  let terakhir = 0;
+  for (const m of teks.matchAll(POLA_TELANJANG)) {
+    const awal = m.index ?? 0;
+    if (awal > terakhir) hasil.push({ kind: "teks", value: teks.slice(terakhir, awal) });
+    hasil.push({ kind: "rumus", value: m[0], display: false });
+    terakhir = awal + m[0].length;
+  }
+  if (terakhir < teks.length) hasil.push({ kind: "teks", value: teks.slice(terakhir) });
+  return hasil;
+}
+
 function pecah(text: string): Segment[] {
   const hasil: Segment[] = [];
   let terakhir = 0;
   for (const m of text.matchAll(POLA_RUMUS)) {
     const awal = m.index ?? 0;
     if (awal > terakhir) {
-      hasil.push({ kind: "teks", value: text.slice(terakhir, awal) });
+      hasil.push(...pecahTelanjang(text.slice(terakhir, awal)));
     }
     const display = m[2] !== undefined || m[3] !== undefined;
     const isi = (m[1] ?? m[2] ?? m[3] ?? m[4] ?? "").trim();
@@ -33,7 +53,7 @@ function pecah(text: string): Segment[] {
     terakhir = awal + m[0].length;
   }
   if (terakhir < text.length) {
-    hasil.push({ kind: "teks", value: text.slice(terakhir) });
+    hasil.push(...pecahTelanjang(text.slice(terakhir)));
   }
   return hasil;
 }

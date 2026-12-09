@@ -382,7 +382,7 @@ const telaah: typeof id = {
     perubahan: "Change",
     rentang: "Range",
     nilaiKursor: "Crosshair level",
-    poinPersentase: "pp",
+    poinPersentase: "points",
     volumeButir: "Items / day",
     naik: "Up",
     turun: "Down",

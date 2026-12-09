@@ -1,6 +1,8 @@
 const info = {
   halaman: {
     masuk: "Masuk",
+    dashboard: "Dashboard",
+    kembaliKeDashboard: "Kembali ke Dashboard",
     kembaliKeMasuk: "Kembali ke halaman masuk",
   },
   panduan: {

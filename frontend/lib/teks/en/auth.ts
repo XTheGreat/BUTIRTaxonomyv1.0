@@ -3,7 +3,7 @@ import type id from "../id/auth";
 const auth: typeof id = {
   shell: {
     deskripsi:
-      "A system for validating and standardizing academic exam items, built on simulated deliberation between AI agents.",
+      "Write exam questions with AI that checks each question before you use it.",
     standar: "Academic Assessment Standard",
   },
   alurKerja: {
@@ -11,8 +11,8 @@ const auth: typeof id = {
     labelBagian: "System workflow",
     langkah: [
       { judul: "Building the Blueprint", uraian: "Set the course material and the Bloom's Taxonomy mix (C1–C6)." },
-      { judul: "Multi-Agent Debate", uraian: "Critical review by four agents (Drafter, Critic, Blind Answerer, Arbiter)." },
-      { judul: "Assembly & Evaluation", uraian: "Issue exam access codes and empirically calibrate item discrimination." },
+      { judul: "Multi-Agent Debate", uraian: "Four AI roles take turns writing, criticising, trying to answer, and deciding." },
+      { judul: "Assembly & Evaluation", uraian: "Share an exam code, then see which questions were too easy or too hard." },
     ],
   },
   login: {

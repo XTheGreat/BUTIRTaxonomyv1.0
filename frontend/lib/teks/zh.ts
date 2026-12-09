@@ -447,7 +447,7 @@ const zh: Parsial<Kamus> = {
       labelBagian: "系统流程",
       langkah: [
         { judul: "建立考试蓝图", uraian: "设置课程材料和布鲁姆分类层级比例（C1–C6）。" },
-        { judul: "多智能体辩论", uraian: "由四个智能体（命题者、评审员、盲答者、裁决者）进行批判性审核。" },
+        { judul: "多智能体辩论", uraian: "四个 AI 角色依次出题、挑错、试答并做出决定。" },
         { judul: "组卷与评估", uraian: "发布考试访问码，并通过实际作答校准题目区分度。" },
       ],
     },
@@ -535,7 +535,7 @@ const zh: Parsial<Kamus> = {
     },
   },
   info: {
-    halaman: { masuk: "登录", kembaliKeMasuk: "返回登录" },
+    halaman: { dashboard: "控制台", kembaliKeDashboard: "返回控制台", masuk: "登录", kembaliKeMasuk: "返回登录" },
     panduan: {
       judul: "用户指南",
       ringkasan: "教师、讲师和学生快速入门。",
@@ -1887,6 +1887,8 @@ const zh: Parsial<Kamus> = {
       masihAdaBelumTerkirim: (n) => `仍有 ${n} 个答案尚未发送到服务器。请等待网络恢复后再次提交。`,
       memulihkanSesi: "正在恢复考试会话...",
       koneksiGagal: "无法连接到服务器。请检查网络连接后重试。",
+      gantiKode: "代码有误？更换访问代码",
+      waktuHampirHabis: (menit) => `剩余时间不足 ${menit} 分钟。`,
       sisaWaktu: (waktu) => `剩余时间：${waktu}`,
       kumpulkan: "提交",
       daftarButir: "题目列表",

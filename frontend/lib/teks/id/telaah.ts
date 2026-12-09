@@ -381,7 +381,7 @@ const telaah = {
     perubahan: "Perubahan",
     rentang: "Rentang",
     nilaiKursor: "Posisi kursor",
-    poinPersentase: "pp",
+    poinPersentase: "poin persen",
     volumeButir: "Butir / hari",
     naik: "Naik",
     turun: "Turun",

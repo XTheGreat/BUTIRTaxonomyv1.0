@@ -325,6 +325,8 @@ const ujian = {
       `Masih ada ${n} jawaban yang belum terkirim ke server. Tunggu koneksi pulih, lalu kumpulkan lagi.`,
     memulihkanSesi: "Memulihkan sesi ujian...",
     koneksiGagal: "Tidak dapat terhubung ke server. Periksa koneksi internet Anda, lalu coba lagi.",
+    gantiKode: "Salah kode? Ganti kode akses",
+    waktuHampirHabis: (menit: number) => `Sisa waktu kurang dari ${menit} menit.`,
     sisaWaktu: (waktu: string) => `Sisa waktu pengerjaan: ${waktu}`,
     kumpulkan: "Kumpulkan",
     daftarButir: "Daftar Butir Soal",
