@@ -26,6 +26,8 @@ const telaah: typeof id = {
     deskripsi:
       "Test items that did not reach consensus within the maximum number of debate rounds and need manual review by a teacher or lecturer.",
     memuat: "Loading flagged items...",
+    gagalMuat: "Could not load flagged items.",
+    cobaLagi: "Try again",
     kosongJudul: "No flagged items",
     kosongDeskripsi: "All items have been verified or accepted into the Question Bank.",
     bukaBankSoal: "Open Question Bank",

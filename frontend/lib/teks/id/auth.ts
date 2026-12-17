@@ -1,15 +1,15 @@
 const auth = {
   shell: {
     deskripsi:
-      "Susun soal ujian dengan bantuan AI, yang saling memeriksa soal sebelum Anda pakai.",
+      "Susun soal ujian dengan bantuan AI. Anda dapat memeriksa dan mengubah setiap soal sebelum digunakan.",
     standar: "Standar Evaluasi Naskah Akademik",
   },
   alurKerja: {
     judulPanel: "Alur Kerja Sistem",
     labelBagian: "Alur kerja sistem",
     langkah: [
-      { judul: "Penyusunan Kisi-kisi", uraian: "Penetapan materi ajar dan proporsi Taksonomi Bloom (C1–C6)." },
-      { judul: "Debat Multi-Agen", uraian: "Empat AI bergantian menulis, mengkritik, mencoba menjawab, dan memutuskan." },
+      { judul: "Penyusunan Kisi-kisi", uraian: "Pilih materi dan tentukan tingkat berpikir yang ingin diuji (C1–C6)." },
+      { judul: "Pemeriksaan Soal", uraian: "AI menyusun soal, mencoba menjawabnya, lalu menandai soal yang perlu Anda periksa." },
       { judul: "Perakitan & Evaluasi", uraian: "Bagikan kode ujian, lalu lihat soal mana yang terlalu mudah atau sulit." },
     ],
   },

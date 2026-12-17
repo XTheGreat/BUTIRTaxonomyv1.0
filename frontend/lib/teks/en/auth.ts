@@ -11,7 +11,7 @@ const auth: typeof id = {
     labelBagian: "System workflow",
     langkah: [
       { judul: "Building the Blueprint", uraian: "Set the course material and the Bloom's Taxonomy mix (C1–C6)." },
-      { judul: "Multi-Agent Debate", uraian: "Four AI roles take turns writing, criticising, trying to answer, and deciding." },
+      { judul: "Question Review", uraian: "AI drafts questions, attempts to answer them and flags those that need your review." },
       { judul: "Assembly & Evaluation", uraian: "Share an exam code, then see which questions were too easy or too hard." },
     ],
   },

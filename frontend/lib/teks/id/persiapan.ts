@@ -18,7 +18,7 @@ const persiapan = {
     unggah: {
       judul: "Unggah Materi Baru",
       keterangan:
-        "Teks materi akan dipecah secara semantik untuk referensi konteks agen AI.",
+        "BUTIR membagi materi berdasarkan topik agar AI dapat menyusun soal dari bagian yang sesuai.",
       labelJudul: "Judul Materi Pembelajaran",
       placeholderJudul: "Contoh: Bab 3 - Dinamika Gerak dan Hukum Newton",
       bantuanJudul: "Tuliskan nama bab atau topik yang spesifik dan jelas",
@@ -29,12 +29,12 @@ const persiapan = {
       formatBerkas: (mb: number) =>
         `Format berkas: PDF (.pdf), Word (.docx), Teks (.txt, .md) UTF-8 · maks ${mb} MB`,
       catatanKonversi:
-        "Berkas PDF dan DOCX otomatis dikonversi menjadi Markdown secara deterministik sebelum diindeks ke dalam potongan materi.",
+        "BUTIR membaca teks dari PDF dan Word secara otomatis. Anda tidak perlu menyalin isinya.",
       menyimpan: "Menyimpan Berkas...",
       tombolUnggah: "Unggah & Simpan Materi",
     },
     daftar: {
-      judul: "List Materi Terdaftar",
+      judul: "Daftar Materi",
       jumlahDokumen: (n: number) => `${n} dokumen tersimpan`,
       kosongJudul: "Belum ada materi pembelajaran",
       kosongDeskripsi:

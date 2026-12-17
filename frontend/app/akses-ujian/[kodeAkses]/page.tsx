@@ -45,7 +45,7 @@ export default function UjianSiswaPage({
   const [waktuSelesai, setWaktuSelesai] = useState<Date | null>(null);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const dialogKumpul = useRef<HTMLDialogElement>(null);
   const [galatSimpan, setGalatSimpan] = useState("");
   const [belumTerkirim, setBelumTerkirim] = useState(0);
   const [memulihkan, setMemulihkan] = useState(true);
@@ -180,7 +180,7 @@ export default function UjianSiswaPage({
     async (otomatis: boolean) => {
       if (submitted) return;
       setSubmitted(true);
-      setShowConfirmModal(false);
+      dialogKumpul.current?.close();
       // Kumpulkan manual menunggu jawaban yang tertahan terkirim dulu; saat waktu habis tetap
       // dikumpulkan karena tidak ada lagi kesempatan menunggu.
       const sisa = await kirimAntrian();
@@ -287,7 +287,7 @@ export default function UjianSiswaPage({
 
   if (step === "login") {
     return (
-      <div className="relative min-h-screen bg-[var(--canvas)] flex items-center justify-center p-4">
+      <div className="relative min-h-screen bg-[var(--canvas)] flex items-center justify-center px-4 pt-16 pb-4">
         <PemilihBahasa className="absolute right-4 top-4" />
         <div className="w-full max-w-sm border border-[var(--line)] bg-[var(--surface)] p-8">
           <div className="text-center mb-6">
@@ -331,7 +331,7 @@ export default function UjianSiswaPage({
             </div>
 
             {error && (
-              <div className="p-2.5 text-xs leading-relaxed text-[var(--status-ditolak)]">
+              <div role="alert" className="p-2.5 text-xs leading-relaxed text-[var(--status-ditolak)]">
                 {error}
               </div>
             )}
@@ -396,7 +396,7 @@ export default function UjianSiswaPage({
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => setShowConfirmModal(true)}
+              onClick={() => dialogKumpul.current?.showModal()}
               className="text-xs min-h-[36px]"
             >
               {t.siswa.kumpulkan}
@@ -413,6 +413,7 @@ export default function UjianSiswaPage({
               timeLeft <= 60 ? "text-[var(--status-ditolak)]" : "text-[var(--status-ditandai)]"
             }`}
           >
+            <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-current" />
             {t.siswa.waktuHampirHabis(timeLeft <= 60 ? 1 : 5)}
           </div>
         )}
@@ -457,10 +458,11 @@ export default function UjianSiswaPage({
                       ? "border border-[var(--line)] bg-[var(--canvas)] text-[var(--ink)]"
                       : "border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-muted)]"
                   }`}
+                  aria-current={isCurrent ? "step" : undefined}
                   aria-label={t.siswa.soalNomor(idx + 1, hasAnswer)}
                 >
                   <span className="tabular-nums">{idx + 1}</span>
-                  {hasAnswer && !isCurrent && (
+                  {hasAnswer && (
                     <span className="absolute bottom-1 w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
                   )}
                 </button>
@@ -544,7 +546,7 @@ export default function UjianSiswaPage({
                 <Button
                   size="md"
                   variant="primary"
-                  onClick={() => setShowConfirmModal(true)}
+                  onClick={() => dialogKumpul.current?.showModal()}
                   className="min-h-[44px]"
                 >
                   {t.siswa.selesaiKumpulkan}
@@ -555,65 +557,63 @@ export default function UjianSiswaPage({
         )}
       </main>
 
-      {showConfirmModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--scrim)] p-4">
-          <div
-            className="w-full max-w-md bg-[var(--canvas)] border border-[var(--line)] p-6 rounded"
-            style={{ boxShadow: "var(--shadow-overlay)" }}
-          >
-            <h2 className="font-serif text-xl font-normal text-[var(--ink)] mb-2">
-              {t.siswa.konfirmasi.judul}
-            </h2>
+      <dialog
+        ref={dialogKumpul}
+        aria-labelledby="judul-kumpul"
+        className="m-auto w-[calc(100%-2rem)] max-w-md bg-[var(--canvas)] text-[var(--ink)] border border-[var(--line)] p-5 rounded-md backdrop:bg-[var(--scrim)]"
+        style={{ boxShadow: "var(--shadow-overlay)" }}
+      >
+        <h2 id="judul-kumpul" className="font-serif text-xl font-normal text-[var(--ink)] mb-2">
+          {t.siswa.konfirmasi.judul}
+        </h2>
 
-            <div className="border border-[var(--line)] bg-[var(--surface)] p-3.5 my-4 text-xs font-mono space-y-1">
-              <div className="flex justify-between">
-                <span className="text-[var(--ink-muted)]">{t.siswa.konfirmasi.soalTerjawab}</span>
-                <span className="font-medium text-[var(--ink)] tabular-nums">
-                  {t.siswa.konfirmasi.terjawabDari(totalTerjawab, soalList.length)}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[var(--ink-muted)]">{t.siswa.konfirmasi.belumTerjawab}</span>
-                <span
-                  className={`font-medium tabular-nums ${
-                    totalBelumDijawab > 0 ? "text-[var(--status-ditolak)]" : "text-[var(--status-diterima)]"
-                  }`}
-                >
-                  {t.siswa.konfirmasi.butir(totalBelumDijawab)}
-                </span>
-              </div>
-            </div>
-
-            {totalBelumDijawab > 0 ? (
-              <p className="text-xs text-[var(--status-ditandai)] mb-5 leading-relaxed">
-                {t.siswa.konfirmasi.peringatan(totalBelumDijawab)}
-              </p>
-            ) : (
-              <p className="text-xs text-[var(--ink-muted)] mb-5 leading-relaxed">
-                {t.siswa.konfirmasi.semuaTerisi}
-              </p>
-            )}
-
-            <div className="flex items-center justify-end gap-2.5">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setShowConfirmModal(false)}
-              >
-                {t.siswa.konfirmasi.lanjutkan}
-              </Button>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => kumpulkan(false)}
-                disabled={submitted}
-              >
-                {submitted ? t.siswa.konfirmasi.mengirim : t.siswa.konfirmasi.ya}
-              </Button>
-            </div>
+        <div className="border border-[var(--line)] bg-[var(--surface)] p-3.5 my-4 text-xs font-mono space-y-1">
+          <div className="flex justify-between">
+            <span className="text-[var(--ink-muted)]">{t.siswa.konfirmasi.soalTerjawab}</span>
+            <span className="font-medium text-[var(--ink)] tabular-nums">
+              {t.siswa.konfirmasi.terjawabDari(totalTerjawab, soalList.length)}
+            </span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-[var(--ink-muted)]">{t.siswa.konfirmasi.belumTerjawab}</span>
+            <span
+              className={`font-medium tabular-nums ${
+                totalBelumDijawab > 0 ? "text-[var(--status-ditolak)]" : "text-[var(--status-diterima)]"
+              }`}
+            >
+              {t.siswa.konfirmasi.butir(totalBelumDijawab)}
+            </span>
           </div>
         </div>
-      )}
+
+        {totalBelumDijawab > 0 ? (
+          <p className="text-xs text-[var(--status-ditandai)] mb-5 leading-relaxed">
+            {t.siswa.konfirmasi.peringatan(totalBelumDijawab)}
+          </p>
+        ) : (
+          <p className="text-xs text-[var(--ink-muted)] mb-5 leading-relaxed">
+            {t.siswa.konfirmasi.semuaTerisi}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => dialogKumpul.current?.close()}
+          >
+            {t.siswa.konfirmasi.lanjutkan}
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => kumpulkan(false)}
+            disabled={submitted}
+          >
+            {submitted ? t.siswa.konfirmasi.mengirim : t.siswa.konfirmasi.ya}
+          </Button>
+        </div>
+      </dialog>
     </div>
   );
 }

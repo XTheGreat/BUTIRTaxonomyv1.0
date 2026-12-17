@@ -25,6 +25,8 @@ const telaah = {
     deskripsi:
       "Daftar butir soal yang tidak mencapai mufakat dalam batas ronde debat maksimal dan memerlukan telaah manual guru atau dosen.",
     memuat: "Memuat daftar butir ditandai...",
+    gagalMuat: "Daftar butir belum dapat dimuat.",
+    cobaLagi: "Coba lagi",
     kosongJudul: "Tidak ada butir yang ditandai",
     kosongDeskripsi: "Seluruh butir soal telah melalui verifikasi atau diterima ke dalam Bank Soal.",
     bukaBankSoal: "Buka Bank Soal",
@@ -361,9 +363,9 @@ const telaah = {
   },
 
   grafik: {
-    judul: "Hasil Deliberasi Agen",
+    judul: "Hasil Pemeriksaan Soal",
     keteranganLilin: (hari: number) => `Tingkat penerimaan kumulatif ${hari} hari terakhir; batang bawah menunjukkan jumlah butir yang diproses per hari.`,
-    keteranganGaris: (hari: number) => `Butir per keputusan dalam ${hari} hari terakhir.`,
+    keteranganGaris: (hari: number) => `Jumlah soal menurut status dalam ${hari} hari terakhir.`,
     lilin: "Lilin",
     garis: "Garis",
     ariaLilin: "Grafik candlestick tingkat penerimaan butir kumulatif per hari",
@@ -381,7 +383,7 @@ const telaah = {
     perubahan: "Perubahan",
     rentang: "Rentang",
     nilaiKursor: "Posisi kursor",
-    poinPersentase: "poin persen",
+    poinPersentase: "poin persentase",
     volumeButir: "Butir / hari",
     naik: "Naik",
     turun: "Turun",

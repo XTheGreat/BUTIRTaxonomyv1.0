@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import MerekButir from "./MerekButir";
 import { usePathname } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import {
@@ -244,14 +244,7 @@ export default function Sidebar({
           className="block focus-visible:outline-none group"
           aria-label={t.shell.sidebar.logoKeDashboard}
         >
-          <Image
-            src="/ButirLogoSidebar.png"
-            width={532}
-            height={107}
-            sizes="150px"
-            alt="BUTIR"
-            className="h-auto w-[150px]"
-          />
+          <MerekButir kecil />
         </Link>
         <button
           onClick={onToggle || onClose}

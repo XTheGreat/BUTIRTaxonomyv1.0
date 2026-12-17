@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import MerekButir from "./MerekButir";
 import FooterSitus from "./FooterSitus";
 import AlurKerjaAnimasi from "./AlurKerjaAnimasi";
 import PemilihBahasa from "./PemilihBahasa";
@@ -38,16 +38,7 @@ export default function AuthShell({
         <div className="relative">
           <div className="mb-10">
             <Link href="/" className="inline-block focus-visible:outline-none">
-              <Image
-                src="/ButirLogoPutih.png"
-                width={552}
-                height={109}
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 360px, 80vw"
-                alt="BUTIR"
-                className="h-auto w-full max-w-[360px]"
-              />
+              <MerekButir />
             </Link>
           </div>
 
@@ -63,9 +54,9 @@ export default function AuthShell({
         </div>
       </div>
 
-      <div className="relative order-1 lg:order-2 flex-1 flex items-center justify-center overflow-hidden bg-[color-mix(in_srgb,var(--accent)_18%,var(--canvas))] p-6 sm:p-10">
+      <div className="relative order-1 lg:order-2 flex-1 flex flex-col items-center justify-center gap-4 overflow-hidden bg-[color-mix(in_srgb,var(--accent)_18%,var(--canvas))] p-4 sm:p-10">
         <LatarPerpustakaan />
-        <PemilihBahasa className="absolute right-4 top-4 z-10" />
+        <PemilihBahasa className="relative z-10 self-end" />
 
         <div className="relative w-full max-w-[420px]">
           <div
@@ -75,7 +66,7 @@ export default function AuthShell({
                 : "border-[var(--line-strong)] bg-[var(--canvas)]"
             }`}
           >
-            <div className="px-8 pt-7 pb-8">
+            <div className="px-4 sm:px-8 pt-7 pb-8">
               <div className="mb-6">
                 <h1 className={`font-serif text-2xl font-normal tracking-tight transition-colors duration-300 ${kartuTerbalik ? "text-[var(--ink-on-accent)]" : "text-[var(--ink)]"}`}>
                   {title}

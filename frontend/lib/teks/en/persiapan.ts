@@ -26,7 +26,7 @@ const persiapan: typeof id = {
     unggah: {
       judul: "Upload New Material",
       keterangan:
-        "The material text will be split semantically to serve as context for the AI agents.",
+        "BUTIR groups the material by topic so AI can use relevant sections to draft questions.",
       labelJudul: "Learning Material Title",
       placeholderJudul: "Example: Chapter 3 - Dynamics of Motion and Newton's Laws",
       bantuanJudul: "Enter a specific, clear chapter or topic name",
@@ -37,7 +37,7 @@ const persiapan: typeof id = {
       formatBerkas: (mb: number) =>
         `File format: PDF (.pdf), Word (.docx), Text (.txt, .md) UTF-8 · max ${mb} MB`,
       catatanKonversi:
-        "PDF and DOCX files are automatically converted to Markdown deterministically before being indexed into material chunks.",
+        "BUTIR reads text from PDF and Word files automatically. You do not need to copy the text.",
       menyimpan: "Saving File...",
       tombolUnggah: "Upload & Save Material",
     },

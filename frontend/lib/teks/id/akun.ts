@@ -134,7 +134,7 @@ const akun = {
       panduanLengkap: "Buka Panduan Penggunaan lengkap",
       lilin: {
         judul: "Grafik lilin (candlestick)",
-        lokasi: "Dashboard, kartu Hasil Deliberasi Agen, tab Lilin.",
+        lokasi: "Dashboard, kartu Hasil Pemeriksaan Soal, tab Lilin.",
         ringkas:
           "Setiap lilin mewakili satu hari dalam 14 hari terakhir. Yang digambar adalah tingkat penerimaan kumulatif: jumlah butir diterima dibagi seluruh butir yang sudah diproses, dalam persen.",
         buka: "Tingkat penerimaan di awal hari.",
@@ -150,7 +150,7 @@ const akun = {
       },
       garis: {
         judul: "Grafik garis",
-        lokasi: "Dashboard, kartu Hasil Deliberasi Agen, tab Garis.",
+        lokasi: "Dashboard, kartu Hasil Pemeriksaan Soal, tab Garis.",
         ringkas:
           "Menampilkan jumlah butir per keputusan debat pada 7 hari terakhir. Ada satu garis untuk setiap keputusan: Diterima, Ditandai, Ditolak, dan Tertunda.",
         sumbu: "Sumbu mendatar adalah tanggal. Sumbu tegak adalah jumlah butir pada hari itu, bukan jumlah kumulatif.",

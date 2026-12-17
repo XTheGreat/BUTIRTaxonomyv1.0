@@ -149,7 +149,9 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
   const W = 480;
   const H = 220;
   const padL = 32;
-  const padR = 12;
+  const padR = 24;
+  // Sebarkan tujuh tanggal secara merata, termasuk hari terakhir.
+  const labelHari = new Set(Array.from({ length: 7 }, (_, i) => Math.round(i * (candleDays - 1) / 6)));
   const candleW = W;
   const candleInnerW = candleW - padL - padR;
   const padT = 12;
@@ -269,6 +271,7 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
               <button
                 key={o.id}
                 type="button"
+                aria-pressed={view === o.id}
                 onClick={() => setView(o.id)}
                 className={`px-2 py-0.5 rounded transition-colors duration-140 ${
                   view === o.id
@@ -394,7 +397,7 @@ export default function DeliberasiLineChart({ stats, butir }: DeliberasiLineChar
                         opacity="0.72"
                       />
                     )}
-                    {(i % Math.max(1, Math.ceil(candleDays / 7)) === 0 || i === candleDays - 1) && (
+                    {labelHari.has(i) && (
                       <text x={cx} y={CANDLE_DATE_Y} textAnchor="middle" className="font-mono text-[10px] fill-[var(--ink-muted)]">
                         {fmtDay(c.date)}
                       </text>

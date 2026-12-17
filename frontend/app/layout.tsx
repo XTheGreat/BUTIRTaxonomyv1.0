@@ -7,8 +7,6 @@ import PenerapTampilan from "@/components/pengaturan/PenerapTampilan";
 import { BahasaProvider } from "@/lib/teks";
 import { URL_SITUS } from "@/lib/seo";
 
-// Font aplikasi adalah Times New Roman (lihat app/globals.css). Instrument Sans dan JetBrains Mono
-// dulu dimuat di sini tetapi tidak dipakai di mana pun, jadi dihapus agar tidak ikut diunduh.
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITUS),
   title: "BUTIR - Sistem Validasi Butir Soal",

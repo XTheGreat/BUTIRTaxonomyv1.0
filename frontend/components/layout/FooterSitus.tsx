@@ -1,7 +1,7 @@
 // [UI] KOMPONEN · FOOTER SITUS — footer halaman
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import MerekButir from "./MerekButir";
 import { Mail } from "lucide-react";
 import { SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { SITUS } from "@/lib/situs";
@@ -19,7 +19,7 @@ function TombolSosial({ href, label, warna, children }: { href: string; label: s
       aria-label={label}
       title={label}
       style={{ color: warna }}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white bg-white transition-opacity duration-[140ms] hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C525A]"
+      className="flex h-10 w-10 items-center justify-center rounded border border-white bg-white transition-opacity duration-[140ms] hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C525A]"
     >
       {children}
     </a>
@@ -57,17 +57,10 @@ export default function FooterSitus() {
     <section className="relative h-36 sm:h-40 border-t border-[var(--line)] bg-[var(--canvas)] overflow-hidden">
       <FaktaUnikBerjalan />
     </section>
-    <footer className="bg-[linear-gradient(to_bottom,#0F5F66_0%,#0C525A_50%,#08444A_100%)] text-white">
+    <footer className="bg-[var(--accent)] text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-8 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-16 lg:px-12">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Image
-            src="/ButirLogoPutih.png"
-            width={552}
-            height={109}
-            sizes="340px"
-            alt={SITUS.nama}
-            className="h-auto w-full max-w-[340px]"
-          />
+          <MerekButir />
           <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/80">{f.deskripsi}</p>
           {TAMPILKAN_KONTAK_FOOTER && (
             <>

@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Merriweather";
+  src: url("/fonts/merriweather/merriweather-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
 @theme {
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -21,10 +42,9 @@
   --color-status-netral: var(--status-netral);
   --color-status-netral-bg: var(--status-netral-bg);
 
-  --font-serif: 'Times New Roman', Times, 'Tinos', serif;
-  --font-sans: 'Times New Roman', Times, 'Tinos', serif;
-  --font-mono: 'Times New Roman', Times, 'Tinos', serif;
-  --font-times: 'Times New Roman', Times, 'Tinos', serif;
+  --font-serif: "Merriweather";
+  --font-sans: "Instrument Sans";
+  --font-mono: "JetBrains Mono";
 }
 
 :root {
@@ -154,7 +174,7 @@ html[data-tema="gelap"] {
 }
 
 body, button, input, optgroup, select, textarea {
-  font-family: 'Times New Roman', Times, 'Tinos', serif;
+  font-family: var(--font-sans);
 }
 
 body {
@@ -181,7 +201,6 @@ html[data-gerak="kurang"] *::after {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-  font-family: 'Times New Roman', Times, 'Tinos', serif;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -440,11 +459,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @keyframes grafik-garis-gambar {
+  from { stroke-dashoffset: 2400; }
   to { stroke-dashoffset: 0; }
 }
 .diagram-line-draw {
   stroke-dasharray: 2400;
-  stroke-dashoffset: 2400;
   animation: grafik-garis-gambar 820ms ease-out both;
 }
 
