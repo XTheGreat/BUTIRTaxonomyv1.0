@@ -33,6 +33,8 @@ SYSTEM_PROMPT = (
     "Jawaban buta: {penjawab_json}. "
     "{format_rumus}"
     "Keluarkan HANYA JSON valid sesuai skema berikut:\n"
+
+    #jika revisi dan belum maxronde arbiter akan mengeluarkan ini
     '{{"verdict": "diterima|revisi|ditolak", "alasan": "string", '
     '"level_bloom_final": "C1|C2|C3|C4|C5|C6", "bobot_poin_final": 1, '
     '"prediksi_kesukaran_final": 0.0}}'

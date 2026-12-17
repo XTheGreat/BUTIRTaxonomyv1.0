@@ -1,0 +1,10 @@
+import { Figma, DEFAULT_CHANNEL } from "./figma-lib.mjs";
+const f = new Figma({ channel: process.env.FIGMA_CHANNEL || DEFAULT_CHANNEL });
+await f.connect();
+const r = await f.cmd("export_node_as_image", { nodeId: "0:1", format: "PNG", scale: 0.12 }, { timeout: 120000 });
+const b64 = r?.imageData || r?.data || r?.image;
+const fs = await import("node:fs/promises");
+await fs.writeFile("tools/preview/page.png", Buffer.from(b64, "base64"));
+console.log(JSON.stringify({ ok: true, bytes: b64.length }));
+await f.close();
+process.exit(0);

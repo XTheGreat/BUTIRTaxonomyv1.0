@@ -147,7 +147,7 @@ def _catat_durasi_ronde(butir_id: uuid.UUID, ronde: int, detik: float, settings)
         logger.info(f"Ronde {ronde} butir {butir_id} selesai dalam {detik:.0f} detik")
 
 
-# INI ADALAH BACKEND DARI DEBAT AGEN · SATU RONDE DEBAT
+# INI ADALAH BACKEND DARI DEBAT AGEN · SATU RONDE DEBAT YANG MANA DIJALANKAN DI SINI
 async def _jalankan_ronde(
     db: AsyncSession,
     butir: ButirSoal,
@@ -165,6 +165,7 @@ async def _jalankan_ronde(
     if "penyusun" in tersimpan:
         draft = tersimpan["penyusun"]
     else:
+        # Mengirim target Bloom kepada Agen Penyusun.
         draft = await penyusun.jalankan(chunk_content, target_level_bloom, catatan_revisi, cakupan_bab)
         await simpan_debat_log(db, butir.id, percobaan_ke, ronde, "penyusun", draft)
         await asyncio.sleep(0.3)
@@ -175,6 +176,7 @@ async def _jalankan_ronde(
     if "kritikus" in tersimpan and "penjawab_buta" in tersimpan:
         hasil_kritikus, hasil_penjawab = tersimpan["kritikus"], tersimpan["penjawab_buta"]
     else:
+        #di sinilah  kritikus dan penjawab buat dipanggil dan diproses secara bersamaan
         hasil_kritikus, hasil_penjawab = await asyncio.gather(
             kritikus.jalankan(chunk_content, draft),
             penjawab_buta.jalankan(draft),
@@ -345,7 +347,7 @@ async def proses_satu_butir(
             butir.alasan_tertunda if butir.status == "tertunda" else None,
         )
 
-
+# fungsi yang dipanggil dari  baris 415 yang memiliki 2 argumen
 def distribute_bloom_levels(jumlah_butir: int, distribusi_bloom: dict) -> list[str]:
     levels = []
     remaining = jumlah_butir
@@ -411,7 +413,7 @@ async def jalankan_generasi(kisi_kisi_id: uuid.UUID):
                         f"Kisi-kisi {kisi_kisi_id}: {len(chunks) - len(bermakna)} potongan non-isi dilewati"
                     )
                 chunks = bermakna or list(chunks)
-
+                # Mengambil distribusi Bloom dari kisi-kisi guru.
                 target_levels = distribute_bloom_levels(kk.jumlah_butir, kk.distribusi_bloom)
                 terpilih, cocok = pilih_potongan(list(chunks), kk.cakupan_bab)
                 if kk.cakupan_bab and not cocok:
@@ -428,21 +430,29 @@ async def jalankan_generasi(kisi_kisi_id: uuid.UUID):
                         kisi_kisi_id=kisi_kisi_id,
                         status="draft",
                         ronde_saat_ini=0,
-                        level_bloom=level,
-                        level_target=level,
+                        level_bloom=level, #level bloom yang dimasukkan oleh guru atau dosen
+                        level_target=level, #level bloom yang berasal dari keputusan agent arbiter
                         rujukan_chunk_id=chunk_id,
                     )
+
+#                     butir_plan = [
+#     (butir1, "C1", "Materi A"),
+#     (butir2, "C2", "Materi B"),
+#     (butir3, "C2", "Materi C"),
+#     (butir4, "C3", "Materi D"),
+#     (butir5, "C3", "Materi E")
+# ]
                     db.add(butir)
-                    butir_plan.append((butir, level, chunk_content))
+                    butir_plan.append((butir, level, chunk_content)) #hasilnya dimasukkan ke dalam butir_plan ini yang mana sudahz dideklarasikan di baris 425
 
                 await db.commit()
 
                 for butir, _, _ in butir_plan:
-                    await db.refresh(butir)
+                    await db.refresh(butir) #dimasukkan ke dalam Database
 
                 plan_data = [
                     (butir.id, level, chunk_content)
-                    for butir, level, chunk_content in butir_plan
+                    for butir, level, chunk_content in butir_plan #mengambil id butir saja tapi tetap membawa target dan isi materi
                 ]
 
             logger.info(

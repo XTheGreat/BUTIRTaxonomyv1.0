@@ -20,7 +20,7 @@ ATURAN_MANDIRI = (
     "kata pengantar); abaikan bagian materi yang hanya berupa itu dan ambil konsep intinya. "
 )
 
-
+#ini dia mendapatkan nilai target level dan panduan level dari baris 120
 SYSTEM_PROMPT = (
     "Anda adalah Agen Penyusun dalam sistem BUTIR. "
     "Buat SATU butir soal pilihan ganda (4 opsi A-D) HANYA berdasarkan potongan materi berikut — "
@@ -94,7 +94,7 @@ def _pulihkan_draft(draft: dict) -> dict:
         draft["pilihan"] = {k: _pulihkan_backslash(v) for k, v in draft["pilihan"].items()}
     return draft
 
-
+#KALAU DITANYA DOSEN MANA BUKTINYA???INI BUKTINYA, FUNGSI DIPANGGIL DARI SINI YGY
 async def jalankan(
     chunk: str, target_level: str, catatan_revisi: str | None = None, cakupan: str | None = None
 ) -> dict:
@@ -124,13 +124,15 @@ async def jalankan(
             chunk=chunk,
             format_rumus=FORMAT_RUMUS,
         )
-        result = await panggil_llm(
+        result = await panggil_llm( #dipanggil dari base.py
             peran="penyusun",
             system_prompt=system_prompt,
             user_prompt="Buatkan satu butir soal sesuai instruksi di atas.",
             max_tokens=12000,
             validasi=validasi_draft,
         )
+
+        #setelah bagian sini lanjut ke orchestrator.py
         hasil = _pulihkan_draft(result)
 
         rujukan = temukan_rujukan_materi(hasil)

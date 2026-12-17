@@ -53,7 +53,7 @@ def _level(nilai, nama: str) -> str:
         raise SkemaTidakValid(f"'{nama}' harus C1 sampai C6 (diterima: {level!r})")
     return level
 
-
+#memeriksa jawaban dari AI. Ini terhubung dengan base.py
 def validasi_draft(data) -> dict:
     d = dict(_dict(data, "Draf butir"))
     d["pertanyaan"] = _teks(d.get("pertanyaan"), "pertanyaan")

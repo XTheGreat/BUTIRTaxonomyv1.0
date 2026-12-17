@@ -214,6 +214,7 @@ async def panggil_llm(
         mulai = time.perf_counter()
 
         try:
+            #bagian sinilah yang mengirim ke AI
             async with _buat_client(timeout) as client:
                 response = await client.post(f"{base_url}/chat/completions", headers=headers, json=payload)
             kode = response.status_code
@@ -261,6 +262,7 @@ async def panggil_llm(
                         f"Jawaban terpotong: batas {dipakai} token habis sebelum jawaban selesai "
                         f"(terpakai {_angka(usage.get('completion_tokens'))} token)"
                     )
+                    #ambil jawaban dari AI
                 mentah_json = extract_json(mentah)
                 hasil = validasi(mentah_json) if validasi is not None else mentah_json
                 status = "sukses"
@@ -294,7 +296,7 @@ async def panggil_llm(
             token_total=_angka(usage.get("total_tokens")),
             galat=galat,
         )
-
+#jika sukses maka return hasil
         if status == "sukses" and hasil is not None:
             _model_sakit.pop((provider, model), None)
             if konteks.get("butir_id"):

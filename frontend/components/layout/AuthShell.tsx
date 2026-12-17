@@ -63,9 +63,8 @@ export default function AuthShell({
         </div>
       </div>
 
-      <div className="relative order-1 lg:order-2 flex-1 flex flex-col items-center justify-center gap-4 overflow-hidden bg-[color-mix(in_srgb,var(--accent)_18%,var(--canvas))] p-4 sm:p-10">
+      <div className="relative order-1 lg:order-2 flex-1 flex items-center justify-center overflow-hidden bg-[color-mix(in_srgb,var(--accent)_18%,var(--canvas))] p-4 sm:p-10">
         <LatarPerpustakaan />
-        <PemilihBahasa className="relative z-10 self-end" />
 
         <div className="relative w-full max-w-[420px]">
           <div
@@ -77,9 +76,12 @@ export default function AuthShell({
           >
             <div className="px-4 sm:px-8 pt-7 pb-8">
               <div className="mb-6">
-                <h1 className={`font-serif text-2xl font-normal tracking-tight transition-colors duration-300 ${kartuTerbalik ? "text-[var(--ink-on-accent)]" : "text-[var(--ink)]"}`}>
-                  {title}
-                </h1>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <h1 className={`font-serif text-2xl font-normal tracking-tight transition-colors duration-300 ${kartuTerbalik ? "text-[var(--ink-on-accent)]" : "text-[var(--ink)]"}`}>
+                    {title}
+                  </h1>
+                  <PemilihBahasa className="shrink-0 [&_select]:w-36" />
+                </div>
                 {subtitle && (
                   <p className={`mt-1.5 text-xs leading-relaxed transition-colors duration-300 ${kartuTerbalik ? "text-[var(--ink-on-accent)]/80" : "text-[var(--ink-muted)]"}`}>
                     {subtitle}

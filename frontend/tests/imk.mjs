@@ -65,11 +65,16 @@ try {
     await page.locator("img[alt=BUTIR]").first().evaluate(img=>img.decode());
     await shot("02");
     await shot("03",page.locator("a[href='/']").first().locator("../.."));
-    for(const width of [320,390]){
+    for(const width of [1366,320,390]){
       await page.setViewportSize({width,height:844});
       const select = await page.locator("select").first().boundingBox();
-      const card = await page.locator("h1").first().locator("../../..").boundingBox();
-      assert(select.y+select.height < card.y);
+      const title = page.locator("h1").first();
+      const heading = await title.boundingBox();
+      const card = await title.locator("../../../..").boundingBox();
+      assert(select.x >= card.x && select.x + select.width <= card.x + card.width);
+      assert(select.y >= card.y && select.y + select.height <= card.y + card.height);
+      assert(select.x >= heading.x + heading.width || select.y >= heading.y + heading.height);
+      assert.match(await title.evaluate(el=>getComputedStyle(el).fontFamily), /Times New Roman/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
     await shot("01");
