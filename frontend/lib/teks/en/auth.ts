@@ -32,7 +32,7 @@ const auth: typeof id = {
     },
     guru: {
       judul: "Sign In",
-      subjudul: "Sign in with Google, or with the email and password you registered.",
+      subjudul: "Sign in with your registered email and password.",
       belumPunyaAkun: "Don't have an account?",
       daftarBaru: "Sign up",
       lupaPassword: "Forgot password?",

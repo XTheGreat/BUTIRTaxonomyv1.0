@@ -30,7 +30,7 @@ const auth = {
     },
     guru: {
       judul: "Masuk ke Akun",
-      subjudul: "Masuk dengan Google, atau dengan email dan kata sandi yang Anda daftarkan.",
+      subjudul: "Masuk dengan email dan kata sandi yang Anda daftarkan.",
       belumPunyaAkun: "Belum memiliki akun?",
       daftarBaru: "Daftar baru",
       lupaPassword: "Lupa password?",

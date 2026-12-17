@@ -465,7 +465,7 @@ const zh: Parsial<Kamus> = {
       },
       guru: {
         judul: "登录",
-        subjudul: "使用 Google 登录，或使用注册时填写的电子邮件和密码登录。",
+        subjudul: "使用注册时填写的电子邮件和密码登录。",
         belumPunyaAkun: "还没有账户？",
         daftarBaru: "注册",
         lupaPassword: "忘记密码？",
