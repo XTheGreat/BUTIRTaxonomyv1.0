@@ -7,6 +7,7 @@ import { SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { SITUS } from "@/lib/situs";
 import { useTeks } from "@/lib/teks";
 import FaktaUnikBerjalan from "./FaktaUnikBerjalan";
+const TAMPILKAN_KONTAK_FOOTER = false;
 
 function TombolSosial({ href, label, warna, children }: { href: string; label: string; warna: string; children: React.ReactNode }) {
   if (!href) return null;
@@ -68,35 +69,39 @@ export default function FooterSitus() {
             className="h-auto w-full max-w-[340px]"
           />
           <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/80">{f.deskripsi}</p>
-          <dl className="mt-5 space-y-1 font-sans text-sm text-white/80">
-            <div className="flex gap-2">
-              <dt className="text-white/60">{f.layanan}</dt>
-              <dd>{f.jamLayanan}</dd>
-            </div>
-            {email && (
-              <div className="flex items-center gap-2">
-                <dt className="text-white/60">{f.email}</dt>
-                <dd>
-                  <a href={`mailto:${email}`} className="inline-block py-1.5 underline-offset-4 hover:text-white hover:underline">{email}</a>
-                </dd>
-              </div>
-            )}
-          </dl>
-          {adaSosial && (
-            <div className="mt-6 flex items-center gap-2.5">
-              <TombolSosial href={instagram} label={f.instagram} warna="#E4405F">
-                <SiInstagram size={18} aria-hidden="true" />
-              </TombolSosial>
-              <TombolSosial href={tiktok} label={f.tiktok} warna="#000000">
-                <SiTiktok size={18} aria-hidden="true" />
-              </TombolSosial>
-              <TombolSosial href={youtube} label={f.youtube} warna="#FF0000">
-                <SiYoutube size={18} aria-hidden="true" />
-              </TombolSosial>
-              <TombolSosial href={email ? `mailto:${email}` : ""} label={f.kirimEmail} warna="#0F5F66">
-                <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
-              </TombolSosial>
-            </div>
+          {TAMPILKAN_KONTAK_FOOTER && (
+            <>
+              <dl className="mt-5 space-y-1 font-sans text-sm text-white/80">
+                <div className="flex gap-2">
+                  <dt className="text-white/60">{f.layanan}</dt>
+                  <dd>{f.jamLayanan}</dd>
+                </div>
+                {email && (
+                  <div className="flex items-center gap-2">
+                    <dt className="text-white/60">{f.email}</dt>
+                    <dd>
+                      <a href={`mailto:${email}`} className="inline-block py-1.5 underline-offset-4 hover:text-white hover:underline">{email}</a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              {adaSosial && (
+                <div className="mt-6 flex items-center gap-2.5">
+                  <TombolSosial href={instagram} label={f.instagram} warna="#E4405F">
+                    <SiInstagram size={18} aria-hidden="true" />
+                  </TombolSosial>
+                  <TombolSosial href={tiktok} label={f.tiktok} warna="#000000">
+                    <SiTiktok size={18} aria-hidden="true" />
+                  </TombolSosial>
+                  <TombolSosial href={youtube} label={f.youtube} warna="#FF0000">
+                    <SiYoutube size={18} aria-hidden="true" />
+                  </TombolSosial>
+                  <TombolSosial href={email ? `mailto:${email}` : ""} label={f.kirimEmail} warna="#0F5F66">
+                    <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
+                  </TombolSosial>
+                </div>
+              )}
+            </>
           )}
         </div>
         <Kolom

@@ -12,6 +12,7 @@ import Input from "@/components/ui/Input";
 import TombolGoogle from "@/components/auth/TombolGoogle";
 import { useTeks } from "@/lib/teks";
 
+const LOGIN_GOOGLE_AKTIF = false;
 const KODE_EMAIL_AKTIF = false;
 
 // Client ID Google tidak rahasia. Bila diisi saat build, halaman Masuk tidak perlu menanyakannya ke
@@ -39,7 +40,7 @@ export default function MasukGuru({ emailRef }: { emailRef: React.RefObject<HTML
   const [sibuk, setSibuk] = useState(false);
 
   useEffect(() => {
-    if (ID_GOOGLE_BUILD !== undefined) return;
+    if (!LOGIN_GOOGLE_AKTIF || ID_GOOGLE_BUILD !== undefined) return;
     apiFetch("/api/auth/metode")
       .then((m) => setGoogleClientId(m.google_client_id || ""))
       .catch(() => setGoogleClientId(""));
@@ -135,26 +136,29 @@ export default function MasukGuru({ emailRef }: { emailRef: React.RefObject<HTML
 
   return (
     <div className="flex flex-col gap-4">
-      {googleClientId ? (
-        <TombolGoogle clientId={googleClientId} onCredential={masukGoogle} onGagal={setGalat} />
-      ) : (
-        <button
-          type="button"
-          disabled={googleClientId === null}
-          onClick={() => setGalat(m.googleBelumAktif)}
-          className="flex w-full items-center justify-center gap-3 rounded border border-[var(--line-strong)] bg-[var(--canvas)] px-3.5 py-2 text-sm font-medium text-[var(--ink)] transition-colors duration-[140ms] hover:border-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-text)] disabled:opacity-40"
-        >
-          <FcGoogle size={20} aria-hidden="true" />
-          {m.lanjutkanGoogle}
-        </button>
+      {LOGIN_GOOGLE_AKTIF && (
+        <>
+          {googleClientId ? (
+            <TombolGoogle clientId={googleClientId} onCredential={masukGoogle} onGagal={setGalat} />
+          ) : (
+            <button
+              type="button"
+              disabled={googleClientId === null}
+              onClick={() => setGalat(m.googleBelumAktif)}
+              className="flex w-full items-center justify-center gap-3 rounded border border-[var(--line-strong)] bg-[var(--canvas)] px-3.5 py-2 text-sm font-medium text-[var(--ink)] transition-colors duration-[140ms] hover:border-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-text)] disabled:opacity-40"
+            >
+              <FcGoogle size={20} aria-hidden="true" />
+              {m.lanjutkanGoogle}
+            </button>
+          )}
+
+          <div className="flex items-center gap-3" aria-hidden="true">
+            <span className="h-px flex-1 bg-[var(--line-strong)]" />
+            <span className="font-mono text-[11px] uppercase text-[var(--ink-muted)]">{m.atau}</span>
+            <span className="h-px flex-1 bg-[var(--line-strong)]" />
+          </div>
+        </>
       )}
-
-      <div className="flex items-center gap-3" aria-hidden="true">
-        <span className="h-px flex-1 bg-[var(--line-strong)]" />
-        <span className="font-mono text-[11px] uppercase text-[var(--ink-muted)]">{m.atau}</span>
-        <span className="h-px flex-1 bg-[var(--line-strong)]" />
-      </div>
-
       {/* [UI] LOGIN GURU · FORM MASUK SANDI */}
       {/* ↳ terdapat backend di file backend/app/routers/auth.py → POST /api/auth/login · cari komentar: INI ADALAH BACKEND DARI LOGIN GURU SANDI */}
       <form onSubmit={masukSandi} className="flex flex-col gap-4">
