@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import MerekButir from "./MerekButir";
+import Image from "next/image";
 import FooterSitus from "./FooterSitus";
 import AlurKerjaAnimasi from "./AlurKerjaAnimasi";
 import PemilihBahasa from "./PemilihBahasa";
@@ -38,7 +38,16 @@ export default function AuthShell({
         <div className="relative">
           <div className="mb-10">
             <Link href="/" className="inline-block focus-visible:outline-none">
-              <MerekButir />
+              <Image
+                src="/ButirLogoPutih.png"
+                width={552}
+                height={109}
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 360px, 80vw"
+                alt="BUTIR"
+                className="h-auto w-full max-w-[360px]"
+              />
             </Link>
           </div>
 

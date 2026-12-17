@@ -62,6 +62,7 @@ try {
   if (!process.argv.includes("--guru")) {
     await go("/login");
     await see("Masuk ke Akun");
+    await page.locator("img[alt=BUTIR]").first().evaluate(img=>img.decode());
     await shot("02");
     await shot("03",page.locator("a[href='/']").first().locator("../.."));
     for(const width of [320,390]){

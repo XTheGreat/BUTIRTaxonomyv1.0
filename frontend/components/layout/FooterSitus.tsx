@@ -1,7 +1,7 @@
 // [UI] KOMPONEN · FOOTER SITUS — footer halaman
 import React from "react";
 import Link from "next/link";
-import MerekButir from "./MerekButir";
+import Image from "next/image";
 import { Mail } from "lucide-react";
 import { SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
 import { SITUS } from "@/lib/situs";
@@ -60,7 +60,14 @@ export default function FooterSitus() {
     <footer className="bg-[var(--accent)] text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-8 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-16 lg:px-12">
         <div className="sm:col-span-2 lg:col-span-1">
-          <MerekButir />
+          <Image
+            src="/ButirLogoPutih.png"
+            width={552}
+            height={109}
+            sizes="340px"
+            alt={SITUS.nama}
+            className="h-auto w-full max-w-[340px]"
+          />
           <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed text-white/80">{f.deskripsi}</p>
           {TAMPILKAN_KONTAK_FOOTER && (
             <>
